@@ -23,6 +23,8 @@
 BeginPackage["HTForecastingApproaches`"];
 Unprotect["`*"];
 ClearAll["`*"];
+RankModels::usage="RankModels ranks candidate forecasting models from best to worst using an association of evaluation metrics (scores) and a primary ranking metric (criterion).Loss and error metrics (MAE, MSE, RMSE, MaxError, and QLIKE) are minimise and pairwise Diebold-Mariano tests are restricted to additive pointwise losses (MAE, MSE, and QLIKE).";
+
 NormalityTest::usage="To test the normality of their dataset, practitioners may employ the \!\(\*
 StyleBox[\"NormalityTest\",\nFontSlant->\"Italic\",\nFontVariations->{\"Underline\"->True},\nFontColor->RGBColor[1, 0, 1]]\)\!\(\*
 StyleBox[\" \",\nFontSlant->\"Italic\",\nFontVariations->{\"Underline\"->True},\nFontColor->RGBColor[1, 0, 1]]\) function in the packege. The Shapiro Wilk or the Kolmogorov Smirnov test can then be used to verify if the underlying distribution is normal. "
@@ -125,9 +127,8 @@ StyleBox[\" \",\nFontSlant->\"Italic\"]\)is a forecasting model that has been de
 StyleBox[\"GARCHSkewedT\",\nFontSlant->\"Italic\",\nFontVariations->{\"Underline\"->True},\nFontColor->RGBColor[1, 0, 1]]\)\!\(\*
 StyleBox[\"[\",\nFontSlant->\"Italic\",\nFontVariations->{\"Underline\"->True},\nFontColor->RGBColor[1, 0, 1]]\)\!\(\*
 StyleBox[\"input\",\nFontSlant->\"Italic\",\nFontVariations->{\"Underline\"->True},\nFontColor->RGBColor[1, 0, 1]]\)\!\(\*
-StyleBox[\"]\",\nFontSlant->\"Italic\",\nFontVariations->{\"Underline\"->True},\nFontColor->RGBColor[1, 0, 1]]\)\*
-StyleBox[\(\!\(\*
-StyleBox[\" \",\nFontSlant->\"Italic\",\nFontVariations->{\"Underline\"->True},\nFontColor->RGBColor[0.6, 0.4, 0.2]]\) \)]where you will be requested to choose a spreadsheet and select the required column data for forecasting."
+StyleBox[\"]\",\nFontSlant->\"Italic\",\nFontVariations->{\"Underline\"->True},\nFontColor->RGBColor[1, 0, 1]]\)\!\(\*
+StyleBox[\" \",\nFontSlant->\"Italic\",\nFontVariations->{\"Underline\"->True},\nFontColor->RGBColor[0.6, 0.4, 0.2]]\) where you will be requested to choose a spreadsheet and select the required column data for forecasting."
 GARCHCauchy::usage="The \!\(\*
 StyleBox[\"GARCHCauchy\",\nFontSlant->\"Italic\"]\)\!\(\*
 StyleBox[\" \",\nFontSlant->\"Italic\"]\)\!\(\*
@@ -252,9 +253,8 @@ StyleBox[\" \",\nFontSlant->\"Italic\"]\)is a forecasting model that has been de
 StyleBox[\"GARCHGED\",\nFontSlant->\"Italic\",\nFontVariations->{\"Underline\"->True},\nFontColor->RGBColor[1, 0, 1]]\)\!\(\*
 StyleBox[\"[\",\nFontSlant->\"Italic\",\nFontVariations->{\"Underline\"->True},\nFontColor->RGBColor[1, 0, 1]]\)\!\(\*
 StyleBox[\"input\",\nFontSlant->\"Italic\",\nFontVariations->{\"Underline\"->True},\nFontColor->RGBColor[1, 0, 1]]\)\!\(\*
-StyleBox[\"]\",\nFontSlant->\"Italic\",\nFontVariations->{\"Underline\"->True},\nFontColor->RGBColor[1, 0, 1]]\)\*
-StyleBox[\(\!\(\*
-StyleBox[\" \",\nFontSlant->\"Italic\",\nFontVariations->{\"Underline\"->True},\nFontColor->RGBColor[0.6, 0.4, 0.2]]\) \)]where you will be requested to choose a spreadsheet and select the required column data for forecasting."
+StyleBox[\"]\",\nFontSlant->\"Italic\",\nFontVariations->{\"Underline\"->True},\nFontColor->RGBColor[1, 0, 1]]\)\!\(\*
+StyleBox[\" \",\nFontSlant->\"Italic\",\nFontVariations->{\"Underline\"->True},\nFontColor->RGBColor[0.6, 0.4, 0.2]]\) where you will be requested to choose a spreadsheet and select the required column data for forecasting."
 GARCHFRatio::usage="The \!\(\*
 StyleBox[\"GARCHFRatio\",\nFontSlant->\"Italic\"]\)\!\(\*
 StyleBox[\" \",\nFontSlant->\"Italic\"]\)\!\(\*
@@ -616,16 +616,13 @@ StyleBox[\"[\",\nFontSlant->\"Italic\",\nFontVariations->{\"Underline\"->True},\
 StyleBox[\"input\",\nFontSlant->\"Italic\",\nFontVariations->{\"Underline\"->True},\nFontColor->RGBColor[1, 0, 1]]\)\!\(\*
 StyleBox[\"]\",\nFontSlant->\"Italic\",\nFontVariations->{\"Underline\"->True},\nFontColor->RGBColor[1, 0, 1]]\)\!\(\*
 StyleBox[\" \",\nFontSlant->\"Italic\",\nFontVariations->{\"Underline\"->True},\nFontColor->RGBColor[0.6, 0.4, 0.2]]\) where you will be requested to choose a spreadsheet and select the required column data for forecasting."
-GjRGARCHGED::usage="The \*
-StyleBox[\(GjR\!\(\*
-StyleBox[\"GARCH\",\nFontSlant->\"Italic\"]\)\!\(\*
-StyleBox[\"GED\",\nFontSlant->\"Italic\"]\)\)]\!\(\*
+GjRGARCHGED::usage="The GjR\!\(\*
+StyleBox[\"GARCHGED\",\nFontSlant->\"Italic\"]\)\!\(\*
 StyleBox[\" \",\nFontSlant->\"Italic\"]\)\!\(\*
 StyleBox[\"Model\",\nFontSlant->\"Italic\"]\)\!\(\*
 StyleBox[\",\",\nFontSlant->\"Italic\"]\)\!\(\*
-StyleBox[\" \",\nFontSlant->\"Italic\"]\)\*
-StyleBox[\(GjR\!\(\*
-StyleBox[\"GARCH\",\nFontSlant->\"Italic\"]\)\)]\!\(\*
+StyleBox[\" \",\nFontSlant->\"Italic\"]\)GjR\!\(\*
+StyleBox[\"GARCH\",\nFontSlant->\"Italic\"]\)\!\(\*
 StyleBox[\"(\",\nFontSlant->\"Italic\"]\)\!\(\*
 StyleBox[\"1\",\nFontSlant->\"Italic\"]\)\!\(\*
 StyleBox[\",\",\nFontSlant->\"Italic\"]\)\!\(\*
@@ -635,9 +632,8 @@ StyleBox[\" \",\nFontSlant->\"Italic\"]\)is a forecasting model that has been de
 StyleBox[\"GjRGARCHGED\",\nFontSlant->\"Italic\",\nFontVariations->{\"Underline\"->True},\nFontColor->RGBColor[1, 0, 1]]\)\!\(\*
 StyleBox[\"[\",\nFontSlant->\"Italic\",\nFontVariations->{\"Underline\"->True},\nFontColor->RGBColor[1, 0, 1]]\)\!\(\*
 StyleBox[\"input\",\nFontSlant->\"Italic\",\nFontVariations->{\"Underline\"->True},\nFontColor->RGBColor[1, 0, 1]]\)\!\(\*
-StyleBox[\"]\",\nFontSlant->\"Italic\",\nFontVariations->{\"Underline\"->True},\nFontColor->RGBColor[1, 0, 1]]\)\*
-StyleBox[\(\!\(\*
-StyleBox[\" \",\nFontSlant->\"Italic\",\nFontVariations->{\"Underline\"->True},\nFontColor->RGBColor[0.6, 0.4, 0.2]]\) \)]where you will be requested to choose a spreadsheet and select the required column data for forecasting."
+StyleBox[\"]\",\nFontSlant->\"Italic\",\nFontVariations->{\"Underline\"->True},\nFontColor->RGBColor[1, 0, 1]]\)\!\(\*
+StyleBox[\" \",\nFontSlant->\"Italic\",\nFontVariations->{\"Underline\"->True},\nFontColor->RGBColor[0.6, 0.4, 0.2]]\) where you will be requested to choose a spreadsheet and select the required column data for forecasting."
 GjRGARCHRayleigh::usage="The GjR\!\(\*
 StyleBox[\"GARCHRayleigh\",\nFontSlant->\"Italic\"]\)\!\(\*
 StyleBox[\" \",\nFontSlant->\"Italic\"]\)\!\(\*
@@ -974,9 +970,8 @@ StyleBox[\" \",\nFontSlant->\"Italic\"]\)is an integrated approach combining the
 StyleBox[\"LSTMGjRGARCHGED\",\nFontSlant->\"Italic\",\nFontVariations->{\"Underline\"->True},\nFontColor->RGBColor[1, 0, 1]]\)\!\(\*
 StyleBox[\"[\",\nFontSlant->\"Italic\",\nFontVariations->{\"Underline\"->True},\nFontColor->RGBColor[1, 0, 1]]\)\!\(\*
 StyleBox[\"input\",\nFontSlant->\"Italic\",\nFontVariations->{\"Underline\"->True},\nFontColor->RGBColor[1, 0, 1]]\)\!\(\*
-StyleBox[\"]\",\nFontSlant->\"Italic\",\nFontVariations->{\"Underline\"->True},\nFontColor->RGBColor[1, 0, 1]]\)\*
-StyleBox[\(\!\(\*
-StyleBox[\" \",\nFontSlant->\"Italic\",\nFontVariations->{\"Underline\"->True},\nFontColor->RGBColor[0.6, 0.4, 0.2]]\) \)]where you will be requested to choose a spreadsheet and select the required column data for forecasting."
+StyleBox[\"]\",\nFontSlant->\"Italic\",\nFontVariations->{\"Underline\"->True},\nFontColor->RGBColor[1, 0, 1]]\)\!\(\*
+StyleBox[\" \",\nFontSlant->\"Italic\",\nFontVariations->{\"Underline\"->True},\nFontColor->RGBColor[0.6, 0.4, 0.2]]\) where you will be requested to choose a spreadsheet and select the required column data for forecasting."
 BiLSTMGjRGARCHGED::usage="The \!\(\*
 StyleBox[\"GjRGARCHGED\",\nFontSlant->\"Italic\"]\)\!\(\*
 StyleBox[\" \",\nFontSlant->\"Italic\"]\)\!\(\*
@@ -993,9 +988,8 @@ StyleBox[\" \",\nFontSlant->\"Italic\"]\)is an integrated approach combining the
 StyleBox[\"BiLSTMGjRGARCHGED\",\nFontSlant->\"Italic\",\nFontVariations->{\"Underline\"->True},\nFontColor->RGBColor[1, 0, 1]]\)\!\(\*
 StyleBox[\"[\",\nFontSlant->\"Italic\",\nFontVariations->{\"Underline\"->True},\nFontColor->RGBColor[1, 0, 1]]\)\!\(\*
 StyleBox[\"input\",\nFontSlant->\"Italic\",\nFontVariations->{\"Underline\"->True},\nFontColor->RGBColor[1, 0, 1]]\)\!\(\*
-StyleBox[\"]\",\nFontSlant->\"Italic\",\nFontVariations->{\"Underline\"->True},\nFontColor->RGBColor[1, 0, 1]]\)\*
-StyleBox[\(\!\(\*
-StyleBox[\" \",\nFontSlant->\"Italic\",\nFontVariations->{\"Underline\"->True},\nFontColor->RGBColor[0.6, 0.4, 0.2]]\) \)]where you will be requested to choose a spreadsheet and select the required column data for forecasting."
+StyleBox[\"]\",\nFontSlant->\"Italic\",\nFontVariations->{\"Underline\"->True},\nFontColor->RGBColor[1, 0, 1]]\)\!\(\*
+StyleBox[\" \",\nFontSlant->\"Italic\",\nFontVariations->{\"Underline\"->True},\nFontColor->RGBColor[0.6, 0.4, 0.2]]\) where you will be requested to choose a spreadsheet and select the required column data for forecasting."
 
 RNNGjRGARCHNormal::usage="The RNN\!\(\*
 StyleBox[\"GjRGARCHNORMAL\",\nFontSlant->\"Italic\"]\)\!\(\*
@@ -2407,7 +2401,7 @@ colHeadings1={"forecasted values" };
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[pred,1]}}];
 pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];Manipulate[  Grid[ {{Button["forecasted volatility values" ,Print[pred],ImageSize->180],Button["Root Mean Square Error", Print["The Root Mean Square Error is:",err],ImageSize->180]},{Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}}],ControlPlacement->Left ]]
 
-SARIMA[input_]:=Module[{Data,data,n,sample,proc,test,datasel,tsm, TSM, pred,Forecast, Proc, act, rowHeadings1,colHeadings1,
+SARIMA[input_]:=Module[{Data,data,n,sample,proc,test,datasel,tsm, TSM, Forecast, Proc, act, rowHeadings1,colHeadings1,
 agdata3},Module[{}, datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]]];
 n=ChoiceDialog["Select the required column from your CSV file:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
 
@@ -2453,61 +2447,83 @@ agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[
 pp=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}}, Frame->All  ];
 Manipulate[  Grid[ {{Button["forecasted values" ,Print[pp],ImageSize->180],Button["Root Mean Square Error", Print["The Root Mean Square Error is:",RMSE],ImageSize->180]},{Button["Plot of forecasted values",Print[ListLinePlot[{Sample,pred},InterpolationOrder->0, PlotLegends->{"Raw Data", "Predicted values with SARMA" },  PlotTheme->"Classic" ]],ImageSize->180] }}],ControlPlacement->Left ]]
 
-GARCHRayleigh[input_]:=Module[{nn,Data,datasel, Input1,vol,n1,m,r2,param,\[Omega]1 ,\[Alpha]1 ,\[Theta],\[Beta]1 ,\[Gamma]1,\[Tau],fitted,  h1,H ,rowHeadings1,colHeadings1,
-agdata3}, Module[{}, datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]]];
-nn=ChoiceDialog["Select the required column from your CSV file:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
+GARCHRayleigh[input_]:=Module[{nn,Data,r,rLag,rTarget,varR,paramRayleigh,w1,a1,b1,rayleighSigma,rayleighLL,sigForecast,trueVol,predVol,forecast,forecastVar,rmse,mae,mse,mape,R2,qlike,lastH,persistence,varForecast,multiStepForecast,volForecast,agdata3,Pred,plotTracking},datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
+nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
+Data=Reverse[Drop[Normal[datasel[[All,nn]]],1]];
+Data=DeleteCases[Data,"null"];
+r=Differences[Log[Data]];
+rTarget=Abs[r[[2;;]]];
+rLag=r[[1;;-2]];
+varR=Variance[r];
+(*Rayleigh conditional variance*)rayleighSigma[w_,a_,b_]:=Module[{sig},sig=FoldList[w+a #2^2+b #1&,varR,rLag];
+Clip[sig,{10^-8,Infinity}]];
+(*Rayleigh log-likelihood*)rayleighLL[w_?NumericQ,a_?NumericQ,b_?NumericQ]:=Module[{sigArr,ll},sigArr=rayleighSigma[w,a,b];
+ll=Total[Log[2]+Log[rTarget+10^-12]-2 Log[sigArr[[2;;]]]-rTarget^2/(2 sigArr[[2;;]]^2)];
+If[NumericQ[ll]&&Im[ll]==0,ll,-10^15]];
+(*Parameter estimation*)paramRayleigh=FindMaximum[{rayleighLL[w,a,b],w>0&&a>=0&&b>=0&&a+b<0.99},{{w,0.1},{a,0.15},{b,0.7}},Method->"InteriorPoint",MaxIterations->2000,AccuracyGoal->8,PrecisionGoal->8];
+{w1,a1,b1}={w,a,b}/. paramRayleigh[[2]];
+(*Fitted volatility*)sigForecast=rayleighSigma[w1,a1,b1];
+trueVol=rTarget^2;
+predVol=2sigForecast[[2;;]]^2;
+forecast=predVol;
+forecastVar=predVol;
+(*Forecast evaluation metrics*)rmse=Sqrt[Mean[(trueVol-forecast)^2]];
+mae=Mean[Abs[trueVol-forecast]];
+mse=Mean[(trueVol-forecast)^2];
+mape=Mean[Abs[(trueVol-forecast)/(trueVol+10^-10)]]*100;
+R2=1-Total[(trueVol-forecast)^2]/Total[(trueVol-Mean[trueVol])^2];
+qlike=Mean[(trueVol/forecastVar)-Log[trueVol/forecastVar+10^-10]-1];
+lastH=Last[forecastVar];
+persistence=a1+b1;
+(*Four-step-ahead variance forecast*)multiStepForecast[om_,al_,be_,hLast_,rLastSq_,steps_]:=Module[{phi,hbar,h1},phi=al+be;
+If[phi>=1,Return[$Failed]];
+hbar=om/(1-phi);
+h1=om+al*rLastSq+be*hLast;
+Table[If[k==1,h1,hbar+phi^(k-1)*(h1-hbar)],{k,1,steps}]];
+volForecast=Sqrt[multiStepForecast[w1,a1,b1,lastH,Last[rLag]^2,4]];
+(*Forecast table*)agdata3=Join[{{"Day","Forecasted Volatility"}},Transpose[{{"T+1","T+2","T+3","T+4"},volForecast}]];
+Pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->All];
+(*Tracking plot*)plotTracking=ListLinePlot[{trueVol[[Max[1,Length[trueVol]-100];;]],forecast[[Max[1,Length[forecast]-100];;]]},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted GARCH"},PlotLabel->"GARCH-Rayleigh Fitting: Real vs. Predicted"];
+(*Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[Pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",R2}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
 
-Data=   Reverse[Drop[ Normal[datasel[[All,nn ]]],1]] ;
-Input1=DeleteCases[Data,"null"];
- Quiet[ 
-r=Abs[Map[Log[Input1[[#]]]-Log[Input1[[#-1]]]&,Range[2,Length[Input1]]]];
-R[n_]:=r[[n]];
-r2=r[[2;;-1]];
-\[Sigma]sqr:=Abs[RecurrenceTable[{g[0]==Variance[r],g[n]==\[Omega]1+\[Alpha]1 R[n]^2+\[Beta]1 g[n-1]},{g},{n,1,Length[r]-1}]]//Flatten//Quiet;
-(*log likelihood*)
-ll[\[Omega]1,\[Alpha]1,\[Beta]1]=Plus@@(-(r2^2/(2 \[Sigma]sqr^2))+Log[r2]-2 Log[\[Sigma]sqr]);
-param =NMaximize[{ll[\[Omega]1,\[Alpha]1,\[Beta]1],\[Alpha]1>0,\[Beta]1>0 ,\[Alpha]1+\[Beta]1<1},{\[Omega]1,\[Alpha]1,\[Beta]1},WorkingPrecision->19,MaxIterations->500];
-{\[Omega]1,\[Alpha]1,\[Beta]1}={\[Omega]1,\[Alpha]1,\[Beta]1}/.param[[2]];];
-fitted=Map[  \[Sigma]sqr[[#]] &, Range[Length[\[Sigma]sqr]]];
-vol=Map[Sqrt[((  Log[Input1[[#]]]-  Log[Input1[[#-1]]])^2)/2]&,Range[2,Length[Input1]-1]];
-RMSE= RootMeanSquare[Sqrt[fitted]-vol];
-h1=  \[Sigma]sqr[[Length[\[Sigma]sqr]]];
-H={h1,Abs[RecurrenceTable[{p[0]==  \[Sigma]sqr[[Length[\[Sigma]sqr]]],p[n]== \[Omega]1+\[Alpha]1 R[n]^2+\[Beta]1 p[n-1] },{p},{n,1,4}]]}//Flatten//Quiet;
-rowHeadings1=Table[i ,{i,1,Length[H]}];
-colHeadings1={"forecasted values" };
-agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[H,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
-Manipulate[  Grid[ {{Button["forecasted volatility values" ,Print[pred],ImageSize->180],Button["Root Mean Square Error", Print["The Root Mean Square Error is:",RMSE],ImageSize->180]}}],ControlPlacement->Left ]]
-
-
-
-GARCHLevy[input_]:=Module[{nn,Data,datasel,vol, Input1,r2,param,\[Omega]1 ,\[Alpha]1 ,\[Beta]1 ,\[Gamma]1,fitted,  h1,H ,rowHeadings1,colHeadings1,
-agdata3}, Module[{}, datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]]];
-nn=ChoiceDialog["Select the required column from your CSV file:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
-
-Data=   Reverse[Drop[ Normal[datasel[[All,nn ]]],1]] ;
-Input1=DeleteCases[Data,"null"];
-Quiet[ 
-r=Abs[Map[Log[Input1[[#]]]-Log[Input1[[#-1]]]&,Range[2,Length[Input1]]]];
-R[n_]:=r[[n]];
-r2=r[[2;;-1]];
-\[Sigma]sqr:=Abs[RecurrenceTable[{g[0]==Variance[r],g[n]==\[Omega]1+\[Alpha]1 R[n]^2+\[Beta]1 g[n-1]},{g},{n,1,Length[r]-1}]]//Flatten//Quiet;
-(*log likelihood*)
-ll[\[Omega]1,\[Alpha]1,\[Beta]1]=Plus@@(-(\[Sigma]sqr/(2 (r2 )))-3/2 Log[r2 ] -0.5 Log[2\[Pi]]-Log[\[Sigma]sqr]);
-param =FindMaximum[{ll[\[Omega]1,\[Alpha]1,\[Beta]1]},{{\[Omega]1,0.000001,0},{\[Alpha]1,0.2,.1},{\[Beta]1,.79,.89}}];
-
-
-{\[Omega]1,\[Alpha]1,\[Beta]1}={\[Omega]1,\[Alpha]1,\[Beta]1}/.param[[2]];];
-fitted=Map[  \[Sigma]sqr[[#]] &, Range[Length[\[Sigma]sqr]]];
-vol=Map[Sqrt[((  Log[Input1[[#]]]-  Log[Input1[[#-1]]])^2)/2]&,Range[2,Length[Input1]-1]];
-RMSE= RootMeanSquare[Sqrt[fitted]-vol];
-h1=  \[Sigma]sqr[[Length[\[Sigma]sqr]]];
-H={h1,Abs[RecurrenceTable[{p[0]==  \[Sigma]sqr[[Length[\[Sigma]sqr]]],p[n]== \[Omega]1+\[Alpha]1 R[n]^2+\[Beta]1 p[n-1] },{p},{n,1,4}]]}//Flatten//Quiet;
-rowHeadings1=Table[i ,{i,1,Length[H]}];
-colHeadings1={"forecasted values" };
-agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[H,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
-Manipulate[  Grid[ {{Button["forecasted volatility values" ,Print[pred],ImageSize->180],Button["Root Mean Square Error", Print["The Root Mean Square Error is:",RMSE],ImageSize->180]}}],ControlPlacement->Left ]]
+GARCHLevy[input_]:=Module[{nn,Data,datasel,r,rLag,rTarget,varR,paramLevy,w1,a1,b1,levySigma,levyLL,sigForecast,trueVol,predVol,forecast,forecastVar,rmse,mae,mse,mape,R2,qlike,lastH,persistence,multiStepForecast,volForecast,agdata3,Pred,plotTracking},datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
+nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
+Data=Reverse[Drop[Normal[datasel[[All,nn]]],1]];
+Data=DeleteCases[Data,"null"];
+r=Abs[Differences[Log[Data]]];
+rTarget=r[[2;;]];
+rLag=r[[1;;-2]];
+varR=Variance[r];
+(*Levy conditional variance*)levySigma[w_,a_,b_]:=Module[{sig},sig=FoldList[w+a #2^2+b #1&,varR,rLag];
+Clip[sig,{10^-8,Infinity}]];
+(*Levy log-likelihood*)levyLL[w_?NumericQ,a_?NumericQ,b_?NumericQ]:=Module[{sigArr,ll},sigArr=levySigma[w,a,b];
+ll=Total[-(sigArr[[2;;]]/(2 (rTarget+10^-12)))-(3/2) Log[rTarget+10^-12]-0.5 Log[2 Pi]-Log[sigArr[[2;;]]]];
+If[NumericQ[ll]&&Im[ll]==0,ll,-10^15]];
+(*Parameter estimation using FindMaximum*)paramLevy=FindMaximum[{levyLL[w,a,b],w>0&&a>0&&b>0&&a+b<1},{{w,0.000001},{a,0.2},{b,0.79}},MaxIterations->2000];
+{w1,a1,b1}={w,a,b}/. paramLevy[[2]];
+(*Fitted conditional variance*)sigForecast=levySigma[w1,a1,b1];
+trueVol=rTarget^2;
+predVol=sigForecast[[2;;]];
+forecast=predVol;
+forecastVar=predVol;
+(*Forecast evaluation metrics*)rmse=Sqrt[Mean[(trueVol-forecast)^2]];
+mae=Mean[Abs[trueVol-forecast]];
+mse=Mean[(trueVol-forecast)^2];
+mape=Mean[Abs[(trueVol-forecast)/(trueVol+10^-10)]]*100;
+R2=1-Total[(trueVol-forecast)^2]/Total[(trueVol-Mean[trueVol])^2];
+qlike=Mean[(trueVol/forecastVar)-Log[trueVol/forecastVar+10^-10]-1];
+lastH=Last[forecastVar];
+persistence=a1+b1;
+(*Multi-step-ahead variance forecast*)multiStepForecast[om_,al_,be_,hLast_,rLastSq_,steps_]:=Module[{phi,hbar,h1},phi=al+be;
+If[phi>=1,Return[$Failed]];
+hbar=om/(1-phi);
+h1=om+al*rLastSq+be*hLast;
+Table[If[k==1,h1,hbar+phi^(k-1)*(h1-hbar)],{k,1,steps}]];
+volForecast=multiStepForecast[w1,a1,b1,lastH,Last[rLag]^2,4];
+(*Forecast table:conditional variance*)agdata3=Join[{{"Day","Forecasted Variance"}},Transpose[{{"T+1","T+2","T+3","T+4"},volForecast}]];
+Pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->All];
+(*Tracking plot*)plotTracking=ListLinePlot[{trueVol[[Max[1,Length[trueVol]-100];;]],forecast[[Max[1,Length[forecast]-100];;]]},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted GARCH"},PlotLabel->"GARCH-Levy Fitting: Real vs. Predicted Variance"];
+(*Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[Pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",R2}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
 GARCHNormal[input_]:=Module[{datasel,nn,Data,Input1,r,r2,rLagSq,varR,\[Omega]1,\[Alpha]1,\[Beta]1,logLikelihood,param,omEst,alEst,beEst,fittedVariance,actualSq,predVar,eps,errors ,lastH,h1,volForecast,agdata3},(*1. Data Processing*)datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
 Data=N[Reverse[Drop[Normal[datasel[[All,nn]]],1]]];
@@ -2614,6 +2630,112 @@ agdata3=Join[{{"Day","Forecasted Volatility"}},Transpose[{{"T+1","T+2","T+3","T+
 pred=Grid[agdata3,Frame->All];
 plotTracking=ListLinePlot[{trueVol[[Length[trueVol]-100;;Length[trueVol]]],forecast[[Length[forecast]-100;;Length[forecast]]]},PlotTheme->"Classic",PlotStyle->{Gray,Blue},PlotLegends->{"Realized Variance","Fitted GARCH"},PlotLabel->"GED GARCH: Real vs Predicted"];
 Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",R2}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+RankedModels[input_]:=Module[{datasel,nn,Data,series,pointwiseLoss,dmEligibleMetrics,metrics,metricsAll,dmTest,tsmForecast,mlForecast,meanModels,volForecast,volModels,levelTarget,volTarget,walkForward,score,taskData,h,folds,step,o,a,b,g,task,selectedModels,selectedMetrics,rankBy,showPlot,fold},(*Data Loading*)datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
+nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
+Data=Reverse[Drop[Normal[datasel[[All,nn]]],1]];
+series=Select[DeleteCases[Data,"null"|Missing[___]|None],NumericQ];
+
+(*----------1. Pointwise Loss Definitions----------*)pointwiseLoss=<|"MSE (Mean Squared Error)"->Function[{y,f},(y-f)^2],"MAE (Mean Absolute Error)"->Function[{y,f},Abs[y-f]],"QLIKE"->Function[{y,f},Module[{c=Clip[f,{10^-10,Infinity}]},Log[c]+y/c]]|>;
+
+dmEligibleMetrics=Keys[pointwiseLoss];
+
+metrics=<|"MSE (Mean Squared Error)"->Function[{yTrue,yPred},Mean[(yTrue-yPred)^2]],"RMSE (Root Mean Squared Error)"->Function[{yTrue,yPred},Sqrt[Mean[(yTrue-yPred)^2]]],"MAE (Mean Absolute Error)"->Function[{yTrue,yPred},Mean[Abs[yTrue-yPred]]],"Max Error"->Function[{yTrue,yPred},Max[Abs[yTrue-yPred]]]|>;
+
+metricsAll=Join[metrics,<|"QLIKE"->Function[{y,p},Mean[Log[Clip[p,{10^-10,Infinity}]]+y/Clip[p,{10^-10,Infinity}]]]|>];
+
+(*----------2. Diebold-Mariano Test Function----------*)
+
+dmTest[res1_List,res2_List,lossFunc_,h_Integer:1]:=Module[{y1,f1,y2,f2,d,n,dbar,gamma0,gammak,varDbar,stat,pValue,maxLag},If[res1==={}||res2==={},Return[<|"DMStat"->Indeterminate,"PValue"->Indeterminate|>]];
+y1=Flatten[res1[[All,1]]];
+f1=Flatten[res1[[All,2]]];
+y2=Flatten[res2[[All,1]]];
+f2=Flatten[res2[[All,2]]];
+If[Length[y1]!=Length[y2]||Length[y1]<5,Return[<|"DMStat"->Indeterminate,"PValue"->Indeterminate|>]];
+d=lossFunc[y1,f1]-lossFunc[y1,f2];
+n=Length[d];
+dbar=Mean[d];
+maxLag=Max[1,h-1];
+gamma0=Mean[(d-dbar)^2];
+gammak=Table[Sum[(d[[t]]-dbar)*(d[[t-k]]-dbar),{t,k+1,n}]/n,{k,1,maxLag}];
+varDbar=(gamma0+2*Total[Table[(1-k/(maxLag+1))*gammak[[k]],{k,1,maxLag}]])/n;
+If[varDbar<=10^-12,Return[<|"DMStat"->0.,"PValue"->1.0|>]];
+stat=dbar/Sqrt[varDbar];
+pValue=2*(1-CDF[NormalDistribution[0,1],Abs[stat]]);
+<|"DMStat"->stat,"PValue"->pValue|>];
+
+(*----------3. Forecasting& Evaluation Setup----------*)
+
+tsmForecast[type_]:=Function[{train,h},TimeSeriesForecast[TimeSeriesModelFit[TimeSeries[train],type],{h}]["Path"][[All,2]]];
+
+mlForecast[method_,lags_:4]:=Function[{train,h},Module[{tr,p,hist=train,out={}},tr=(Most[#]->Last[#])&/@Partition[train,lags+1,1];
+p=Predict[tr,Method->method];
+Do[AppendTo[out,p[Take[hist,-lags]]];AppendTo[hist,Last[out]],{h}];
+out]];
+
+meanModels=<|"SARMA"->tsmForecast["SARMA"],"SARIMA"->tsmForecast["SARIMA"],"NearestNeighbors"->mlForecast["NearestNeighbors"],"RandomForest"->mlForecast["RandomForest"],"DecisionTree"->mlForecast["DecisionTree"],"GradientBoostedTrees"->mlForecast["GradientBoostedTrees"]|>;
+
+volForecast[gjr_:False]:=Function[{train,h},Module[{r,r2,mat,varR,ll,fit,om,al,be,ga,hs,hNext,pers,out},r=100*Differences[Log[train]];
+varR=Variance[r];
+r2=r[[2;;]];
+mat=Transpose[{r[[1;;-2]]^2,If[#<0,1,0]&/@r[[1;;-2]]}];
+ll[o_?NumericQ,a_?NumericQ,b_?NumericQ,g_?NumericQ]:=Module[{hh,zt},hh=FoldList[Max[o,10^-10]+(a+g*#2[[2]])*#2[[1]]+b*#1&,varR,mat];
+hh=Clip[hh[[2;;]],{10^-10,10^7}];
+zt=r2/Sqrt[hh];
+Total[-0.5*(zt^2+Log[2*Pi]+Log[hh])]/Length[r2]];
+fit=If[gjr,NMaximize[{ll[o,a,b,g],o>0&&a>=0&&b>=0&&g>=0&&a+b+g/2<0.99},{{o,0.01*varR,0.1*varR},{a,0.02,0.1},{b,0.5,0.9},{g,0.01,0.1}},Method->"NelderMead"],NMaximize[{ll[o,a,b,0.],o>0&&a>0&&b>0&&a+b<0.99},{{o,0.01*varR,0.1*varR},{a,0.02,0.1},{b,0.5,0.9}},Method->"NelderMead"]];
+{om,al,be}={o,a,b}/. fit[[2]];
+ga=If[gjr,g/. fit[[2]],0.];
+hs=Clip[FoldList[om+(al+ga*#2[[2]])*#2[[1]]+be*#1&,varR,mat],{10^-10,10^7}];
+hNext=om+(al+ga*If[Last[r]<0,1,0])*Last[r]^2+be*Last[hs];
+pers=al+be+ga/2;
+out=NestList[om+pers*#&,hNext,h-1];
+out]];
+
+volModels=<|"GARCH"->volForecast[False],"GJR-GARCH"->volForecast[True]|>;
+
+levelTarget=Function[{s,t,h},s[[t+1;;t+h]]];
+volTarget=Function[{s,t,h},(100*Differences[Log[s[[t;;t+h]]]])^2];
+
+walkForward[model_,series_List,h_Integer,folds_Integer,step_Integer,target_:levelTarget]:=Module[{n=Length[series],origins},origins=Range[n-h-(folds-1)*step,n-h,step];
+DeleteCases[Table[Quiet@Check[{target[series,t,h],model[series[[1;;t]],h]},$Failed],{t,origins}],$Failed]];
+
+score[results_List,metricsAssoc_Association]:=Module[{y=Flatten[results[[All,1]]],f=Flatten[results[[All,2]]]},If[results==={},Missing["AllFoldsFailed"],Association[#->metricsAssoc[#][y,f]&/@Keys[metricsAssoc]]]];
+
+(*Data Loading*)
+If[!ValueQ[Data],Data=RandomWalkProcess[{0,1}]//TimeSeriesPath//Take[#,{1,250}]&//#[[All,2]]&;];
+series=DeleteCases[Data,"null"|Missing[___]|None];
+h=5;folds=8;step=5;
+
+resultsLevel=AssociationMap[walkForward[meanModels[#],series,h,folds,step,levelTarget]&,Keys[meanModels]];
+resultsVol=AssociationMap[walkForward[volModels[#],series,h,folds,step,volTarget]&,Keys[volModels]];
+
+taskData=<|"Level"-><|"results"->resultsLevel,"metrics"->metrics|>,"Volatility"-><|"results"->resultsVol,"metrics"->metricsAll|>|>;
+
+(*----------4. Dashboard UI with Diebold-Mariano Matrix----------*)
+
+Manipulate[Module[{res,mets,chosen,shown,rank,scores,validModels,order,rows,tbl,bestModel,dmMetrics,dmRows,dmTbl,validFolds,f0,actual,forecasts,legends,plot},res=taskData[task]["results"];
+mets=taskData[task]["metrics"];
+chosen=KeySelect[res,MemberQ[selectedModels,#]&];
+shown=Select[selectedMetrics,KeyExistsQ[mets,#]&];
+rank=If[KeyExistsQ[mets,rankBy],rankBy,First[Keys[mets]]];
+scores=Select[AssociationMap[score[chosen[#],mets]&,Keys[chosen]],AssociationQ];
+validModels=Select[Keys[scores],NumericQ[scores[#][rank]]&&FreeQ[scores[#][rank],Indeterminate|Infinity|-Infinity]&];
+If[validModels==={}||shown==={},Style["Select at least one valid model and metric.",Red,Italic],order=SortBy[validModels,scores[#][rank]&];
+bestModel=First[order];
+(*Primary Performance Metric Table*)rows=Table[Prepend[Table[If[NumericQ[scores[m][metric]],NumberForm[scores[m][metric],{8,4}],"N/A"],{metric,shown}],m],{m,order}];
+tbl=Grid[Prepend[rows,Prepend[shown,"Model"]],Frame->All,Alignment->Center,ItemSize->{20,2},Background->{None,{1->LightGray,2->LightGreen}}];
+(*Diebold-Mariano Test vs.Best-Ranked Model (eligible additive losses only)*)dmMetrics=Select[shown,MemberQ[dmEligibleMetrics,#]&];
+dmTbl=If[dmMetrics==={},Style["DM test skipped: select MSE, MAE, or QLIKE for valid pointwise loss differentials.",Italic,Gray],dmRows=Table[Prepend[Table[If[m==bestModel,"Benchmark",Module[{dmResult,pVal},dmResult=dmTest[chosen[bestModel],chosen[m],pointwiseLoss[metric],h];
+pVal=dmResult["PValue"];
+If[NumericQ[pVal],If[pVal<0.05,Item[NumberForm[pVal,{6,4}],Background->LightPink],NumberForm[pVal,{6,4}]],"N/A"]]],{metric,dmMetrics}],m],{m,order}];
+Grid[Prepend[dmRows,Prepend[dmMetrics,"Model vs Best ("<>bestModel<>")"]],Frame->All,Alignment->Center,ItemSize->{20,2},Background->{None,{1->LightGray}}]];
+(*Forecast Plot*)validFolds=Select[Range[Min[Length/@(Lookup[chosen,#]&/@order)]],Function[k,AllTrue[order,Length[chosen[#][[k,1]]]==Length[chosen[#][[k,2]]]&]]];
+If[validFolds==={},Column[{tbl,dmTbl,Style["No valid fold available for plotting.",Orange,Italic]}],f0=If[MemberQ[validFolds,fold],fold,First[validFolds]];
+actual=chosen[First[order]][[f0,1]];
+forecasts=Table[chosen[m][[f0,2]],{m,order}];
+legends=Join[{"Actual"},order];
+plot=ListLinePlot[Join[{actual},forecasts],PlotLegends->legends,PlotMarkers->Automatic,ImageSize->500,PlotLabel->task<>" forecast vs actual, fold "<>ToString[f0]];
+Column[{tbl,Style["Model Loss Metrics (Green = Best Model)",Italic,Gray],Spacings->1,dmTbl,Style["Diebold-Mariano Test p-values vs Best Model (Pink = p < 0.05; RMSE/Max Error excluded)",Italic,Gray],If[showPlot,plot,Nothing]},Spacings->2]]]],{{task,"Level","Task"},{"Level","Volatility"},ControlType->SetterBar},{{selectedModels,Keys[meanModels],"Models"},Dynamic[Keys[taskData[task]["results"]]],ControlType->TogglerBar},Delimiter,{{selectedMetrics,{"RMSE (Root Mean Squared Error)","MAE (Mean Absolute Error)"},"Metrics"},Dynamic[Keys[taskData[task]["metrics"]]],ControlType->CheckboxBar},{{rankBy,"RMSE (Root Mean Squared Error)","Rank by"},Dynamic[Keys[taskData[task]["metrics"]]],ControlType->PopupMenu},Delimiter,{{showPlot,True,"Show forecast plot"},{True,False}},{{fold,1,"Fold"},1,folds,1,Appearance->"Labeled"},ControlPlacement->Top,SaveDefinitions->True]]
 GARCHSkewNORMAL[input_]:=Module[{nn,Data,r, rLagSq,r2,varR,datasel,param, omEst,alEst,beEst,skewEst,fittedVolatility, actualSq, predVar,errors,lastH,persistence ,varForecast},datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
 Data=Reverse[Drop[Normal[datasel[[All,nn]]],1]];
@@ -3088,39 +3210,95 @@ If[NumericQ[ll]&&Im[ll]==0,ll,-10^15]];
 {w1,a1,b1,v1,lambda1}={w,a,b,v,lambda}/. paramSkewT[[2]];
 (*fitted volatility*)sigForecast=skewSigma[w1,a1,b1];
 fitted=sigForecast;
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-net=NetChain[{GatedRecurrentLayer[10],LinearLayer[1]},"Input"->{50,1},"Output"->1];
+ 
+
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
+net=NetChain[{GatedRecurrentLayer[5],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
 trained=NetTrain[net,training];
-(*forward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];*)
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
+
+TV=Flatten[testing[[All,2]]];
+
+m=Length[TV];
+
 actualSq=TV;
+
 predVar=PR;
-(*Metrics*)eps=10^-10;
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
 errors=actualSq-predVar;
+
 mae=Mean[Abs[errors]];
+
 mse=Mean[errors^2];
+
 rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-m=Length[TV]; 
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
 PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted RNN-GARCH"},PlotLabel->"RNN-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted RNN-GARCH"},PlotLabel->"RNN-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
+
 
 RNNGARCHRayleigh[input_]:=Module[{datasel,nn,Data,Input1,r,param, \[Omega]1 ,\[Alpha]1 ,\[Beta]1 , fitted, training, net, trained, TR,PR, TV, m,aa,bb,bb2,bb3, rowHeadings1,colHeadings1,
 agdata3,CI}, Module[{}, datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]]];
@@ -3138,26 +3316,95 @@ ll[\[Omega]1,\[Alpha]1,\[Beta]1]=Plus@@(-(r2^2/(2 \[Sigma]sqr^2))+Log[r2]-2 Log[
 param =NMaximize[{ll[\[Omega]1,\[Alpha]1,\[Beta]1],\[Alpha]1>0,\[Beta]1>0 ,\[Alpha]1+\[Beta]1<1},{\[Omega]1,\[Alpha]1,\[Beta]1},WorkingPrecision->19,MaxIterations->500];
 {\[Omega]1,\[Alpha]1,\[Beta]1}={\[Omega]1,\[Alpha]1,\[Beta]1}/.param[[2]];];
 fitted=Map[  \[Sigma]sqr[[#]] &, Range[Length[\[Sigma]sqr]]];
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-net=NetChain[{GatedRecurrentLayer[5],LinearLayer[1]},"Input"->{4,1},"Output"->1];
-trained=NetTrain[net,training];
-TR=training[[Ceiling[0.8Length[training]];;Length[training]]][[All,1]] ;
-PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.8Length[training]] ;;Length[training]]][[All,2]]];
-m=Length[TV]; RMSE=RootMeanSquare[TV-PR];
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
-bb2=bb[[All,1]];
-bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
-agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
-PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
  
-Manipulate[  Grid[ {{Button["forecasted volatility values" ,Print[pred],ImageSize->180],Button["Root Mean Square Error", Print["The Root Mean Square Error is:",RMSE],ImageSize->180]},{Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}}],ControlPlacement->Left ]]
+
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
+net=NetChain[{GatedRecurrentLayer[5],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
+trained=NetTrain[net,training];
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
+PR=Flatten[trained[TR]];
+
+TV=Flatten[testing[[All,2]]];
+
+m=Length[TV];
+
+actualSq=TV;
+
+predVar=PR;
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
+errors=actualSq-predVar;
+
+mae=Mean[Abs[errors]];
+
+mse=Mean[errors^2];
+
+rmse=Sqrt[mse];
+
+mape=Mean[Abs[errors/(actualSq+eps)]];
+
+qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
+rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
+
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
+bb2=bb[[All,1]];
+
+bb3=Flatten[trained[bb2]];
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
+agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
+PM[c_,b_]:={c-b,c+b};
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted RNN-GARCH"},PlotLabel->"RNN-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
+
 
 
 
@@ -3179,26 +3426,95 @@ param =FindMaximum[{ll[\[Omega]1,\[Alpha]1,\[Beta]1]},{{\[Omega]1,0.000001,0},{\
 
 {\[Omega]1,\[Alpha]1,\[Beta]1}={\[Omega]1,\[Alpha]1,\[Beta]1}/.param[[2]];];
 fitted=Map[  \[Sigma]sqr[[#]] &, Range[Length[\[Sigma]sqr]]];
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-net=NetChain[{GatedRecurrentLayer[5],LinearLayer[1]},"Input"->{4,1},"Output"->1];
-trained=NetTrain[net,training];
-TR=training[[Ceiling[0.8Length[training]];;Length[training]]][[All,1]] ;
-PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.8Length[training]] ;;Length[training]]][[All,2]]];
-m=Length[TV]; RMSE=RootMeanSquare[TV-PR];
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
-bb2=bb[[All,1]];
-bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
-agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
-PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
  
-Manipulate[  Grid[ {{Button["forecasted volatility values" ,Print[pred],ImageSize->180],Button["Root Mean Square Error", Print["The Root Mean Square Error is:",RMSE],ImageSize->180]},{Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}}],ControlPlacement->Left ]]
+
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
+net=NetChain[{GatedRecurrentLayer[5],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
+trained=NetTrain[net,training];
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
+PR=Flatten[trained[TR]];
+
+TV=Flatten[testing[[All,2]]];
+
+m=Length[TV];
+
+actualSq=TV;
+
+predVar=PR;
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
+errors=actualSq-predVar;
+
+mae=Mean[Abs[errors]];
+
+mse=Mean[errors^2];
+
+rmse=Sqrt[mse];
+
+mape=Mean[Abs[errors/(actualSq+eps)]];
+
+qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
+rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
+
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
+bb2=bb[[All,1]];
+
+bb3=Flatten[trained[bb2]];
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
+agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
+PM[c_,b_]:={c-b,c+b};
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted RNN-GARCH"},PlotLabel->"RNN-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
+
    RNNGARCHNormal[input_]:=Module[{datasel,nn,Data,Input1,r,r2,rLagSq,varR,\[Omega]1,\[Alpha]1,\[Beta]1,logLikelihood,param,omEst,alEst,beEst,fittedVariance,actualSq,predVar,eps,errors ,lastH,h1,volForecast,agdata3,fitted,training,net,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1, CI  },(*1. Data Processing*)datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
 Data=N[Reverse[Drop[Normal[datasel[[All,nn]]],1]]];
@@ -3215,39 +3531,95 @@ Total[-0.5*(zt^2+Log[2*Pi]+Log[h])]/Length[r2]];
 {omEst,alEst,beEst}={om1,al1,be1}/. param[[2]];
 (*4. Fitted Values and Error Metrics*)fitted =FoldList[omEst+alEst*#2+beEst*#1&,varR,rLagSq][[2;;]];
  
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-net=NetChain[{GatedRecurrentLayer[10],LinearLayer[1]},"Input"->{50,1},"Output"->1];
+ 
+
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
+net=NetChain[{GatedRecurrentLayer[5],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
 trained=NetTrain[net,training];
-(*forward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];*)
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
+
+TV=Flatten[testing[[All,2]]];
+
+m=Length[TV];
+
 actualSq=TV;
+
 predVar=PR;
-(*Metrics*)eps=10^-10;
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
 errors=actualSq-predVar;
+
 mae=Mean[Abs[errors]];
+
 mse=Mean[errors^2];
+
 rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-m=Length[TV]; 
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
 PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted RNN-GARCH"},PlotLabel->"RNN-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted RNN-GARCH"},PlotLabel->"RNN-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
+
     RNNGARCHExtremeValue[input_]:=Module[{datasel,nn,Data,Input1,r,param, \[Omega]1 ,\[Alpha]1 ,\[Beta]1 , fitted, training, net, trained, TR,PR, TV, m,aa,bb,bb2,bb3, rowHeadings1,colHeadings1,
 agdata3,CI}, Module[{}, datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]]];
 nn=ChoiceDialog["Select the required column from your CSV file:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
@@ -3263,26 +3635,95 @@ Quiet[ ll[\[Omega]1,\[Alpha]1,\[Beta]1  ]=Plus@@(-E^(((-r2+\[Alpha]1)/\[Beta]1))
  param =NMaximize[{ll[\[Omega]1,\[Alpha]1,\[Beta]1],\[Alpha]1>0,\[Beta]1>0 ,\[Alpha]1+\[Beta]1<1 },{\[Omega]1,\[Alpha]1,\[Beta]1 } ,MaxIterations->10];
 {\[Omega]1,\[Alpha]1,\[Beta]1 }={\[Omega]1,\[Alpha]1,\[Beta]1 }/.param[[2]];  ];
 fitted=Map[  \[Sigma]sqr[[#]] &, Range[Length[\[Sigma]sqr]]];
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-net=NetChain[{GatedRecurrentLayer[5],LinearLayer[1]},"Input"->{4,1},"Output"->1];
-trained=NetTrain[net,training];
-TR=training[[Ceiling[0.8Length[training]];;Length[training]]][[All,1]] ;
-PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.8Length[training]] ;;Length[training]]][[All,2]]];
-m=Length[TV]; RMSE=RootMeanSquare[TV-PR];
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
-bb2=bb[[All,1]];
-bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
-agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
-PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
  
-Manipulate[  Grid[ {{Button["forecasted volatility values" ,Print[pred],ImageSize->180],Button["Root Mean Square Error", Print["The Root Mean Square Error is:",RMSE],ImageSize->180]},{Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}}],ControlPlacement->Left ]]
+
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
+net=NetChain[{GatedRecurrentLayer[5],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
+trained=NetTrain[net,training];
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
+PR=Flatten[trained[TR]];
+
+TV=Flatten[testing[[All,2]]];
+
+m=Length[TV];
+
+actualSq=TV;
+
+predVar=PR;
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
+errors=actualSq-predVar;
+
+mae=Mean[Abs[errors]];
+
+mse=Mean[errors^2];
+
+rmse=Sqrt[mse];
+
+mape=Mean[Abs[errors/(actualSq+eps)]];
+
+qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
+rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
+
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
+bb2=bb[[All,1]];
+
+bb3=Flatten[trained[bb2]];
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
+agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
+PM[c_,b_]:={c-b,c+b};
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted RNN-GARCH"},PlotLabel->"RNN-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
+
   
     RNNGARCHSkewNORMAL[input_]:=Module[{datasel,nn,rLagSq,Data,Input1,r,r2,varR,  param, \[Omega]1 ,\[Alpha]1 ,\[Beta]1 ,omEst,alEst,beEst,skewEst, fitted,actualSq, predVar, training, net, trained, TR,PR, TV, m,aa,bb,bb2,bb3, rowHeadings1,colHeadings1,agdata3,CI}, Module[{}, datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
@@ -3301,34 +3742,94 @@ ll=Total[Log[2]+logPDF+logCDF];
 If[NumericQ[ll],ll/Length[r2],-10^15]];
 param=FindMaximum[{logLikelihood[om1,al1,be1,skew1],om1>0&&al1>0&&be1>0&&al1+be1<0.99},{{om1,0.01},{al1,0.05},{be1,0.7},{skew1,1}},Method->"InteriorPoint"];
 {omEst,alEst,beEst,skewEst}={om1,al1,be1,skew1}/. param[[2]];
-(*2. Fitted Values& Metrics*)fitted =Sqrt[FoldList[omEst+alEst #2+beEst #1&,varR,rLagSq][[2;;]]];
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
+(*2. Fitted Values& Metrics*)fitted =Sqrt[FoldList[omEst+alEst #2+beEst #1&,varR,rLagSq][[2;;]]]];
+ 
+
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
 net=NetChain[{GatedRecurrentLayer[5],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
 trained=NetTrain[net,training];
-TR=training[[Ceiling[0.8Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.8Length[training]] ;;Length[training]]][[All,2]]];
-m=Length[TV]; 
+
+TV=Flatten[testing[[All,2]]];
+
+m=Length[TV];
+
 actualSq=TV;
+
 predVar=PR;
-(*5. Metrics*)eps=10^-10;errors=actualSq-predVar;
-mae=Mean[Abs[errors]];mse=Mean[errors^2];rmse=Sqrt[mse];
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
+errors=actualSq-predVar;
+
+mae=Mean[Abs[errors]];
+
+mse=Mean[errors^2];
+
+rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
 PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted RNN-GARCH"},PlotLabel->"RNN-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left] ]]
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted RNN-GARCH"},PlotLabel->"RNN-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
 
      RNNGARCHMaxwell[input_]:=Module[{nn,Data,r, rLagSq,r2,varR,datasel,param, w1,a1,b1, fittedVolatility, actualSq, predVar,errors,lastH,persistence ,varForecast, sigForecast, trueVol, predVol,forecast,forecastVar,fitted, sigTrue,rLag,rTarget, training, net, trained, TR,PR, TV, m,aa,bb,bb2,bb3, rowHeadings1,colHeadings1,
 agdata3,CI},  datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
@@ -3353,33 +3854,95 @@ If[NumericQ[ll]&&Im[ll]==0,ll,-10^15]];
 paramMaxwell=FindMaximum[{maxwellLL[w,a,b],w>0&&a>=0&&b>=0&&a+b<0.99},{{w,0.1},{a,0.15},{b,0.7}},Method->"InteriorPoint",MaxIterations->2000,AccuracyGoal->8,PrecisionGoal->8] ;
 {w1,a1,b1}= {w,a,b}/.paramMaxwell[[2]];
 fitted=maxwellSigma[w1,a1,b1];
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
+ 
+
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
 net=NetChain[{GatedRecurrentLayer[5],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
 trained=NetTrain[net,training];
-TR=training[[Ceiling[0.8Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.8Length[training]] ;;Length[training]]][[All,2]]];
-m=Length[TV]; 
+
+TV=Flatten[testing[[All,2]]];
+
+m=Length[TV];
+
 actualSq=TV;
+
 predVar=PR;
-(*5. Metrics*)eps=10^-10;errors=actualSq-predVar;
-mae=Mean[Abs[errors]];mse=Mean[errors^2];rmse=Sqrt[mse];
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
+errors=actualSq-predVar;
+
+mae=Mean[Abs[errors]];
+
+mse=Mean[errors^2];
+
+rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
 PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted RNN-GARCH"},PlotLabel->"RNN-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left] ]
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted RNN-GARCH"},PlotLabel->"RNN-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
+
 RNNGARCHStudentT[input_]:=Module[{datasel,nn,Data,Input1,r,param, \[Omega]1 ,\[Alpha]1 ,\[Beta]1 , fitted, training, net, trained, TR,PR, TV, m,aa,bb,bb2,bb3, rowHeadings1,colHeadings1,
 agdata3,CI,\[Tau],actualSq,predVar,eps,errors }, Module[{}, datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
@@ -3399,36 +3962,95 @@ If[NumericQ[ll]&&Im[ll]==0,ll,-10^15]];
 {w1,a1,b1,v1}={w,a,b,v}/. paramStudent[[2]];
 (*fitted volatility*)sigForecast=studentSigma[w1,a1,b1];
 fitted=sigForecast;
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
+ 
+
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
 net=NetChain[{GatedRecurrentLayer[5],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
 trained=NetTrain[net,training];
-TR=training[[Ceiling[0.8Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.8Length[training]] ;;Length[training]]][[All,2]]];
+
+TV=Flatten[testing[[All,2]]];
+
+m=Length[TV];
+
 actualSq=TV;
+
 predVar=PR;
-(*Metrics*)eps=10^-10;
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
 errors=actualSq-predVar;
+
 mae=Mean[Abs[errors]];
+
 mse=Mean[errors^2];
+
 rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
 
-m=Length[TV]; aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
 PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted RNN-GARCH"},PlotLabel->"RNN-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted RNN-GARCH"},PlotLabel->"RNN-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
+
 
    RNNGARCHInverseGaussian[input_]:=Module[{datasel,nn,Data,Input1,r,rLagSq,r2,rLag,varR,paramIG,w1,a1,b1,lambda1,fitted,training,net,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1,agdata3,CI,sigForecast,actualSq,predVar,eps,errors},Module[{},datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
@@ -3450,35 +4072,95 @@ If[NumericQ[ll]&&Im[ll]==0,ll,-10^15]];
 {w1,a1,b1,lambda1}={w,a,b,lambda}/. paramIG[[2]];
 (*fitted volatility*)sigForecast=igSigma[w1,a1,b1];
 fitted=sigForecast;
-(*RNN training*)training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
+ 
+
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
 net=NetChain[{GatedRecurrentLayer[5],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
 trained=NetTrain[net,training];
-TR=training[[Ceiling[0.8Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.8Length[training]] ;;Length[training]]][[All,2]]];m=Length[TV];
+
+TV=Flatten[testing[[All,2]]];
+
+m=Length[TV];
+
 actualSq=TV;
+
 predVar=PR;
-(*Metrics*)eps=10^-10;
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
 errors=actualSq-predVar;
+
 mae=Mean[Abs[errors]];
+
 mse=Mean[errors^2];
+
 rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-(*Forecast*)aa=fitted[[Length[fitted]-8;;Length[fitted]]];
-bb=List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]);
+
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
-(*Forecast table*)rowHeadings1=Table[i,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values"};
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
+
 pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
-(*Confidence interval*)PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],1.96*StandardDeviation[bb3]/Sqrt[Length[aa]]]&,Range[Length[bb3]]];
-(*Forecast plot*)plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},DataRange->{Length[fitted],Length[fitted]+5},PlotLegends->{"Predicted Values","Confidence Interval"}];
-(*Tracking plot*)plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted RNN-GARCH"},PlotLabel->"RNN-GARCH Inverse Gaussian Fitting: Real vs Predicted"];
-(*Interactive display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+(*9. Approximate prediction intervals*)
+
+PM[c_,b_]:={c-b,c+b};
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted RNN-GARCH"},PlotLabel->"RNN-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
+
 RNNGARCHGED[input_]:=Module[{nn,Data,r,rLagSq,r2,varR,datasel,param,w1,a1,b1,g1,nu1,fittedVolatility,actualSq, lastH,eps,persistence,varForecast,fitted,trueVol,predVol,forecast,forecastVar,rLag,  training,net,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1, CI,  predVar, errors,agdata3 },datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
 Data=Reverse[Drop[Normal[datasel[[All,nn]]],1]];
@@ -3499,39 +4181,94 @@ param=FindMaximum[{gedLL[w,a,b,nu],w>0&&a>=0&&b>=0&&a+b<0.99&&nu>1},{{w,0.1},{a,
 {w1,a1,b1,nu1}={w,a,b,nu}/. param[[2]];
 fitted=gedSigma[w1,a1,b1];
  
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-net=NetChain[{GatedRecurrentLayer[10],LinearLayer[1]},"Input"->{50,1},"Output"->1];
-(*forward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];*)
+
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
+net=NetChain[{GatedRecurrentLayer[5],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
 trained=NetTrain[net,training];
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
+
+TV=Flatten[testing[[All,2]]];
+
+m=Length[TV];
+
 actualSq=TV;
+
 predVar=PR;
-(*Metrics*)eps=10^-10;
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
 errors=actualSq-predVar;
+
 mae=Mean[Abs[errors]];
+
 mse=Mean[errors^2];
+
 rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-m=Length[TV]; 
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
 PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted RNN-GARCH"},PlotLabel->"RNN-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted RNN-GARCH"},PlotLabel->"RNN-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
+
 
 
 RNNGARCHGamma[input_]:=Module[{nn,Data,r,rLagSq,r2,varR,datasel,param,w1,a1,b1,k1,trueVol,predVol,sigForecast,forecast,forecastVar,lastH,persistence,volForecast,agdata3,fitted,training,net,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1,CI,actualSq,predVar,eps,errors },datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
@@ -3552,40 +4289,95 @@ ll=Total[(k-1) Log[r2+eps]-r2/sig-k Log[sig]-LogGamma[k]];
 If[NumericQ[ll]&&Im[ll]==0,ll,-10^15]];param=FindMaximum[{gammaLL[w,a,b,k],w>0&&a>=0&&b>=0&&a+b<0.99&&k>0},{{w,0.1},{a,0.1},{b,0.7},{k,2}},Method->"InteriorPoint"];//Quiet;
 {w1,a1,b1,k1}={w,a,b,k}/. param[[2]] ;
 fitted=sigma[w1,a1,b1];
- 
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-net=NetChain[{GatedRecurrentLayer[10],LinearLayer[1]},"Input"->{50,1},"Output"->1];
+  
+
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
+net=NetChain[{GatedRecurrentLayer[5],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
 trained=NetTrain[net,training];
-(*forward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];*)
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
+
+TV=Flatten[testing[[All,2]]];
+
+m=Length[TV];
+
 actualSq=TV;
+
 predVar=PR;
-(*Metrics*)eps=10^-10;
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
 errors=actualSq-predVar;
+
 mae=Mean[Abs[errors]];
+
 mse=Mean[errors^2];
+
 rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-m=Length[TV]; 
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
 PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted RNN-GARCH"},PlotLabel->"RNN-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted RNN-GARCH"},PlotLabel->"RNN-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
+
 
   RNNGARCHLogNormal[input_]:=Module[{nn,Data,r,rLagSq,r2,varR,datasel,param,w1,a1,b1,sigForecast,trueVol,predVol,forecast,forecastVar,lastH,persistence,volForecast,agdata3,fitted,training,net,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1,CI,actualSq,predVar,eps,errors },datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
@@ -3603,40 +4395,95 @@ ll=Total[-Log[r2]-Log[sigArr[[2;;]]]-(Log[r2]^2)/(2 sigArr[[2;;]])];
 If[NumericQ[ll]&&Im[ll]==0,ll,-10^15]];
 param=FindMaximum[{logNormalLL[w,a,b],w>0&&a>=0&&b>=0&&a+b<0.99},{{w,0.1},{a,0.1},{b,0.7}},Method->"InteriorPoint"];
 {w1,a1,b1}={w,a,b}/. param[[2]];//Quiet;fitted=sigma[w1,a1,b1];
- 
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-net=NetChain[{GatedRecurrentLayer[10],LinearLayer[1]},"Input"->{50,1},"Output"->1];
+  
+
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
+net=NetChain[{GatedRecurrentLayer[5],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
 trained=NetTrain[net,training];
-(*forward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];*)
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
+
+TV=Flatten[testing[[All,2]]];
+
+m=Length[TV];
+
 actualSq=TV;
+
 predVar=PR;
-(*Metrics*)eps=10^-10;
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
 errors=actualSq-predVar;
+
 mae=Mean[Abs[errors]];
+
 mse=Mean[errors^2];
+
 rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-m=Length[TV]; 
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
 PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted RNN-GARCH"},PlotLabel->"RNN-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted RNN-GARCH"},PlotLabel->"RNN-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
+
 
    RNNGARCHGumbel[input_]:=Module[{nn,Data,r,rLagSq,r2,varR,datasel,param,w1,a1,b1,sigForecast,trueVol,predVol,forecast,forecastVar,  lastH,  persistence, volForecast, agdata3,fitted,training,net,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1, CI,  actualSq,predVar,eps,errors },datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
@@ -3656,39 +4503,95 @@ param=FindMaximum[{gumbelLL[w,a,b],w>0&&a>=0&&b>=0&&a+b<0.99},{{w,0.1},{a,0.1},{
 {w1,a1,b1}={w,a,b}/. param[[2]];
 fitted=sigma[w1,a1,b1];
  
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-net=NetChain[{GatedRecurrentLayer[10],LinearLayer[1]},"Input"->{50,1},"Output"->1];
+ 
+
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
+net=NetChain[{GatedRecurrentLayer[5],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
 trained=NetTrain[net,training];
-(*forward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];*)
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
+
+TV=Flatten[testing[[All,2]]];
+
+m=Length[TV];
+
 actualSq=TV;
+
 predVar=PR;
-(*Metrics*)eps=10^-10;
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
 errors=actualSq-predVar;
+
 mae=Mean[Abs[errors]];
+
 mse=Mean[errors^2];
+
 rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-m=Length[TV]; 
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
 PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted RNN-GARCH"},PlotLabel->"RNN-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted RNN-GARCH"},PlotLabel->"RNN-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
+
    RNNGARCHFRatio[input_]:=Module[{nn,Data,datasel,Input1,r,rLagSq,r2,varR,param,w1,a1,b1,n1,m1,sigma,sigForecast,trueVol,predVol,lastH,volForecast,forecast,forecastVar,agdata3,persistence,eps,fitted,training,net,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1,CI,actualSq,predVar,errors},datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 eps=10^-20;
 nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
@@ -3704,40 +4607,95 @@ zt=r2^2/h[[2;;]];
 ll=Total[fLogPDF[#,n,m]&/@zt-Log[h[[2;;]]]/2];
 If[NumericQ[ll]&&Abs[ll]<10^15,ll,-10^15]]; param=Quiet@FindMaximum[{fLL[w,a,b,n,m],w>0&&a>=0&&b>=0&&a+b<0.99&&n>0&&m>0},{{w,0.0001},{a,0.1},{b,0.8},{n,5},{m,10}},Method->"InteriorPoint"];
 {w1,a1,b1,n1,m1}={w,a,b,n,m}/. param[[2]]; fitted=sigma[w1,a1,b1];
- 
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-net=NetChain[{GatedRecurrentLayer[10],LinearLayer[1]},"Input"->{50,1},"Output"->1];
+  
+
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
+net=NetChain[{GatedRecurrentLayer[5],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
 trained=NetTrain[net,training];
-(*forward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];*)
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
+
+TV=Flatten[testing[[All,2]]];
+
+m=Length[TV];
+
 actualSq=TV;
+
 predVar=PR;
-(*Metrics*)eps=10^-10;
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
 errors=actualSq-predVar;
+
 mae=Mean[Abs[errors]];
+
 mse=Mean[errors^2];
+
 rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-m=Length[TV]; 
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
 PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted RNN-GARCH"},PlotLabel->"RNN-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted RNN-GARCH"},PlotLabel->"RNN-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
+
 
       
     RNNGARCHCauchy[input_]:=Module[{nn,Data,r,rLagSq,r2,varR,datasel,param,w1,a1,b1,sigForecast,trueVol,predVol,forecast,forecastVar,  lastH,  persistence, volForecast, agdata3,fitted,training,net,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1, CI,  actualSq,predVar,eps,errors },datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
@@ -3757,40 +4715,95 @@ If[NumericQ[ll]&&Im[ll]==0,ll,-10^15]];
 param=FindMaximum[{cauchyLL[w,a,b],w>0&&a>=0&&b>=0&&a+b<0.99},{{w,0.1},{a,0.1},{b,0.7}},Method->"InteriorPoint"];//Quiet;
 {w1,a1,b1}={w,a,b}/. param[[2]];
 fitted=sigma[w1,a1,b1];
- 
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-net=NetChain[{GatedRecurrentLayer[10],LinearLayer[1]},"Input"->{50,1},"Output"->1];
+  
+
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
+net=NetChain[{GatedRecurrentLayer[5],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
 trained=NetTrain[net,training];
-(*forward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];*)
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
+
+TV=Flatten[testing[[All,2]]];
+
+m=Length[TV];
+
 actualSq=TV;
+
 predVar=PR;
-(*Metrics*)eps=10^-10;
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
 errors=actualSq-predVar;
+
 mae=Mean[Abs[errors]];
+
 mse=Mean[errors^2];
+
 rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-m=Length[TV]; 
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
 PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted RNN-GARCH"},PlotLabel->"RNN-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted RNN-GARCH"},PlotLabel->"RNN-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
+
    RNNGARCHHalfNormal[input_]:=Module[{nn,Data,r,rLagSq,r2,rLag,varR,datasel,param,w1,a1,b1, trueVol,predVol,forecast,forecastVar, lastH,persistence,volForecast,agdata3 ,eps ,fitted,training,net,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1, CI, sigForecast,actualSq,predVar, errors },datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
 eps=10^-10;
@@ -3811,39 +4824,93 @@ param=Quiet@FindMaximum[{halfNormalLL[w,a,b],w>0&&a>=0&&b>=0&&a+b<0.99},{{w,0.05
 {w1,a1,b1}={w,a,b}/. param[[2]];
 fitted=sigma[w1,a1,b1];
  
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-net=NetChain[{GatedRecurrentLayer[10],LinearLayer[1]},"Input"->{50,1},"Output"->1];
+
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
+net=NetChain[{GatedRecurrentLayer[5],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
 trained=NetTrain[net,training];
-(*forward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];*)
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
+
+TV=Flatten[testing[[All,2]]];
+
+m=Length[TV];
+
 actualSq=TV;
+
 predVar=PR;
-(*Metrics*)eps=10^-10;
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
 errors=actualSq-predVar;
+
 mae=Mean[Abs[errors]];
+
 mse=Mean[errors^2];
+
 rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-m=Length[TV]; 
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
 PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted RNN-GARCH"},PlotLabel->"RNN-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted RNN-GARCH"},PlotLabel->"RNN-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
 
 LSTMGARCHSkewT[input_]:=Module[{datasel,nn,Data,Input1,r,rLagSq,r2,rLag,varR,paramSkewT,w1,a1,b1,v1,lambda1,fitted,training,net,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1,agdata3,CI, sigForecast },Module[{},datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
@@ -3867,34 +4934,93 @@ If[NumericQ[ll]&&Im[ll]==0,ll,-10^15]];
 {w1,a1,b1,v1,lambda1}={w,a,b,v,lambda}/. paramSkewT[[2]];
 (*fitted volatility*)sigForecast=skewSigma[w1,a1,b1];
 fitted=sigForecast;
-(*error metrics*)trueVol=r2^2;
-predVol=sigForecast[[2;;]];
-mae=Mean[Abs[trueVol-predVol]];
-mse=Mean[(trueVol-predVol)^2];
-rmse=Sqrt[mse];
-mape=Mean[Abs[(trueVol-predVol)/(trueVol+10^-10)]];
-rsq=1-(Total[(trueVol-predVol)^2]/Total[(trueVol-Mean[trueVol])^2]);
-qlike=Mean[(trueVol/predVol)-Log[trueVol/predVol]-1];
-(*RNN training*)training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
+
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
 net=NetChain[{LongShortTermMemoryLayer[10],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
 trained=NetTrain[net,training];
-TR=training[[Ceiling[0.8 Length[training]];;Length[training]]][[All,1]];
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.8 Length[training]];;Length[training]]][[All,2]]];
+
+TV=Flatten[testing[[All,2]]];
+
 m=Length[TV];
-(*forecasting*)aa=fitted[[Length[fitted]-8;;Length[fitted]]];
-bb=List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]);
+
+actualSq=TV;
+
+predVar=PR;
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
+errors=actualSq-predVar;
+
+mae=Mean[Abs[errors]];
+
+mse=Mean[errors^2];
+
+rmse=Sqrt[mse];
+
+mape=Mean[Abs[errors/(actualSq+eps)]];
+
+qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
+rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
+
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
-(*forecast table*)rowHeadings1=Table[i,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values"};
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
+
 pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
-(*confidence intervals*)PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],1.96 StandardDeviation[bb3]/Sqrt[Length[aa]]]&,Range[Length[bb3]]];
-(*forecast plot*)plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},DataRange->{Length[fitted],Length[fitted]+5},PlotLegends->{"Predicted Values","Confidence Interval"}];
-(*tracking plot*)plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted RNN-GARCH"},PlotLabel->"LSTM-GARCH Skew-t Fitting: Real vs Predicted"];
-(*interactive display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+(*9. Approximate prediction intervals*)
+
+PM[c_,b_]:={c-b,c+b};
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted LSTM-GARCH"},PlotLabel->"LSTM-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
 LSTMGARCHRayleigh[input_]:=Module[{datasel,nn,Data,Input1,r,param, \[Omega]1 ,\[Alpha]1 ,\[Beta]1 , fitted, training, net, trained, TR,PR, TV, m,aa,bb,bb2,bb3, rowHeadings1,colHeadings1,
 agdata3,CI}, Module[{}, datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]]];
 nn=ChoiceDialog["Select the required column from your CSV file:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
@@ -3910,27 +5036,93 @@ r2=r[[2;;-1]];
 ll[\[Omega]1,\[Alpha]1,\[Beta]1]=Plus@@(-(r2^2/(2 \[Sigma]sqr^2))+Log[r2]-2 Log[\[Sigma]sqr]);
 param =NMaximize[{ll[\[Omega]1,\[Alpha]1,\[Beta]1],\[Alpha]1>0,\[Beta]1>0 ,\[Alpha]1+\[Beta]1<1},{\[Omega]1,\[Alpha]1,\[Beta]1},WorkingPrecision->19,MaxIterations->500];
 {\[Omega]1,\[Alpha]1,\[Beta]1}={\[Omega]1,\[Alpha]1,\[Beta]1}/.param[[2]];];
-fitted=Map[  \[Sigma]sqr[[#]] &, Range[Length[\[Sigma]sqr]]];
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
+
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
 net=NetChain[{LongShortTermMemoryLayer[10],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
 trained=NetTrain[net,training];
-TR=training[[Ceiling[0.8Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.8Length[training]] ;;Length[training]]][[All,2]]];
-m=Length[TV]; RMSE=RootMeanSquare[TV-PR];
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+TV=Flatten[testing[[All,2]]];
+
+m=Length[TV];
+
+actualSq=TV;
+
+predVar=PR;
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
+errors=actualSq-predVar;
+
+mae=Mean[Abs[errors]];
+
+mse=Mean[errors^2];
+
+rmse=Sqrt[mse];
+
+mape=Mean[Abs[errors/(actualSq+eps)]];
+
+qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
+rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
+
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
 PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- 
-Manipulate[  Grid[ {{Button["forecasted volatility values" ,Print[pred],ImageSize->180],Button["Root Mean Square Error", Print["The Root Mean Square Error is:",RMSE],ImageSize->180]},{Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}}],ControlPlacement->Left ]]
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted LSTM-GARCH"},PlotLabel->"LSTM-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
 
 
 
@@ -3952,26 +5144,93 @@ param =FindMaximum[{ll[\[Omega]1,\[Alpha]1,\[Beta]1]},{{\[Omega]1,0.000001,0},{\
 
 {\[Omega]1,\[Alpha]1,\[Beta]1}={\[Omega]1,\[Alpha]1,\[Beta]1}/.param[[2]];];
 fitted=Map[  \[Sigma]sqr[[#]] &, Range[Length[\[Sigma]sqr]]];
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
+
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
 net=NetChain[{LongShortTermMemoryLayer[10],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
 trained=NetTrain[net,training];
-TR=training[[Ceiling[0.8Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.8Length[training]] ;;Length[training]]][[All,2]]];
-m=Length[TV]; RMSE=RootMeanSquare[TV-PR];
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+TV=Flatten[testing[[All,2]]];
+
+m=Length[TV];
+
+actualSq=TV;
+
+predVar=PR;
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
+errors=actualSq-predVar;
+
+mae=Mean[Abs[errors]];
+
+mse=Mean[errors^2];
+
+rmse=Sqrt[mse];
+
+mape=Mean[Abs[errors/(actualSq+eps)]];
+
+qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
+rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
+
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
 PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- 
-Manipulate[  Grid[ {{Button["forecasted volatility values" ,Print[pred],ImageSize->180],Button["Root Mean Square Error", Print["The Root Mean Square Error is:",RMSE],ImageSize->180]},{Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}}],ControlPlacement->Left ]]
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted LSTM-GARCH"},PlotLabel->"LSTM-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
    LSTMGARCHNormal[input_]:=Module[{datasel,nn,Data,Input1,r,r2,rLagSq,varR,\[Omega]1,\[Alpha]1,\[Beta]1,logLikelihood,param,omEst,alEst,beEst,fittedVariance,actualSq,predVar,eps,errors,lastH,h1,volForecast,agdata3,fitted,training,net,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1,CI },(*1. Data Processing*)datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
 Data=N[Reverse[Drop[Normal[datasel[[All,nn]]],1]]];
@@ -3988,39 +5247,93 @@ Total[-0.5*(zt^2+Log[2*Pi]+Log[h])]/Length[r2]];
 {omEst,alEst,beEst}={om1,al1,be1}/. param[[2]];
 (*4. Fitted Values and Error Metrics*)fitted =FoldList[omEst+alEst*#2+beEst*#1&,varR,rLagSq][[2;;]];
  
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-net=NetChain[{LongShortTermMemoryLayer[10],LinearLayer[1]},"Input"->{50,1},"Output"->1];
+
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
+net=NetChain[{LongShortTermMemoryLayer[10],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
 trained=NetTrain[net,training];
-(*forward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];*)
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
+
+TV=Flatten[testing[[All,2]]];
+
+m=Length[TV];
+
 actualSq=TV;
+
 predVar=PR;
-(*Metrics*)eps=10^-10;
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
 errors=actualSq-predVar;
+
 mae=Mean[Abs[errors]];
+
 mse=Mean[errors^2];
+
 rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-m=Length[TV]; 
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
 PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted LSTM-GARCH"},PlotLabel->"LSTM-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted LSTM-GARCH"},PlotLabel->"LSTM-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
     LSTMGARCHExtremeValue[input_]:=Module[{nn,Data,r,r2,varR,datasel,param,\[Omega]1,\[Alpha]1,\[Beta]1,fittedVolatility,trueVol,predVol,forecast,forecastVar, lastH,persistence,varForecast,volForecast,agdata3, multiStepForecast,fitted,training,net,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1,agdata3,CI, sigForecast,actualSq,predVar,eps,errors }, datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
 Data=Reverse[Drop[Normal[datasel[[All,nn]]],1]];
@@ -4033,39 +5346,93 @@ r2=r[[2;;]]; varR=Variance[r];
 {\[Omega]1,\[Alpha]1,\[Beta]1}={\[Omega]1,\[Alpha]1,\[Beta]1}/. param[[2]];//Quiet;
  fitted=sigmaEV[\[Omega]1,\[Alpha]1,\[Beta]1]; //Quiet;
  
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-net=NetChain[{LongShortTermMemoryLayer[10],LinearLayer[1]},"Input"->{50,1},"Output"->1];
+
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
+net=NetChain[{LongShortTermMemoryLayer[10],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
 trained=NetTrain[net,training];
-(*forward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];*)
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
+
+TV=Flatten[testing[[All,2]]];
+
+m=Length[TV];
+
 actualSq=TV;
+
 predVar=PR;
-(*Metrics*)eps=10^-10;
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
 errors=actualSq-predVar;
+
 mae=Mean[Abs[errors]];
+
 mse=Mean[errors^2];
+
 rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-m=Length[TV]; 
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
 PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted LSTM-GARCH"},PlotLabel->"LSTM-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted LSTM-GARCH"},PlotLabel->"LSTM-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
 LSTMGARCHGED[input_]:=Module[{nn,Data,r,rLagSq,r2,varR,datasel,param,w1,a1,b1,g1,nu1,fittedVolatility,actualSq, lastH,eps,persistence,varForecast,fitted,trueVol,predVol,forecast,forecastVar,rLag,  training,net,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1, CI,  predVar, errors,agdata3 },datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
 Data=Reverse[Drop[Normal[datasel[[All,nn]]],1]];
@@ -4086,41 +5453,94 @@ param=FindMaximum[{gedLL[w,a,b,nu],w>0&&a>=0&&b>=0&&a+b<0.99&&nu>1},{{w,0.1},{a,
 {w1,a1,b1,nu1}={w,a,b,nu}/. param[[2]];
 fitted=gedSigma[w1,a1,b1];
  
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-net=NetChain[{LongShortTermMemoryLayer[10],LinearLayer[1]},"Input"->{50,1},"Output"->1];
-trained=NetTrain[net,training];
-(*forward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];*)
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
-PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
-actualSq=TV;
-predVar=PR;
-(*Metrics*)eps=10^-10;
-errors=actualSq-predVar;
-mae=Mean[Abs[errors]];
-mse=Mean[errors^2];
-rmse=Sqrt[mse];
-mape=Mean[Abs[errors/(actualSq+eps)]];
-qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
-rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-m=Length[TV]; 
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
-bb2=bb[[All,1]];
-bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
-agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
-PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted LSTM-GARCH"},PlotLabel->"LSTM-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
 
-    LSTMGARCHSkewNORMAL[input_]:=Module[{datasel,nn,rLagSq,Data,Input1,r,r2,varR,  param, \[Omega]1 ,\[Alpha]1 ,\[Beta]1 ,omEst,alEst,beEst,skewEst, fitted,actualSq, predVar, training, net, trained, TR,PR, TV, m,aa,bb,bb2,bb3, rowHeadings1,colHeadings1,
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
+net=NetChain[{LongShortTermMemoryLayer[10],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
+trained=NetTrain[net,training];
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
+PR=Flatten[trained[TR]];
+
+TV=Flatten[testing[[All,2]]];
+
+m=Length[TV];
+
+actualSq=TV;
+
+predVar=PR;
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
+errors=actualSq-predVar;
+
+mae=Mean[Abs[errors]];
+
+mse=Mean[errors^2];
+
+rmse=Sqrt[mse];
+
+mape=Mean[Abs[errors/(actualSq+eps)]];
+
+qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
+rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
+
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
+bb2=bb[[All,1]];
+
+bb3=Flatten[trained[bb2]];
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
+agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
+PM[c_,b_]:={c-b,c+b};
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted LSTM-GARCH"},PlotLabel->"LSTM-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
+LSTMGARCHSkewNORMAL[input_]:=Module[{datasel,nn,rLagSq,Data,Input1,r,r2,varR,  param, \[Omega]1 ,\[Alpha]1 ,\[Beta]1 ,omEst,alEst,beEst,skewEst, fitted,actualSq, predVar, training, net, trained, TR,PR, TV, m,aa,bb,bb2,bb3, rowHeadings1,colHeadings1,
 agdata3,CI}, Module[{}, datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
 Data=Reverse[Drop[Normal[datasel[[All,nn]]],1]];
@@ -4138,35 +5558,96 @@ ll=Total[Log[2]+logPDF+logCDF];
 If[NumericQ[ll],ll/Length[r2],-10^15]];
 param=FindMaximum[{logLikelihood[om1,al1,be1,skew1],om1>0&&al1>0&&be1>0&&al1+be1<0.99},{{om1,0.01},{al1,0.05},{be1,0.7},{skew1,1}},Method->"InteriorPoint"];
 {omEst,alEst,beEst,skewEst}={om1,al1,be1,skew1}/. param[[2]];
-(*2. Fitted Values& Metrics*)fitted =Sqrt[FoldList[omEst+alEst #2+beEst #1&,varR,rLagSq][[2;;]]];
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-net=NetChain[{LongShortTermMemoryLayer[10],LinearLayer[1]},"Input"->{4,1},"Output"->1];trained=NetTrain[net,training];
+(*2. Fitted Values& Metrics*)fitted =Sqrt[FoldList[omEst+alEst #2+beEst #1&,varR,rLagSq][[2;;]]]];
+
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
+net=NetChain[{LongShortTermMemoryLayer[10],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
 trained=NetTrain[net,training];
-TR=training[[Ceiling[0.8Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.8Length[training]] ;;Length[training]]][[All,2]]];
-m=Length[TV]; 
+
+TV=Flatten[testing[[All,2]]];
+
+m=Length[TV];
+
 actualSq=TV;
+
 predVar=PR;
-(*5. Metrics*)eps=10^-10;errors=actualSq-predVar;
-mae=Mean[Abs[errors]];mse=Mean[errors^2];rmse=Sqrt[mse];
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
+errors=actualSq-predVar;
+
+mae=Mean[Abs[errors]];
+
+mse=Mean[errors^2];
+
+rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
 PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted LSTM-GARCH"},PlotLabel->"LSTM-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left] ]]
-     LSTMGARCHMaxwell[input_]:=Module[{nn,Data,r, rLagSq,r2,varR,datasel,param, w1,a1,b1, fittedVolatility, actualSq, predVar,errors,lastH,persistence ,varForecast, sigForecast, trueVol, predVol,forecast,forecastVar,fitted, sigTrue,rLag,rTarget, training, net, trained, TR,PR, TV, m,aa,bb,bb2,bb3, rowHeadings1,colHeadings1,
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted LSTM-GARCH"},PlotLabel->"LSTM-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+
+LSTMGARCHMaxwell[Input_]:=Module[{nn,Data,r, rLagSq,r2,varR,datasel,param, w1,a1,b1, fittedVolatility, actualSq, predVar,errors,lastH,persistence ,varForecast, sigForecast, trueVol, predVol,forecast,forecastVar,fitted, sigTrue,rLag,rTarget, training, net, trained, TR,PR, TV, m,aa,bb,bb2,bb3, rowHeadings1,colHeadings1,
 agdata3,CI},  datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
 Data=Reverse[Drop[Normal[datasel[[All,nn]]],1]];
@@ -4189,33 +5670,93 @@ If[NumericQ[ll]&&Im[ll]==0,ll,-10^15]];
 paramMaxwell=FindMaximum[{maxwellLL[w,a,b],w>0&&a>=0&&b>=0&&a+b<0.99},{{w,0.1},{a,0.15},{b,0.7}},Method->"InteriorPoint",MaxIterations->2000,AccuracyGoal->8,PrecisionGoal->8] ;
 {w1,a1,b1}= {w,a,b}/.paramMaxwell[[2]];
 fitted=maxwellSigma[w1,a1,b1];
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-net=NetChain[{LongShortTermMemoryLayer[10],LinearLayer[1]},"Input"->{4,1},"Output"->1];trained=NetTrain[net,training];
-TR=training[[Ceiling[0.8Length[training]];;Length[training]]][[All,1]] ;
+
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
+net=NetChain[{LongShortTermMemoryLayer[10],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
 trained=NetTrain[net,training];
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.8Length[training]] ;;Length[training]]][[All,2]]];
-m=Length[TV]; 
+
+TV=Flatten[testing[[All,2]]];
+
+m=Length[TV];
+
 actualSq=TV;
+
 predVar=PR;
-(*5. Metrics*)eps=10^-10;errors=actualSq-predVar;
-mae=Mean[Abs[errors]];mse=Mean[errors^2];rmse=Sqrt[mse];
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
+errors=actualSq-predVar;
+
+mae=Mean[Abs[errors]];
+
+mse=Mean[errors^2];
+
+rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
 PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted RNN-GARCH"},PlotLabel->"LSTM-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left] ]
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted LSTM-GARCH"},PlotLabel->"LSTM-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
 
   LSTMGARCHStudentT[input_]:=Module[{datasel,nn,Data,Input1,r,param, \[Omega]1 ,\[Alpha]1 ,\[Beta]1 , fitted, training, net, trained, TR,PR, TV, m,aa,bb,bb2,bb3, rowHeadings1,colHeadings1,
 agdata3,CI,\[Tau]}, Module[{}, datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
@@ -4236,25 +5777,93 @@ If[NumericQ[ll]&&Im[ll]==0,ll,-10^15]];
 {w1,a1,b1,v1}={w,a,b,v}/. paramStudent[[2]];
 (*fitted volatility*)sigForecast=studentSigma[w1,a1,b1];
 fitted=sigForecast;
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
+
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
 net=NetChain[{LongShortTermMemoryLayer[10],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
 trained=NetTrain[net,training];
-TR=training[[Ceiling[0.8Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.8Length[training]] ;;Length[training]]][[All,2]]];
-m=Length[TV]; aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+TV=Flatten[testing[[All,2]]];
+
+m=Length[TV];
+
+actualSq=TV;
+
+predVar=PR;
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
+errors=actualSq-predVar;
+
+mae=Mean[Abs[errors]];
+
+mse=Mean[errors^2];
+
+rmse=Sqrt[mse];
+
+mape=Mean[Abs[errors/(actualSq+eps)]];
+
+qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
+rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
+
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
 PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted LSTM-GARCH"},PlotLabel->"BiLSTM-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted LSTM-GARCH"},PlotLabel->"LSTM-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
 
   LSTMGARCHInverseGaussian[input_]:=Module[{datasel,nn,Data,Input1,r,rLagSq,r2,rLag,varR,paramIG,w1,a1,b1,lambda1,fitted,training,net,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1,agdata3,CI,sigForecast,actualSq,predVar,eps,errors},Module[{},datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
@@ -4276,35 +5885,93 @@ If[NumericQ[ll]&&Im[ll]==0,ll,-10^15]];
 {w1,a1,b1,lambda1}={w,a,b,lambda}/. paramIG[[2]];
 (*fitted volatility*)sigForecast=igSigma[w1,a1,b1];
 fitted=sigForecast;
-(*RNN training*)training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
+
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
 net=NetChain[{LongShortTermMemoryLayer[10],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
 trained=NetTrain[net,training];
-TR=training[[Ceiling[0.8Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.8Length[training]] ;;Length[training]]][[All,2]]];m=Length[TV];
+
+TV=Flatten[testing[[All,2]]];
+
+m=Length[TV];
+
 actualSq=TV;
+
 predVar=PR;
-(*Metrics*)eps=10^-10;
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
 errors=actualSq-predVar;
+
 mae=Mean[Abs[errors]];
+
 mse=Mean[errors^2];
+
 rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-(*Forecast*)aa=fitted[[Length[fitted]-8;;Length[fitted]]];
-bb=List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]);
+
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
-(*Forecast table*)rowHeadings1=Table[i,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values"};
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
+
 pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
-(*Confidence interval*)PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],1.96*StandardDeviation[bb3]/Sqrt[Length[aa]]]&,Range[Length[bb3]]];
-(*Forecast plot*)plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},DataRange->{Length[fitted],Length[fitted]+5},PlotLegends->{"Predicted Values","Confidence Interval"}];
-(*Tracking plot*)plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted LSTM-GARCH"},PlotLabel->"RNN-GARCH Inverse Gaussian Fitting: Real vs Predicted"];
-(*Interactive display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+(*9. Approximate prediction intervals*)
+
+PM[c_,b_]:={c-b,c+b};
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted LSTM-GARCH"},PlotLabel->"LSTM-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
    LSTMGARCHGamma[input_]:=Module[{nn,Data,r,rLagSq,r2,varR,datasel,param,w1,a1,b1,k1,sigForecast,trueVol,predVol,forecast,forecastVar,  lastH,  persistence, volForecast, agdata3,fitted,training,net,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1,agdata3,CI, sigForecast,actualSq,predVar,eps,errors },datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
 Data=Reverse[Drop[Normal[datasel[[All,nn]]],1]];
@@ -4323,40 +5990,93 @@ ll=Total[(k-1) Log[r2+eps]-r2/sig-k Log[sig]-LogGamma[k]];
 If[NumericQ[ll]&&Im[ll]==0,ll,-10^15]];param=FindMaximum[{gammaLL[w,a,b,k],w>0&&a>=0&&b>=0&&a+b<0.99&&k>0},{{w,0.1},{a,0.1},{b,0.7},{k,2}},Method->"InteriorPoint"];//Quiet;
 {w1,a1,b1,k1}={w,a,b,k}/. param[[2]] ;
 fitted=sigma[w1,a1,b1];
- 
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-net=NetChain[{LongShortTermMemoryLayer[10],LinearLayer[1]},"Input"->{50,1},"Output"->1];
+
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
+net=NetChain[{LongShortTermMemoryLayer[10],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
 trained=NetTrain[net,training];
-(*forward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];*)
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
+
+TV=Flatten[testing[[All,2]]];
+
+m=Length[TV];
+
 actualSq=TV;
+
 predVar=PR;
-(*Metrics*)eps=10^-10;
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
 errors=actualSq-predVar;
+
 mae=Mean[Abs[errors]];
+
 mse=Mean[errors^2];
+
 rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-m=Length[TV]; 
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
 PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted LSTM-GARCH"},PlotLabel->"LSTM-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted LSTM-GARCH"},PlotLabel->"LSTM-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
 
   LSTMGARCHLogNormal[input_]:=Module[{nn,Data,r,rLagSq,r2,varR,datasel,param,w1,a1,b1,sigForecast,trueVol,predVol,forecast,forecastVar,  lastH,  persistence, volForecast, agdata3,fitted,training,net,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1,agdata3,CI, sigForecast,actualSq,predVar,eps,errors },datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
@@ -4375,39 +6095,93 @@ If[NumericQ[ll]&&Im[ll]==0,ll,-10^15]];
 param=FindMaximum[{logNormalLL[w,a,b],w>0&&a>=0&&b>=0&&a+b<0.99},{{w,0.1},{a,0.1},{b,0.7}},Method->"InteriorPoint"];
 {w1,a1,b1}={w,a,b}/. param[[2]];//Quiet;fitted=sigma[w1,a1,b1];
  
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-net=NetChain[{LongShortTermMemoryLayer[10],LinearLayer[1]},"Input"->{50,1},"Output"->1];
+
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
+net=NetChain[{LongShortTermMemoryLayer[10],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
 trained=NetTrain[net,training];
-(*forward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];*)
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
+
+TV=Flatten[testing[[All,2]]];
+
+m=Length[TV];
+
 actualSq=TV;
+
 predVar=PR;
-(*Metrics*)eps=10^-10;
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
 errors=actualSq-predVar;
+
 mae=Mean[Abs[errors]];
+
 mse=Mean[errors^2];
+
 rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-m=Length[TV]; 
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
 PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted LSTM-GARCH"},PlotLabel->"LSTM-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted LSTM-GARCH"},PlotLabel->"LSTM-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
 
    LSTMGARCHGumbel[input_]:=Module[{nn,Data,r,rLagSq,r2,varR,datasel,param,w1,a1,b1,sigForecast,trueVol,predVol,forecast,forecastVar,  lastH,  persistence, volForecast, agdata3,fitted,training,net,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1,agdata3,CI, sigForecast,actualSq,predVar,eps,errors },datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
@@ -4426,40 +6200,93 @@ If[NumericQ[ll]&&Im[ll]==0,ll,-10^15]];
 param=FindMaximum[{gumbelLL[w,a,b],w>0&&a>=0&&b>=0&&a+b<0.99},{{w,0.1},{a,0.1},{b,0.7}},Method->"InteriorPoint"]//Quiet;
 {w1,a1,b1}={w,a,b}/. param[[2]];
 fitted=sigma[w1,a1,b1];
- 
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-net=NetChain[{LongShortTermMemoryLayer[10],LinearLayer[1]},"Input"->{50,1},"Output"->1];
+
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
+net=NetChain[{LongShortTermMemoryLayer[10],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
 trained=NetTrain[net,training];
-(*forward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];*)
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
+
+TV=Flatten[testing[[All,2]]];
+
+m=Length[TV];
+
 actualSq=TV;
+
 predVar=PR;
-(*Metrics*)eps=10^-10;
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
 errors=actualSq-predVar;
+
 mae=Mean[Abs[errors]];
+
 mse=Mean[errors^2];
+
 rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-m=Length[TV]; 
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
 PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted LSTM-GARCH"},PlotLabel->"LSTM-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted LSTM-GARCH"},PlotLabel->"LSTM-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
 
 LSTMGARCHFRatio[input_]:=Module[{nn,Data,datasel,Input1,r,rLagSq,r2,varR,param,w1,a1,b1,n1,m1,sigma,  trueVol,predVol, lastH,volForecast,forecast, forecastVar,agdata3,persistence, eps,fitted,training,net,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1, CI, sigForecast,actualSq,predVar, errors },datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 eps=10^-20;
@@ -4477,39 +6304,92 @@ ll=Total[fLogPDF[#,n,m]&/@zt-Log[h[[2;;]]]/2];
 If[NumericQ[ll]&&Abs[ll]<10^15,ll,-10^15]]; param=Quiet@FindMaximum[{fLL[w,a,b,n,m],w>0&&a>=0&&b>=0&&a+b<0.99&&n>0&&m>0},{{w,0.0001},{a,0.1},{b,0.8},{n,5},{m,10}},Method->"InteriorPoint"];
 {w1,a1,b1,n1,m1}={w,a,b,n,m}/. param[[2]]; fitted=sigma[w1,a1,b1];
  
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-net=NetChain[{LongShortTermMemoryLayer[10],LinearLayer[1]},"Input"->{50,1},"Output"->1];
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
+net=NetChain[{LongShortTermMemoryLayer[10],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
 trained=NetTrain[net,training];
-(*forward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];*)
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
+
+TV=Flatten[testing[[All,2]]];
+
+m=Length[TV];
+
 actualSq=TV;
+
 predVar=PR;
-(*Metrics*)eps=10^-10;
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
 errors=actualSq-predVar;
+
 mae=Mean[Abs[errors]];
+
 mse=Mean[errors^2];
+
 rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-m=Length[TV]; 
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
 PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted LSTM-GARCH"},PlotLabel->"LSTM-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted LSTM-GARCH"},PlotLabel->"LSTM-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
 
     LSTMGARCHCauchy[input_]:=Module[{nn,Data,r,rLagSq,r2,varR,datasel,param,w1,a1,b1,sigForecast,trueVol,predVol,forecast,forecastVar,lastH,persistence,volForecast,agdata3,fitted,training,net,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1,CI,actualSq,predVar,eps,errors },datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
@@ -4529,39 +6409,93 @@ param=FindMaximum[{cauchyLL[w,a,b],w>0&&a>=0&&b>=0&&a+b<0.99},{{w,0.1},{a,0.1},{
 {w1,a1,b1}={w,a,b}/. param[[2]];
 fitted=sigma[w1,a1,b1];
  
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-net=NetChain[{LongShortTermMemoryLayer[10],LinearLayer[1]},"Input"->{50,1},"Output"->1];
+
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
+net=NetChain[{LongShortTermMemoryLayer[10],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
 trained=NetTrain[net,training];
-(*forward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];*)
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
+
+TV=Flatten[testing[[All,2]]];
+
+m=Length[TV];
+
 actualSq=TV;
+
 predVar=PR;
-(*Metrics*)eps=10^-10;
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
 errors=actualSq-predVar;
+
 mae=Mean[Abs[errors]];
+
 mse=Mean[errors^2];
+
 rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-m=Length[TV]; 
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
 PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted LSTM-GARCH"},PlotLabel->"LSTM-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted LSTM-GARCH"},PlotLabel->"LSTM-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
    LSTMGARCHHalfNormal[input_]:=Module[{nn,Data,r,rLagSq,r2,rLag,varR,datasel,param,w1,a1,b1,sigForecast,trueVol,predVol,forecast,forecastVar, lastH,persistence,volForecast, eps ,fitted,training,net,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1,agdata3,CI,  actualSq,predVar, errors },datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
 eps=10^-10;
@@ -4582,39 +6516,92 @@ param=Quiet@FindMaximum[{halfNormalLL[w,a,b],w>0&&a>=0&&b>=0&&a+b<0.99},{{w,0.05
 {w1,a1,b1}={w,a,b}/. param[[2]];
 fitted=sigma[w1,a1,b1];
  
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-net=NetChain[{LongShortTermMemoryLayer[10],LinearLayer[1]},"Input"->{50,1},"Output"->1];
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
+net=NetChain[{LongShortTermMemoryLayer[10],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
 trained=NetTrain[net,training];
-(*forward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];*)
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
+
+TV=Flatten[testing[[All,2]]];
+
+m=Length[TV];
+
 actualSq=TV;
+
 predVar=PR;
-(*Metrics*)eps=10^-10;
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
 errors=actualSq-predVar;
+
 mae=Mean[Abs[errors]];
+
 mse=Mean[errors^2];
+
 rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-m=Length[TV]; 
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
 PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted LSTM-GARCH"},PlotLabel->"LSTM-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted LSTM-GARCH"},PlotLabel->"LSTM-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
 
 BiLSTMGARCHRayleigh[input_]:=Module[{datasel,nn,Data,Input1,r,\[Omega]1,\[Alpha]1,\[Beta]1,param,fitted,training,forward,backward,bidir,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1,agdata3,CI }, Module[{}, datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]]];
 nn=ChoiceDialog["Select the required column from your CSV file:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
@@ -4631,29 +6618,92 @@ ll[\[Omega]1,\[Alpha]1,\[Beta]1]=Plus@@(-(r2^2/(2 \[Sigma]sqr^2))+Log[r2]-2 Log[
 param =NMaximize[{ll[\[Omega]1,\[Alpha]1,\[Beta]1],\[Alpha]1>0,\[Beta]1>0 ,\[Alpha]1+\[Beta]1<1},{\[Omega]1,\[Alpha]1,\[Beta]1},WorkingPrecision->19,MaxIterations->500];
 {\[Omega]1,\[Alpha]1,\[Beta]1}={\[Omega]1,\[Alpha]1,\[Beta]1}/.param[[2]];];
 fitted=Map[  \[Sigma]sqr[[#]] &, Range[Length[\[Sigma]sqr]]];
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-forward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define BiLSTM-GjR GARCH network*)
+
+forward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+backward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
 bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];
-  
-trained=NetTrain[bidir,training,BatchSize->64,MaxTrainingRounds->200 ];
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*4. Train using training observations only*)
+
+trained=NetTrain[bidir,training,BatchSize->64,MaxTrainingRounds->200];
+
+(*5. Genuine out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
+TV=Flatten[testing[[All,2]]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
-m=Length[TV];RMSE=RootMeanSquare[TV-PR];
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*6. Out-of-sample evaluation*)
+
+actualSq=TV;
+
+predVar=PR;
+
+eps=10^-10;
+
+errors=actualSq-predVar;
+
+mae=Mean[Abs[errors]];
+
+mse=Mean[errors^2];
+
+rmse=Sqrt[mse];
+
+mape=Mean[Abs[errors/(actualSq+eps)]];
+
+qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
+rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
+
+(*7. Five-step rolling predictions*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted values"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
-PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- 
-Manipulate[  Grid[ {{Button["forecasted volatility values" ,Print[pred],ImageSize->180],Button["Root Mean Square Error", Print["The Root Mean Square Error is:",RMSE],ImageSize->180]},{Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}}],ControlPlacement->Left ]]
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
+CI=Map[{#[[1]]-1.96 StandardDeviation[errors],#[[1]]+1.96 StandardDeviation[errors]}&,Partition[bb3,1]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted BiLSTM-GjR GARCH"},PlotLabel->"BiLSTM-GjR GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
 
 
 
@@ -4674,29 +6724,92 @@ param =FindMaximum[{ll[\[Omega]1,\[Alpha]1,\[Beta]1]},{{\[Omega]1,0.000001,0},{\
 
 {\[Omega]1,\[Alpha]1,\[Beta]1}={\[Omega]1,\[Alpha]1,\[Beta]1}/.param[[2]];];
 fitted=Map[  \[Sigma]sqr[[#]] &, Range[Length[\[Sigma]sqr]]];
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-forward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define BiLSTM-GjR GARCH network*)
+
+forward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+backward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
 bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];
- (*bidir=NetInitialize@NetBidirectionalOperator[net,Total]*)
-trained=NetTrain[bidir,training,BatchSize->64,MaxTrainingRounds->200 ];
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*4. Train using training observations only*)
+
+trained=NetTrain[bidir,training,BatchSize->64,MaxTrainingRounds->200];
+
+(*5. Genuine out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
+TV=Flatten[testing[[All,2]]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
-m=Length[TV];RMSE=RootMeanSquare[TV-PR];
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*6. Out-of-sample evaluation*)
+
+actualSq=TV;
+
+predVar=PR;
+
+eps=10^-10;
+
+errors=actualSq-predVar;
+
+mae=Mean[Abs[errors]];
+
+mse=Mean[errors^2];
+
+rmse=Sqrt[mse];
+
+mape=Mean[Abs[errors/(actualSq+eps)]];
+
+qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
+rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
+
+(*7. Five-step rolling predictions*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted values"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
-PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- 
-Manipulate[  Grid[ {{Button["forecasted volatility values" ,Print[pred],ImageSize->180],Button["Root Mean Square Error", Print["The Root Mean Square Error is:",RMSE],ImageSize->180]},{Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}}],ControlPlacement->Left ]]
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
+CI=Map[{#[[1]]-1.96 StandardDeviation[errors],#[[1]]+1.96 StandardDeviation[errors]}&,Partition[bb3,1]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted BiLSTM-GjR GARCH"},PlotLabel->"BiLSTM-GjR GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
    BiLSTMGARCHNormal[input_]:=Module[{datasel,nn,Data,Input1,r,r2,rLagSq,varR,\[Omega]1,\[Alpha]1,\[Beta]1,logLikelihood,param,omEst,alEst,beEst,fittedVariance,actualSq,predVar,eps,errors,lastH,h1,volForecast,agdata3,fitted,training,net,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1,CI,forward,backward,bidir},(*1. Data Processing*)datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
 Data=N[Reverse[Drop[Normal[datasel[[All,nn]]],1]]];
@@ -4713,39 +6826,91 @@ Total[-0.5*(zt^2+Log[2*Pi]+Log[h])]/Length[r2]];
 {omEst,alEst,beEst}={om1,al1,be1}/. param[[2]];
 (*4. Fitted Values and Error Metrics*)fitted =FoldList[omEst+alEst*#2+beEst*#1&,varR,rLagSq][[2;;]];
  
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-forward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define BiLSTM-GjR GARCH network*)
+
+forward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+backward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
 bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];
- (*bidir=NetInitialize@NetBidirectionalOperator[net,Total]*)
+
+(*4. Train using training observations only*)
+
 trained=NetTrain[bidir,training,BatchSize->64,MaxTrainingRounds->200];
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Genuine out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
+TV=Flatten[testing[[All,2]]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
+
+(*6. Out-of-sample evaluation*)
+
 actualSq=TV;
+
 predVar=PR;
-(*Metrics*)eps=10^-10;
+
+eps=10^-10;
+
 errors=actualSq-predVar;
+
 mae=Mean[Abs[errors]];
+
 mse=Mean[errors^2];
+
 rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-m=Length[TV]; 
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Five-step rolling predictions*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted values"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
-PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted BiLSTM-GARCH"},PlotLabel->"BiLSTM-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
+CI=Map[{#[[1]]-1.96 StandardDeviation[errors],#[[1]]+1.96 StandardDeviation[errors]}&,Partition[bb3,1]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted BiLSTM-GjR GARCH"},PlotLabel->"BiLSTM-GjR GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
 
     BiLSTMGARCHExtremeValue[input_]:=Module[{nn,Data,r,r2,varR,datasel,param,\[Omega]1,\[Alpha]1,\[Beta]1,fittedVolatility,trueVol,predVol,forecast,forecastVar, lastH,persistence,varForecast,volForecast,agdata3, multiStepForecast,fitted,training,net,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1,agdata3,CI, sigForecast,actualSq,predVar,eps,errors, forward,backward,bidir }, datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
@@ -4759,39 +6924,92 @@ r2=r[[2;;]]; varR=Variance[r];
 {\[Omega]1,\[Alpha]1,\[Beta]1}={\[Omega]1,\[Alpha]1,\[Beta]1}/. param[[2]];//Quiet;
  fitted=sigmaEV[\[Omega]1,\[Alpha]1,\[Beta]1]; //Quiet;
  
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-forward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define BiLSTM-GjR GARCH network*)
+
+forward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+backward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
 bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];
-  
-trained=NetTrain[bidir,training,BatchSize->64,MaxTrainingRounds->200 ];
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*4. Train using training observations only*)
+
+trained=NetTrain[bidir,training,BatchSize->64,MaxTrainingRounds->200];
+
+(*5. Genuine out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
+TV=Flatten[testing[[All,2]]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
+
+(*6. Out-of-sample evaluation*)
+
 actualSq=TV;
+
 predVar=PR;
-(*Metrics*)eps=10^-10;
+
+eps=10^-10;
+
 errors=actualSq-predVar;
+
 mae=Mean[Abs[errors]];
+
 mse=Mean[errors^2];
+
 rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-m=Length[TV]; 
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Five-step rolling predictions*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted values"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
-PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted BiLSTM-GARCH"},PlotLabel->"BiLSTM-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
+CI=Map[{#[[1]]-1.96 StandardDeviation[errors],#[[1]]+1.96 StandardDeviation[errors]}&,Partition[bb3,1]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted BiLSTM-GjR GARCH"},PlotLabel->"BiLSTM-GjR GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
 
    BiLSTMGARCHSkewNORMAL[input_]:=Module[{datasel,nn,Data,Input1,r,\[Omega]1,\[Alpha]1,\[Beta]1,param,fitted,training,forward,backward,bidir,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1,agdata3,CI }, Module[{}, datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]]];
 nn=ChoiceDialog["Select the required column from your CSV file:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
@@ -4807,29 +7025,92 @@ ll[\[Omega]1,\[Alpha]1,\[Beta]1]=Plus@@(-((r2)^2/(2 \[Sigma]sqr))+1/2 (-Log[2]-L
 param =NMaximize[{ll[\[Omega]1,\[Alpha]1,\[Beta]1],\[Alpha]1>0,\[Beta]1>0 ,\[Alpha]1+\[Beta]1<1},{\[Omega]1,\[Alpha]1,\[Beta]1},WorkingPrecision->19,MaxIterations->500];
 {\[Omega]1,\[Alpha]1,\[Beta]1}={\[Omega]1,\[Alpha]1,\[Beta]1}/.param[[2]];
 fitted=Map[  \[Sigma]sqr[[#]] &, Range[Length[\[Sigma]sqr]]];
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-forward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define BiLSTM-GjR GARCH network*)
+
+forward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+backward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
 bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];
- (*bidir=NetInitialize@NetBidirectionalOperator[net,Total]*)
+
+(*4. Train using training observations only*)
+
 trained=NetTrain[bidir,training,BatchSize->64,MaxTrainingRounds->200];
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Genuine out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
+TV=Flatten[testing[[All,2]]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
-m=Length[TV];RMSE=RootMeanSquare[TV-PR];
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*6. Out-of-sample evaluation*)
+
+actualSq=TV;
+
+predVar=PR;
+
+eps=10^-10;
+
+errors=actualSq-predVar;
+
+mae=Mean[Abs[errors]];
+
+mse=Mean[errors^2];
+
+rmse=Sqrt[mse];
+
+mape=Mean[Abs[errors/(actualSq+eps)]];
+
+qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
+rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
+
+(*7. Five-step rolling predictions*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted values"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
-PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- 
-Manipulate[  Grid[ {{Button["forecasted volatility values" ,Print[pred],ImageSize->180],Button["Root Mean Square Error", Print["The Root Mean Square Error is:",RMSE],ImageSize->180]},{Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}}],ControlPlacement->Left ]]
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
+CI=Map[{#[[1]]-1.96 StandardDeviation[errors],#[[1]]+1.96 StandardDeviation[errors]}&,Partition[bb3,1]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted BiLSTM-GjR GARCH"},PlotLabel->"BiLSTM-GjR GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
 
      BiLSTMGARCHMaxwell[input_]:=Module[{nn,Data,r, rLagSq,r2,varR,datasel,param, w1,a1,b1, fittedVolatility, actualSq, predVar,errors,lastH,persistence ,varForecast, sigForecast, trueVol, predVol,forecast,forecastVar,fitted, sigTrue,rLag,rTarget, training, net, trained,forward,backward,bidir, TR,PR, TV, m,aa,bb,bb2,bb3, rowHeadings1,colHeadings1,
 agdata3,CI},  datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
@@ -4854,36 +7135,92 @@ If[NumericQ[ll]&&Im[ll]==0,ll,-10^15]];
 paramMaxwell=FindMaximum[{maxwellLL[w,a,b],w>0&&a>=0&&b>=0&&a+b<0.99},{{w,0.1},{a,0.15},{b,0.7}},Method->"InteriorPoint",MaxIterations->2000,AccuracyGoal->8,PrecisionGoal->8] ;
 {w1,a1,b1}= {w,a,b}/.paramMaxwell[[2]];
 fitted=maxwellSigma[w1,a1,b1];
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-forward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define BiLSTM-GjR GARCH network*)
+
+forward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+backward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
 bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];
- (*bidir=NetInitialize@NetBidirectionalOperator[net,Total]*)
+
+(*4. Train using training observations only*)
+
 trained=NetTrain[bidir,training,BatchSize->64,MaxTrainingRounds->200];
-TR=training[[Ceiling[0.8Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Genuine out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
+TV=Flatten[testing[[All,2]]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.8Length[training]] ;;Length[training]]][[All,2]]];
-m=Length[TV]; 
+
+(*6. Out-of-sample evaluation*)
+
 actualSq=TV;
+
 predVar=PR;
-(*5. Metrics*)eps=10^-10;errors=actualSq-predVar;
-mae=Mean[Abs[errors]];mse=Mean[errors^2];rmse=Sqrt[mse];
+
+eps=10^-10;
+
+errors=actualSq-predVar;
+
+mae=Mean[Abs[errors]];
+
+mse=Mean[errors^2];
+
+rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Five-step rolling predictions*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted values"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
-PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted RNN-GARCH"},PlotLabel->"BiLSTM-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left] ]
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
+CI=Map[{#[[1]]-1.96 StandardDeviation[errors],#[[1]]+1.96 StandardDeviation[errors]}&,Partition[bb3,1]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted BiLSTM-GjR GARCH"},PlotLabel->"BiLSTM-GjR GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
 
   BiLSTMGARCHStudentT[input_]:=Module[{datasel,nn,Data,Input1,r,forward,backward,bidir,param, \[Omega]1 ,\[Alpha]1 ,\[Beta]1 , fitted, training, net, trained, TR,PR, TV, m,aa,bb,bb2,bb3, rowHeadings1,colHeadings1,
 agdata3,CI,\[Tau]}, Module[{}, datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
@@ -4904,27 +7241,92 @@ If[NumericQ[ll]&&Im[ll]==0,ll,-10^15]];
 {w1,a1,b1,v1}={w,a,b,v}/. paramStudent[[2]];
 (*fitted volatility*)sigForecast=studentSigma[w1,a1,b1];
 fitted=sigForecast;
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-forward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define BiLSTM-GjR GARCH network*)
+
+forward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+backward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
 bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];
- (*bidir=NetInitialize@NetBidirectionalOperator[net,Total]*)
-trained=NetTrain[bidir,training,BatchSize->64,MaxTrainingRounds->200];TR=training[[Ceiling[0.8Length[training]];;Length[training]]][[All,1]] ;
+
+(*4. Train using training observations only*)
+
+trained=NetTrain[bidir,training,BatchSize->64,MaxTrainingRounds->200];
+
+(*5. Genuine out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
+TV=Flatten[testing[[All,2]]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.8Length[training]] ;;Length[training]]][[All,2]]];
-m=Length[TV]; aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*6. Out-of-sample evaluation*)
+
+actualSq=TV;
+
+predVar=PR;
+
+eps=10^-10;
+
+errors=actualSq-predVar;
+
+mae=Mean[Abs[errors]];
+
+mse=Mean[errors^2];
+
+rmse=Sqrt[mse];
+
+mape=Mean[Abs[errors/(actualSq+eps)]];
+
+qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
+rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
+
+(*7. Five-step rolling predictions*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted values"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
-PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted BiLSTM-GARCH"},PlotLabel->"BiLSTM-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
+CI=Map[{#[[1]]-1.96 StandardDeviation[errors],#[[1]]+1.96 StandardDeviation[errors]}&,Partition[bb3,1]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted BiLSTM-GjR GARCH"},PlotLabel->"BiLSTM-GjR GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
    BiLSTMGARCHInverseGaussian[input_]:=Module[{datasel,nn,Data,Input1,r,rLagSq,r2,rLag,varR,paramIG,forward,backward,bidir,w1,a1,b1,lambda1,fitted,training,net,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1,agdata3,CI,sigForecast,actualSq,predVar,eps,errors},Module[{},datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
 Data=Reverse[Drop[Normal[datasel[[All,nn]]],1]];
@@ -4945,38 +7347,92 @@ If[NumericQ[ll]&&Im[ll]==0,ll,-10^15]];
 {w1,a1,b1,lambda1}={w,a,b,lambda}/. paramIG[[2]];
 (*fitted volatility*)sigForecast=igSigma[w1,a1,b1];
 fitted=sigForecast;
-(*RNN training*)training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-forward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define BiLSTM-GjR GARCH network*)
+
+forward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+backward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
 bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];
- (*bidir=NetInitialize@NetBidirectionalOperator[net,Total]*)
+
+(*4. Train using training observations only*)
+
 trained=NetTrain[bidir,training,BatchSize->64,MaxTrainingRounds->200];
-TR=training[[Ceiling[0.8Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Genuine out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
+TV=Flatten[testing[[All,2]]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.8Length[training]] ;;Length[training]]][[All,2]]];m=Length[TV];
+
+(*6. Out-of-sample evaluation*)
+
 actualSq=TV;
+
 predVar=PR;
-(*Metrics*)eps=10^-10;
+
+eps=10^-10;
+
 errors=actualSq-predVar;
+
 mae=Mean[Abs[errors]];
+
 mse=Mean[errors^2];
+
 rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-(*Forecast*)aa=fitted[[Length[fitted]-8;;Length[fitted]]];
-bb=List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]);
+
+(*7. Five-step rolling predictions*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
-(*Forecast table*)rowHeadings1=Table[i,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values"};
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted values"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
+
 pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
-(*Confidence interval*)PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],1.96*StandardDeviation[bb3]/Sqrt[Length[aa]]]&,Range[Length[bb3]]];
-(*Forecast plot*)plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},DataRange->{Length[fitted],Length[fitted]+5},PlotLegends->{"Predicted Values","Confidence Interval"}];
-(*Tracking plot*)plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted BiLSTM-GARCH"},PlotLabel->"BiLSTM-GARCH Inverse Gaussian Fitting: Real vs Predicted"];
-(*Interactive display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+(*9. Approximate prediction intervals*)
+
+CI=Map[{#[[1]]-1.96 StandardDeviation[errors],#[[1]]+1.96 StandardDeviation[errors]}&,Partition[bb3,1]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted BiLSTM-GjR GARCH"},PlotLabel->"BiLSTM-GjR GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
 BiLSTMGARCHGamma[input_]:=Module[{nn,Data,r,rLagSq,r2,varR,datasel,param,w1,a1,b1,k1,sigForecast,trueVol,predVol,forecast,forecastVar,  lastH,  persistence, volForecast,  fitted,training,net,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1,agdata3,CI,  actualSq,predVar,eps,errors , forward,backward,bidir},datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
 Data=Reverse[Drop[Normal[datasel[[All,nn]]],1]];
@@ -4996,39 +7452,92 @@ If[NumericQ[ll]&&Im[ll]==0,ll,-10^15]];param=FindMaximum[{gammaLL[w,a,b,k],w>0&&
 {w1,a1,b1,k1}={w,a,b,k}/. param[[2]] ;
 fitted=sigma[w1,a1,b1];
  
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-forward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define BiLSTM-GjR GARCH network*)
+
+forward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+backward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
 bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];
-  
-trained=NetTrain[bidir,training,BatchSize->64,MaxTrainingRounds->200 ];
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*4. Train using training observations only*)
+
+trained=NetTrain[bidir,training,BatchSize->64,MaxTrainingRounds->200];
+
+(*5. Genuine out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
+TV=Flatten[testing[[All,2]]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
+
+(*6. Out-of-sample evaluation*)
+
 actualSq=TV;
+
 predVar=PR;
-(*Metrics*)eps=10^-10;
+
+eps=10^-10;
+
 errors=actualSq-predVar;
+
 mae=Mean[Abs[errors]];
+
 mse=Mean[errors^2];
+
 rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-m=Length[TV]; 
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Five-step rolling predictions*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted values"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
-PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted BiLSTM-GARCH"},PlotLabel->"BiLSTM-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
+CI=Map[{#[[1]]-1.96 StandardDeviation[errors],#[[1]]+1.96 StandardDeviation[errors]}&,Partition[bb3,1]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted BiLSTM-GjR GARCH"},PlotLabel->"BiLSTM-GjR GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
 
 
   BiLSTMGARCHLogNormal[input_]:=Module[{nn,Data,r,rLagSq,r2,varR,datasel,param,w1,a1,b1,sigForecast,trueVol,predVol,forecast,forecastVar,  lastH,  persistence, volForecast,fitted,training,net,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1,agdata3,CI,  actualSq,predVar,eps,errors , forward,backward,bidir},datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
@@ -5047,39 +7556,92 @@ ll=Total[-Log[r2]-Log[sigArr[[2;;]]]-(Log[r2]^2)/(2 sigArr[[2;;]])];
 If[NumericQ[ll]&&Im[ll]==0,ll,-10^15]];
 param=FindMaximum[{logNormalLL[w,a,b],w>0&&a>=0&&b>=0&&a+b<0.99},{{w,0.1},{a,0.1},{b,0.7}},Method->"InteriorPoint"];
 {w1,a1,b1}={w,a,b}/. param[[2]];//Quiet;fitted=sigma[w1,a1,b1];
- 
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-forward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define BiLSTM-GjR GARCH network*)
+
+forward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+backward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
 bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];
-  
-trained=NetTrain[bidir,training,BatchSize->64,MaxTrainingRounds->200 ];TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*4. Train using training observations only*)
+
+trained=NetTrain[bidir,training,BatchSize->64,MaxTrainingRounds->200];
+
+(*5. Genuine out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
+TV=Flatten[testing[[All,2]]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
+
+(*6. Out-of-sample evaluation*)
+
 actualSq=TV;
+
 predVar=PR;
-(*Metrics*)eps=10^-10;
+
+eps=10^-10;
+
 errors=actualSq-predVar;
+
 mae=Mean[Abs[errors]];
+
 mse=Mean[errors^2];
+
 rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-m=Length[TV]; 
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Five-step rolling predictions*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted values"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
-PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted BiLSTM-GARCH"},PlotLabel->"BiLSTM-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
+CI=Map[{#[[1]]-1.96 StandardDeviation[errors],#[[1]]+1.96 StandardDeviation[errors]}&,Partition[bb3,1]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted BiLSTM-GjR GARCH"},PlotLabel->"BiLSTM-GjR GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
 
    BiLSTMGARCHGumbel[input_]:=Module[{nn,Data,r,rLagSq,r2,varR,datasel,param,w1,a1,b1,sigForecast,trueVol,predVol,forecast,forecastVar,  lastH,  persistence, volForecast,  fitted,training,net,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1,agdata3,CI,  actualSq,predVar,eps,errors,forward, backward, bidir },datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
@@ -5098,40 +7660,92 @@ If[NumericQ[ll]&&Im[ll]==0,ll,-10^15]];
 param=FindMaximum[{gumbelLL[w,a,b],w>0&&a>=0&&b>=0&&a+b<0.99},{{w,0.1},{a,0.1},{b,0.7}},Method->"InteriorPoint"]//Quiet;
 {w1,a1,b1}={w,a,b}/. param[[2]];
 fitted=sigma[w1,a1,b1];
- 
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-forward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define BiLSTM-GjR GARCH network*)
+
+forward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+backward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
 bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];
-  
-trained=NetTrain[bidir,training,BatchSize->64,MaxTrainingRounds->200 ];
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*4. Train using training observations only*)
+
+trained=NetTrain[bidir,training,BatchSize->64,MaxTrainingRounds->200];
+
+(*5. Genuine out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
+TV=Flatten[testing[[All,2]]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
+
+(*6. Out-of-sample evaluation*)
+
 actualSq=TV;
+
 predVar=PR;
-(*Metrics*)eps=10^-10;
+
+eps=10^-10;
+
 errors=actualSq-predVar;
+
 mae=Mean[Abs[errors]];
+
 mse=Mean[errors^2];
+
 rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-m=Length[TV]; 
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Five-step rolling predictions*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted values"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
-PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted BiLSTM-GARCH"},PlotLabel->"BiLSTM-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
+CI=Map[{#[[1]]-1.96 StandardDeviation[errors],#[[1]]+1.96 StandardDeviation[errors]}&,Partition[bb3,1]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted BiLSTM-GjR GARCH"},PlotLabel->"BiLSTM-GjR GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
 
    BiLSTMGARCHFRatio[input_]:=Module[{nn,Data,datasel,Input1,r,rLag,rLagSq,r2,varR,param,w1,a1,b1,g1,n1,m1,sigma,fitted,trueVol,predVol,lastH,volForecast,forecast,forecastVar,agdata3,persistence,eps,training,net,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1,CI,sigForecast,actualSq,predVar,errors,forward,backward,bidir},datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 eps=10^-20;
@@ -5153,39 +7767,92 @@ If[NumericQ[ll]&&Abs[ll]<10^15,ll,-10^15]];
 (*Optimization with GJR constraints*)param=Quiet@FindMaximum[{fLL[w,a,b,g,n,m],w>0&&a>=0&&b>=0&&g>=0&&a+b+g/2<0.99&&n>0&&m>0},{{w,0.0001},{a,0.1},{b,0.8},{g,0.05},{n,5},{m,10}},Method->"InteriorPoint"];
 {w1,a1,b1,g1,n1,m1}={w,a,b,g,n,m}/. param[[2]];
 fitted=sigma[w1,a1,b1,g1];
-forward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define BiLSTM-GjR GARCH network*)
+
+forward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+backward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
 bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];
-  
-trained=NetTrain[bidir,training,BatchSize->64,MaxTrainingRounds->200 ];
- 
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*4. Train using training observations only*)
+
+trained=NetTrain[bidir,training,BatchSize->64,MaxTrainingRounds->200];
+
+(*5. Genuine out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
+TV=Flatten[testing[[All,2]]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
+
+(*6. Out-of-sample evaluation*)
+
 actualSq=TV;
+
 predVar=PR;
-(*Metrics*)eps=10^-10;
+
+eps=10^-10;
+
 errors=actualSq-predVar;
+
 mae=Mean[Abs[errors]];
+
 mse=Mean[errors^2];
+
 rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-m=Length[TV]; 
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Five-step rolling predictions*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted values"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
-PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted BiLSTM-GARCH"},PlotLabel->"BiLSTM-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
+CI=Map[{#[[1]]-1.96 StandardDeviation[errors],#[[1]]+1.96 StandardDeviation[errors]}&,Partition[bb3,1]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted BiLSTM-GjR GARCH"},PlotLabel->"BiLSTM-GjR GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
       
     BiLSTMGARCHCauchy[input_]:=Module[{nn,Data,r,rLagSq,r2,varR,datasel,param,w1,a1,b1,sigForecast,trueVol,predVol,forecast,forecastVar,  lastH,  persistence, volForecast, agdata3,fitted,training,net,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1, CI,  actualSq,predVar,errors ,forward, backward, bidir},datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
@@ -5205,39 +7872,91 @@ param=FindMaximum[{cauchyLL[w,a,b],w>0&&a>=0&&b>=0&&a+b<0.99},{{w,0.1},{a,0.1},{
 {w1,a1,b1}={w,a,b}/. param[[2]];
 fitted=sigma[w1,a1,b1];
  
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-forward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define BiLSTM-GjR GARCH network*)
+
+forward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+backward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
 bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];
-  
-trained=NetTrain[bidir,training,BatchSize->64,MaxTrainingRounds->200 ];
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*4. Train using training observations only*)
+
+trained=NetTrain[bidir,training,BatchSize->64,MaxTrainingRounds->200];
+
+(*5. Genuine out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
+TV=Flatten[testing[[All,2]]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
+
+(*6. Out-of-sample evaluation*)
+
 actualSq=TV;
+
 predVar=PR;
-(*Metrics*)eps=10^-10;
+
+eps=10^-10;
+
 errors=actualSq-predVar;
+
 mae=Mean[Abs[errors]];
+
 mse=Mean[errors^2];
+
 rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-m=Length[TV]; 
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Five-step rolling predictions*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted values"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
-PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted BiLSTM-GARCH"},PlotLabel->"BiLSTM-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
+CI=Map[{#[[1]]-1.96 StandardDeviation[errors],#[[1]]+1.96 StandardDeviation[errors]}&,Partition[bb3,1]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted BiLSTM-GjR GARCH"},PlotLabel->"BiLSTM-GjR GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
 
 BiLSTMGARCHGED[input_]:=Module[{nn,Data,r,rLagSq,r2,varR,datasel,param,w1,a1,b1,g1,nu1,fittedVolatility,actualSq, lastH,eps,persistence,varForecast,fitted,trueVol,predVol,forecast,forecastVar,rLag,  training,net,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1, CI,  predVar, errors,agdata3 ,forward, backward, bidir},datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
@@ -5259,39 +7978,91 @@ param=FindMaximum[{gedLL[w,a,b,nu],w>0&&a>=0&&b>=0&&a+b<0.99&&nu>1},{{w,0.1},{a,
 {w1,a1,b1,nu1}={w,a,b,nu}/. param[[2]];
 fitted=gedSigma[w1,a1,b1];
  
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-forward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define BiLSTM-GjR GARCH network*)
+
+forward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+backward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
 bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];
-  
-trained=NetTrain[bidir,training,BatchSize->64,MaxTrainingRounds->200 ];
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*4. Train using training observations only*)
+
+trained=NetTrain[bidir,training,BatchSize->64,MaxTrainingRounds->200];
+
+(*5. Genuine out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
+TV=Flatten[testing[[All,2]]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
+
+(*6. Out-of-sample evaluation*)
+
 actualSq=TV;
+
 predVar=PR;
-(*Metrics*)eps=10^-10;
+
+eps=10^-10;
+
 errors=actualSq-predVar;
+
 mae=Mean[Abs[errors]];
+
 mse=Mean[errors^2];
+
 rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-m=Length[TV]; 
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Five-step rolling predictions*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted values"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
-PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted BiLSTM-GARCH"},PlotLabel->"BiLSTM-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
+CI=Map[{#[[1]]-1.96 StandardDeviation[errors],#[[1]]+1.96 StandardDeviation[errors]}&,Partition[bb3,1]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted BiLSTM-GjR GARCH"},PlotLabel->"BiLSTM-GjR GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]];
    BiLSTMGARCHHalfNormal[input_]:=Module[{nn,Data,r,rLagSq,r2,rLag,varR,datasel,param,w1,a1,b1,sigForecast,trueVol,predVol,forecast,forecastVar, lastH,persistence,volForecast,agdata3 ,eps ,fitted,training,net,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1, CI,  actualSq,predVar, errors , forward,backward,bidir},datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
 eps=10^-10;
@@ -5312,39 +8083,91 @@ param=Quiet@FindMaximum[{halfNormalLL[w,a,b],w>0&&a>=0&&b>=0&&a+b<0.99},{{w,0.05
 {w1,a1,b1}={w,a,b}/. param[[2]];
 fitted=sigma[w1,a1,b1];
  
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-forward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define BiLSTM-GjR GARCH network*)
+
+forward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+backward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
 bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];
-  
-trained=NetTrain[bidir,training,BatchSize->64,MaxTrainingRounds->200 ];
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*4. Train using training observations only*)
+
+trained=NetTrain[bidir,training,BatchSize->64,MaxTrainingRounds->200];
+
+(*5. Genuine out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
+TV=Flatten[testing[[All,2]]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
+
+(*6. Out-of-sample evaluation*)
+
 actualSq=TV;
+
 predVar=PR;
-(*Metrics*)eps=10^-10;
+
+eps=10^-10;
+
 errors=actualSq-predVar;
+
 mae=Mean[Abs[errors]];
+
 mse=Mean[errors^2];
+
 rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-m=Length[TV]; 
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Five-step rolling predictions*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted values"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
-PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted BiLSTM-GARCH"},PlotLabel->"BiLSTM-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
+CI=Map[{#[[1]]-1.96 StandardDeviation[errors],#[[1]]+1.96 StandardDeviation[errors]}&,Partition[bb3,1]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted BiLSTM- GARCH"},PlotLabel->"BiLSTM-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
 
 GJRGARCHSkewT[input_]:=Module[{nn,Data,r,rLagSq,r2,varR,datasel,param,w1,a1,g1,b1,v1,lambda1,fittedVolatility,actualSq,predVar,errors,lastH,persistence,varForecast,sigForecast,trueVol,predVol,forecast,forecastVar,sigTrue,rLag,rTarget,c1,a2,b2,z1},datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
@@ -5368,9 +8191,9 @@ If[NumericQ[ll]&&Im[ll]==0,ll,-10^15]];
 {w1,a1,g1,b1,v1,lambda1}={w,a,g,b,v,lambda}/. paramSkew[[2]];
 (*fitted volatility*)sigForecast=gjrSigma[w1,a1,g1,b1];
 trueVol=r2^2;
-predVol=sigForecast[[2;;]];
-forecast=predVol;
-forecastVar=predVol^2;
+predVar=sigForecast[[2;;]]^2;
+ 
+forecast=predVar;
 (*error metrics*)rmse=Sqrt[Mean[(trueVol-forecast)^2]];
 mae=Mean[Abs[trueVol-forecast]];
 mse=Mean[(trueVol-forecast)^2];
@@ -5433,9 +8256,9 @@ paramMaxwell=FindMaximum[{gjrLL[w,a,g,b],w>0&&a>=0&&g>=0&&b>=0&&a+g/2+b<0.99},{{
 {w1,a1,g1,b1}={w,a,g,b}/. paramMaxwell[[2]];
 sigForecast=gjrSigma[w1,a1,g1,b1];
 trueVol=r2^2;
-predVol=sigForecast[[2;;]];
-forecast=predVol;
-forecastVar=predVol^2;
+predVar=sigForecast[[2;;]]^2;
+ 
+forecast=predVar;
 rmse=Sqrt[Mean[(trueVol-forecast)^2]];
 mae=Mean[Abs[trueVol-forecast]];
 mse=Mean[(trueVol-forecast)^2];
@@ -5540,9 +8363,11 @@ logCDF=Log[2]+Log[Erfc[-(sk*zt)/Sqrt[2]]+10^-20];Total[logPDF+logCDF] ];
 (*3. Optimization with constrained search space*)param=NMaximize[{logLikelihood[om1,al1,be1,ga1,skew1],10^-7<om1<0.1&&0<al1<1&&0<be1<1&&ga1>0&&al1+be1+ga1/2<0.99},{om1,al1,be1,ga1,skew1},Method->"NelderMead"];
 {omEst,alEst,beEst,gaEst,skewEst}={om1,al1,be1,ga1,skew1}/. param[[2]];
 (*4. Fitted Values*)fittedVariance=FoldList[omEst+(alEst+gaEst*#2[[2]])*#2[[1]]+beEst*#1&,varR,dataMatrix][[2;;]];
-actualSq=r2^2;
-predVar=fittedVariance;
-(*5. Metrics*)eps=10^-10;errors=actualSq-predVar;
+trueVar=r2^2;
+predVar=fittedVariance[[2;;]]^2;
+ 
+forecastVar=predVar;
+(*5. Metrics*)eps=10^-10;errors=trueVar-predVar;
 mae=Mean[Abs[errors]];mse=Mean[errors^2];rmse=Sqrt[mse];
 mape=Mean[Abs[errors/(actualSq+eps)]];
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
@@ -5618,9 +8443,9 @@ If[NumericQ[ll]&&Im[ll]==0,ll,-10^15]];
 {w1,a1,b1,g1,k1}={w,a,b,g,k}/. param[[2]];
 sigForecast=sigma[w1,a1,b1,g1];
 trueVol=r2^2;
-predVol=sigForecast[[2;;]];
-forecast=predVol;
-forecastVar=predVol^2;
+predVar=sigForecast[[2;;]]^2;
+ 
+forecast =predVar;
 rmse=Sqrt[Mean[(trueVol-forecast)^2]];
 mae=Mean[Abs[trueVol-forecast]];
 mse=Mean[(trueVol-forecast)^2];
@@ -5660,9 +8485,9 @@ If[NumericQ[ll]&&Im[ll]==0,ll,-10^15]];
 {w1,a1,b1,g1}={w,a,b,g}/. param[[2]];
 sigForecast=sigma[w1,a1,b1,g1];
 trueVol=r2^2;
-predVol=sigForecast[[2;;]];
-forecast=predVol;
-forecastVar=predVol^2;
+predVar=sigForecast[[2;;]]^2;
+ 
+forecastVar=predVar;
 rmse=Sqrt[Mean[(trueVol-forecast)^2]];
 mae=Mean[Abs[trueVol-forecast]];
 mse=Mean[(trueVol-forecast)^2];
@@ -5700,9 +8525,9 @@ If[NumericQ[ll]&&Im[ll]==0,ll,-10^15]];
 {w1,a1,b1,g1}={w,a,b,g}/. param[[2]];
 sigForecast=sigma[w1,a1,b1,g1];
 trueVol=r2^2;
-predVol=sigForecast[[2;;]];
-forecast=predVol;
-forecastVar=predVol^2;
+predVar=sigForecast[[2;;]]^2;
+ 
+forecastVar=predVar;
 rmse=Sqrt[Mean[(trueVol-forecast)^2]];
 mae=Mean[Abs[trueVol-forecast]];
 mse=Mean[(trueVol-forecast)^2];
@@ -5739,7 +8564,9 @@ Total[-0.5*(zt^2+Log[2*Pi]+Log[h])]/Length[r2]];
 {omEst,alEst,beEst,gaEst}={om1,al1,be1,ga1}/. param[[2]];
 (*4. Fitted Values and Standardized Metrics*)fittedVariance=FoldList[omEst+(alEst+gaEst*#2[[2]])*#2[[1]]+beEst*#1&,varR,dataMatrix][[2;;]];
 actualSq=r2^2;
-predVar=fittedVariance;
+predVar=fittedVariance[[2;;]]^2;
+ 
+forecastVar=predVar;
 eps=10^-10;errors=actualSq-predVar;
 mae=Mean[Abs[errors]];
 mse=Mean[errors^2];
@@ -5776,9 +8603,9 @@ If[NumericQ[ll]&&Im[ll]==0,ll,-10^15]];
 {w1,a1,b1,g1}={w,a,b,g}/. param[[2]];
 sigForecast=sigma[w1,a1,b1,g1];
 trueVol=r2^2;
-predVol=sigForecast[[2;;]];
-forecast=predVol;
-forecastVar=predVol^2;
+predVar=sigForecast[[2;;]]^2;
+ 
+forecastVar=predVar;
 rmse=Sqrt[Mean[(trueVol-forecast)^2]];
 mae=Mean[Abs[trueVol-forecast]];
 mse=Mean[(trueVol-forecast)^2];
@@ -5813,11 +8640,11 @@ ll=Total[LogGamma[(v+1)/2]-LogGamma[v/2]-1/2 Log[(v-2) Pi]-1/2 Log[sigArr[[2;;]]
 If[NumericQ[ll]&&Im[ll]==0,ll,-10^15]];
 (*parameter estimation*)paramStudent=FindMaximum[{gjrLL[w,a,g,b,v],w>0&&a>=0&&g>=0&&b>=0&&a+g/2+b<0.99&&v>4},{{w,0.1},{a,0.1},{g,0.05},{b,0.7},{v,8}},Method->"InteriorPoint",MaxIterations->2000,AccuracyGoal->8,PrecisionGoal->8];
 {w1,a1,g1,b1,v1}={w,a,g,b,v}/. paramStudent[[2]];
-(*fitted volatility*)sigForecast=gjrSigma[w1,a1,g1,b1];
+(*fitted volatility*)fitted=gjrSigma[w1,a1,g1,b1];
 trueVol=r2^2;
-predVol=sigForecast[[2;;]];
-forecast=predVol;
-forecastVar=predVol^2;
+predVar=fitted[[2;;]]^2;
+ 
+forecastVar=predVar;
 (*error metrics*)rmse=Sqrt[Mean[(trueVol-forecast)^2]];
 mae=Mean[Abs[trueVol-forecast]];
 mse=Mean[(trueVol-forecast)^2];
@@ -5857,11 +8684,11 @@ ll=Total[fLogPDF[#,n,m]&/@zt-Log[h[[2;;]]]/2];
 If[NumericQ[ll]&&Abs[ll]<10^15,ll,-10^15]];
 (*Optimization with GJR constraints*)param=Quiet@FindMaximum[{fLL[w,a,b,g,n,m],w>0&&a>=0&&b>=0&&g>=0&&a+b+g/2<0.99&&n>0&&m>0},{{w,0.0001},{a,0.1},{b,0.8},{g,0.05},{n,5},{m,10}},Method->"InteriorPoint"];
 {w1,a1,b1,g1,n1,m1}={w,a,b,g,n,m}/. param[[2]];
-sigForecast=sigma[w1,a1,b1,g1];
+fitted=sigma[w1,a1,b1,g1];
 trueVol=r2^2;
-predVol=sigForecast[[2;;]];
-forecast=predVol;
-forecastVar=predVol^2;
+predVar=fitted[[2;;]]^2;
+ 
+forecast=predVar;
 rmse=Sqrt[Mean[(trueVol-forecast)^2]];
 mae=Mean[Abs[trueVol-forecast]];
 mse=Mean[(trueVol-forecast)^2];
@@ -5891,11 +8718,11 @@ varR=Variance[r];
 (*EVT Log Likelihood*)llEV[\[Omega]_,\[Alpha]_,\[Beta]_,\[Gamma]_]:=Total[-Exp[(-r2+\[Alpha])/\[Beta]]-r2/\[Beta]+\[Alpha]/\[Beta]-Log[\[Beta]]];
 (*Optimization with GJR stationarity constraint:alpha+beta+gamma/2<1*)param=NMaximize[{llEV[\[Omega]1,\[Alpha]1,\[Beta]1,\[Gamma]1],\[Alpha]1>0,\[Beta]1>0,\[Gamma]1>=0,\[Alpha]1+\[Beta]1+\[Gamma]1/2<1},{\[Omega]1,\[Alpha]1,\[Beta]1,\[Gamma]1},MaxIterations->500];
 {\[Omega]1,\[Alpha]1,\[Beta]1,\[Gamma]1}={\[Omega]1,\[Alpha]1,\[Beta]1,\[Gamma]1}/. param[[2]];//Quiet;
-fittedVolatility=sigmaEV[\[Omega]1,\[Alpha]1,\[Beta]1,\[Gamma]1];
+fitted=sigmaEV[\[Omega]1,\[Alpha]1,\[Beta]1,\[Gamma]1];
 trueVol=r2^2;
-predVol=fittedVolatility;
-forecast=predVol;
-forecastVar=predVol^2;
+predVar=fitted[[2;;]]^2;
+ 
+forecast=predVar;
 rmse=Sqrt[Mean[(trueVol-forecast)^2]];
 mae=Mean[Abs[trueVol-forecast]];
 mse=Mean[(trueVol-forecast)^2];
@@ -5931,11 +8758,11 @@ ll=Total[Log[nu]-Log[2*beta*Gamma[1/nu]]-0.5*Log[sigArr[[2;;]]]-Abs[z/beta]^nu];
 If[NumericQ[ll]&&Im[ll]==0,ll,-10^15]];
 (*Optimization with GJR constraints*)param=FindMaximum[{gedLL[w,a,b,g,nu],w>0&&a>=0&&b>=0&&g>=0&&a+b+g/2<0.99&&nu>1},{{w,0.01},{a,0.05},{b,0.8},{g,0.05},{nu,1.5}},Method->"InteriorPoint"];//Quiet;
 {w1,a1,b1,g1,nu1}={w,a,b,g,nu}/. param[[2]];
-sigForecast=gedSigma[w1,a1,b1,g1];
-trueVol=r2^2;
-predVol=sigForecast[[2;;]];
-forecast=predVol;
-forecastVar=predVol^2;
+fitted=gedSigma[w1,a1,b1,g1];
+trueVar=r2^2;
+predVar=fitted[[2;;]]^2;
+ 
+forecastVar=predVar;
 rmse=Sqrt[Mean[(trueVol-forecast)^2]];
 mae=Mean[Abs[trueVol-forecast]];
 mse=Mean[(trueVol-forecast)^2];
@@ -5974,39 +8801,93 @@ If[NumericQ[ll]&&Im[ll]==0,ll,-10^15]];
 (*Optimization with GJR constraints*)param=FindMaximum[{gammaLL[w,a,b,g,k],w>0&&a>=0&&b>=0&&g>=0&&a+b+g/2<0.99&&k>0},{{w,0.01},{a,0.05},{b,0.8},{g,0.05},{k,2}},Method->"InteriorPoint"];//Quiet;
 {w1,a1,b1,g1,k1}={w,a,b,g,k}/. param[[2]];
 fitted=sigma[w1,a1,b1,g1];
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-net=NetChain[{GatedRecurrentLayer[10],LinearLayer[1]},"Input"->{50,1},"Output"->1];
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
+net=NetChain[{GatedRecurrentLayer[5],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
 trained=NetTrain[net,training];
-(*forward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];*)
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
+
+TV=Flatten[testing[[All,2]]];
+
+m=Length[TV];
+
 actualSq=TV;
+
 predVar=PR;
-(*Metrics*)eps=10^-10;
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
 errors=actualSq-predVar;
+
 mae=Mean[Abs[errors]];
+
 mse=Mean[errors^2];
+
 rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-m=Length[TV]; 
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
 PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted RNN-GARCH"},PlotLabel->"RNN-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted RNN-GjR GARCH"},PlotLabel->"LSTM-RNN-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
+
 
 RNNGjRGARCHLevy[input_]:=Module[{datasel,nn,Data,Input1,r,r2,param, \[Omega]1 ,\[Alpha]1 ,\[Beta]1 , \[Gamma]1,  fitted, training, net, trained, TR,PR, TV, m,aa,bb,bb2,bb3, rowHeadings1,colHeadings1,
 agdata3,CI}, Module[{}, datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]]];
@@ -6025,27 +8906,93 @@ ia[n]:=D[Piecewise[{{1,R[n]^2< 0},{0,R[n]^2>= 0} },R[n]]];
  param =NMaximize[{ll[\[Omega]1,\[Alpha]1,\[Beta]1, \[Gamma]1],\[Omega]1>0,\[Alpha]1>=0,\[Beta]1>=0,\[Alpha]1+\[Gamma]1>=0, \[Alpha]1+\[Beta]1+0.5\[Gamma]1<1},{\[Omega]1,\[Alpha]1,\[Beta]1,\[Gamma]1 }];
 {\[Omega]1 ,\[Alpha]1 ,\[Beta]1 ,\[Gamma]1}={\[Omega]1 ,\[Alpha]1 ,\[Beta]1,\[Gamma]1 }/.param[[2]];];
 fitted=Map[  \[Sigma]sqr[[#]] &, Range[Length[\[Sigma]sqr]]];
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-(*net=NetChain[{GatedRecurrentLayer[10],LinearLayer[1]},"Input"\[Rule]{50,1},"Output"\[Rule]1];*)
- net=NetChain[{GatedRecurrentLayer[5],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
+net=NetChain[{GatedRecurrentLayer[5],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
 trained=NetTrain[net,training];
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
-m=Length[TV];RMSE=RootMeanSquare[TV-PR];
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+TV=Flatten[testing[[All,2]]];
+
+m=Length[TV];
+
+actualSq=TV;
+
+predVar=PR;
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
+errors=actualSq-predVar;
+
+mae=Mean[Abs[errors]];
+
+mse=Mean[errors^2];
+
+rmse=Sqrt[mse];
+
+mape=Mean[Abs[errors/(actualSq+eps)]];
+
+qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
+rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
+
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
 PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- 
-Manipulate[  Grid[ {{Button["forecasted volatility values" ,Print[pred],ImageSize->180],Button["Root Mean Square Error", Print["The Root Mean Square Error is:",RMSE],ImageSize->180]},{Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}}],ControlPlacement->Left ]]
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted RNN-GjR GARCH"},PlotLabel->"LSTM-RNN-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
+
 
 RNNGjRGARCHLogNormal[input_]:=Module[{nn,Data,r,rLagSq,r2,varR,datasel,param,w1,a1,b1,g1,fitted,trueVol,predVol,forecast,forecastVar,lastH,persistence,volForecast,agdata3, rLag,eps,fitted,training,net,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1, CI, sigForecast,actualSq,predVar, errors},datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
@@ -6067,39 +9014,93 @@ If[NumericQ[ll]&&Im[ll]==0,ll,-10^15]];
 (*Optimization with GJR constraints*)param=FindMaximum[{logNormalLL[w,a,b,g],w>0&&a>=0&&b>=0&&g>=0&&a+b+g/2<0.99},{{w,0.01},{a,0.05},{b,0.8},{g,0.05}},Method->"InteriorPoint"];//Quiet;
 {w1,a1,b1,g1}={w,a,b,g}/. param[[2]];
 fitted=sigma[w1,a1,b1,g1];
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-net=NetChain[{GatedRecurrentLayer[10],LinearLayer[1]},"Input"->{50,1},"Output"->1];
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
+net=NetChain[{GatedRecurrentLayer[5],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
 trained=NetTrain[net,training];
-(*forward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];*)
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
+
+TV=Flatten[testing[[All,2]]];
+
+m=Length[TV];
+
 actualSq=TV;
+
 predVar=PR;
-(*Metrics*)eps=10^-10;
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
 errors=actualSq-predVar;
+
 mae=Mean[Abs[errors]];
+
 mse=Mean[errors^2];
+
 rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-m=Length[TV]; 
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
 PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted RNN-GARCH"},PlotLabel->"RNN-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted RNN-GjR GARCH"},PlotLabel->"LSTM-RNN-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
+
 
 RNNGjRGARCHHalfNormal[input_]:=Module[{nn,Data,r,rLagSq,r2,rLag,varR,datasel,param,w1,a1,b1,g1,fitted,trueVol,predVol,forecast,forecastVar,lastH,persistence,volForecast,agdata3 ,eps,fitted,training,net,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1, CI, sigForecast,actualSq,predVar, errors},datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
@@ -6120,39 +9121,93 @@ If[NumericQ[ll]&&Abs[ll]<10^15,ll,-10^15]];
 (*Optimization with GJR constraints*)param=Quiet@FindMaximum[{halfNormalLL[w,a,b,g],w>0&&a>=0&&b>=0&&g>=0&&a+b+g/2<0.99},{{w,0.05},{a,0.1},{b,0.8},{g,0.05}},Method->"InteriorPoint"];
 {w1,a1,b1,g1}={w,a,b,g}/. param[[2]];
 fitted=sigma[w1,a1,b1,g1];
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-net=NetChain[{GatedRecurrentLayer[10],LinearLayer[1]},"Input"->{50,1},"Output"->1];
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
+net=NetChain[{GatedRecurrentLayer[5],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
 trained=NetTrain[net,training];
-(*forward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];*)
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
+
+TV=Flatten[testing[[All,2]]];
+
+m=Length[TV];
+
 actualSq=TV;
+
 predVar=PR;
-(*Metrics*)eps=10^-10;
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
 errors=actualSq-predVar;
+
 mae=Mean[Abs[errors]];
+
 mse=Mean[errors^2];
+
 rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-m=Length[TV]; 
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
 PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted RNN-GARCH"},PlotLabel->"RNN-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted RNN-GjR GARCH"},PlotLabel->"LSTM-RNN-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
+
 
 RNNGjRGARCHMaxwell[input_]:=Module[{nn,Data,r,rLagSq,r2,varR,datasel,param,w1,a1,b1,g1,fittedVolatility,actualSq,predVar,errors,lastH,persistence,varForecast,sigForecast,trueVol,predVol,forecast,forecastVar, rLag,rTarget,indicator,fitted, sigTrue,  training, net, trained,forward,backward,bidir, TR,PR, TV, m,aa,bb,bb2,bb3, rowHeadings1,colHeadings1,
 agdata3,CI},datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
@@ -6173,34 +9228,93 @@ paramMaxwell=FindMaximum[{gjrLL[w,a,g,b],w>0&&a>=0&&g>=0&&b>=0&&a+g/2+b<0.99},{{
 {w1,a1,g1,b1}={w,a,g,b}/. paramMaxwell[[2]];
 sigForecast=gjrSigma[w1,a1,g1,b1];
 fitted=sigForecast;
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-(*net=NetChain[{GatedRecurrentLayer[10],LinearLayer[1]},"Input"\[Rule]{50,1},"Output"\[Rule]1];*)
- net=NetChain[{GatedRecurrentLayer[5],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
+net=NetChain[{GatedRecurrentLayer[5],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
 trained=NetTrain[net,training];
-TR=training[[Ceiling[0.8Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.8Length[training]] ;;Length[training]]][[All,2]]];
-m=Length[TV]; 
+
+TV=Flatten[testing[[All,2]]];
+
+m=Length[TV];
+
 actualSq=TV;
+
 predVar=PR;
-(*5. Metrics*)eps=10^-10;errors=actualSq-predVar;
-mae=Mean[Abs[errors]];mse=Mean[errors^2];rmse=Sqrt[mse];
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
+errors=actualSq-predVar;
+
+mae=Mean[Abs[errors]];
+
+mse=Mean[errors^2];
+
+rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
 PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted RNN-GARCH"},PlotLabel->"RNN-GjrGARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted RNN-GjR GARCH"},PlotLabel->"LSTM-RNN-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
+
 
 RNNGjRGARCHGumbel[input_]:=Module[{nn,Data,r,rLagSq,r2,varR,datasel,param,w1,a1,b1,g1,fitted,trueVol,predVol,forecast,forecastVar,lastH,persistence,volForecast,agdata3 ,rLag,fitted,training,net,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1, CI, sigForecast,actualSq,predVar, errors},datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
@@ -6220,39 +9334,93 @@ If[NumericQ[ll]&&Im[ll]==0,ll,-10^15]];
 (*Parameter Estimation*)param=FindMaximum[{gumbelLL[w,a,b,g],w>0&&a>=0&&b>=0&&g>=0&&a+b+g/2<0.99},{{w,0.01},{a,0.1},{b,0.7},{g,0.05}},Method->"InteriorPoint"];//Quiet;
 {w1,a1,b1,g1}={w,a,b,g}/. param[[2]];
 fitted=sigma[w1,a1,b1,g1];
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-net=NetChain[{GatedRecurrentLayer[10],LinearLayer[1]},"Input"->{50,1},"Output"->1];
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
+net=NetChain[{GatedRecurrentLayer[5],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
 trained=NetTrain[net,training];
-(*forward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];*)
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
+
+TV=Flatten[testing[[All,2]]];
+
+m=Length[TV];
+
 actualSq=TV;
+
 predVar=PR;
-(*Metrics*)eps=10^-10;
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
 errors=actualSq-predVar;
+
 mae=Mean[Abs[errors]];
+
 mse=Mean[errors^2];
+
 rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-m=Length[TV]; 
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
 PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted RNN-GARCH"},PlotLabel->"RNN-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted RNN-GjR GARCH"},PlotLabel->"LSTM-RNN-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
+
 RNNGjRGARCHInverseGaussian[input_]:=Module[{datasel,nn,Data,Input1,r,rLagSq,r2,rLag,varR,paramIG,w1,a1,b1,lambda1,fitted,training,net,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1,agdata3,CI,sigForecast,actualSq,predVar,eps,errors},Module[{},datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
 Data=Reverse[Drop[Normal[datasel[[All,nn]]],1]];
@@ -6271,35 +9439,93 @@ If[NumericQ[ll]&&Im[ll]==0,ll,-10^15]];
 {w1,a1,g1,b1,v1}={w,a,g,b,v}/. paramStudent[[2]];
 (*fitted volatility*)sigForecast=gjrSigma[w1,a1,g1,b1];
  fitted=sigForecast;
-(*RNN training*)training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
 net=NetChain[{GatedRecurrentLayer[5],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
 trained=NetTrain[net,training];
-TR=training[[Ceiling[0.8Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.8Length[training]] ;;Length[training]]][[All,2]]];m=Length[TV];
+
+TV=Flatten[testing[[All,2]]];
+
+m=Length[TV];
+
 actualSq=TV;
+
 predVar=PR;
-(*Metrics*)eps=10^-10;
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
 errors=actualSq-predVar;
+
 mae=Mean[Abs[errors]];
+
 mse=Mean[errors^2];
+
 rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-(*Forecast*)aa=fitted[[Length[fitted]-8;;Length[fitted]]];
-bb=List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]);
+
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
-(*Forecast table*)rowHeadings1=Table[i,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values"};
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
+
 pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
-(*Confidence interval*)PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],1.96*StandardDeviation[bb3]/Sqrt[Length[aa]]]&,Range[Length[bb3]]];
-(*Forecast plot*)plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},DataRange->{Length[fitted],Length[fitted]+5},PlotLegends->{"Predicted Values","Confidence Interval"}];
-(*Tracking plot*)plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted RNN-GARCH"},PlotLabel->"RNN-GARCH Inverse Gaussian Fitting: Real vs Predicted"];
-(*Interactive display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+(*9. Approximate prediction intervals*)
+
+PM[c_,b_]:={c-b,c+b};
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted RNN-GjR GARCH"},PlotLabel->"LSTM-RNN-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
+
 
 RNNGjRGARCHFRatio[input_]:=Module[{nn,Data,datasel,Input1,r,rLag,rLagSq,r2,varR,param,w1,a1,b1,g1,n1,m1,sigma,fitted,trueVol,predVol,lastH,volForecast,forecast,forecastVar,agdata3,persistence,eps ,fitted,training,net,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1, CI, sigForecast,actualSq,predVar, errors},datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 eps=10^-20;
@@ -6321,39 +9547,93 @@ If[NumericQ[ll]&&Abs[ll]<10^15,ll,-10^15]];
 (*Optimization with GJR constraints*)param=Quiet@FindMaximum[{fLL[w,a,b,g,n,m],w>0&&a>=0&&b>=0&&g>=0&&a+b+g/2<0.99&&n>0&&m>0},{{w,0.0001},{a,0.1},{b,0.8},{g,0.05},{n,5},{m,10}},Method->"InteriorPoint"];
 {w1,a1,b1,g1,n1,m1}={w,a,b,g,n,m}/. param[[2]];
 fitted=sigma[w1,a1,b1,g1];
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-net=NetChain[{GatedRecurrentLayer[10],LinearLayer[1]},"Input"->{50,1},"Output"->1];
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
+net=NetChain[{GatedRecurrentLayer[5],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
 trained=NetTrain[net,training];
-(*forward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];*)
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
+
+TV=Flatten[testing[[All,2]]];
+
+m=Length[TV];
+
 actualSq=TV;
+
 predVar=PR;
-(*Metrics*)eps=10^-10;
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
 errors=actualSq-predVar;
+
 mae=Mean[Abs[errors]];
+
 mse=Mean[errors^2];
+
 rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-m=Length[TV]; 
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
 PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted RNN-GARCH"},PlotLabel->"RNN-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted RNN-GjR GARCH"},PlotLabel->"LSTM-RNN-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
+
      RNNGjRGARCHStudentT[input_]:=Module[{nn,Data,r,rLagSq,r2,varR,datasel,param,w1,a1,g1,b1,v1,fittedVolatility,actualSq,predVar,errors,lastH,persistence,varForecast,sigForecast,trueVol,predVol,forecast,forecastVar,sigTrue,rLag,rTarget,fitted, training, net, trained, TR,PR, TV, m,aa,bb,bb2,bb3, rowHeadings1,colHeadings1,
 agdata3,CI,\[Tau]},datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
@@ -6373,27 +9653,93 @@ If[NumericQ[ll]&&Im[ll]==0,ll,-10^15]];
 {w1,a1,g1,b1,v1}={w,a,g,b,v}/. paramStudent[[2]];
 (*fitted volatility*)sigForecast=gjrSigma[w1,a1,g1,b1];
 fitted=sigForecast;
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-(*net=NetChain[{GatedRecurrentLayer[10],LinearLayer[1]},"Input"\[Rule]{50,1},"Output"\[Rule]1];*)
- net=NetChain[{GatedRecurrentLayer[5],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
+net=NetChain[{GatedRecurrentLayer[5],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
 trained=NetTrain[net,training];
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
-m=Length[TV]; 
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+TV=Flatten[testing[[All,2]]];
+
+m=Length[TV];
+
+actualSq=TV;
+
+predVar=PR;
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
+errors=actualSq-predVar;
+
+mae=Mean[Abs[errors]];
+
+mse=Mean[errors^2];
+
+rmse=Sqrt[mse];
+
+mape=Mean[Abs[errors/(actualSq+eps)]];
+
+qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
+rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
+
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
 PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted RNN-GARCH"},PlotLabel->"RNN-GjrGARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted RNN-GjR GARCH"},PlotLabel->"LSTM-RNN-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
+
 RNNGjRGARCHExtremeValue[input_]:=Module[{nn,Data,r,r2,varR,datasel,param,\[Omega]1,\[Alpha]1,\[Beta]1,\[Gamma]1,fittedVolatility,trueVol,predVol,forecast,forecastVar,lastH,persistence,varForecast,volForecast,agdata3,multiStepForecast,fitted,training,net,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1, CI, sigForecast,actualSq,predVar, errors},datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
 Data=Reverse[Drop[Normal[datasel[[All,nn]]],1]];
@@ -6406,39 +9752,93 @@ varR=Variance[r];
 (*Optimization with GJR stationarity constraint:alpha+beta+gamma/2<1*)param=NMaximize[{llEV[\[Omega]1,\[Alpha]1,\[Beta]1,\[Gamma]1],\[Alpha]1>0,\[Beta]1>0,\[Gamma]1>=0,\[Alpha]1+\[Beta]1+\[Gamma]1/2<1},{\[Omega]1,\[Alpha]1,\[Beta]1,\[Gamma]1},MaxIterations->500];
 {\[Omega]1,\[Alpha]1,\[Beta]1,\[Gamma]1}={\[Omega]1,\[Alpha]1,\[Beta]1,\[Gamma]1}/. param[[2]];//Quiet;
 fitted=sigmaEV[\[Omega]1,\[Alpha]1,\[Beta]1,\[Gamma]1];
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-net=NetChain[{GatedRecurrentLayer[10],LinearLayer[1]},"Input"->{50,1},"Output"->1];
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
+net=NetChain[{GatedRecurrentLayer[5],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
 trained=NetTrain[net,training];
-(*forward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];*)
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
+
+TV=Flatten[testing[[All,2]]];
+
+m=Length[TV];
+
 actualSq=TV;
+
 predVar=PR;
-(*Metrics*)eps=10^-10;
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
 errors=actualSq-predVar;
+
 mae=Mean[Abs[errors]];
+
 mse=Mean[errors^2];
+
 rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-m=Length[TV]; 
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
 PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted RNN-GARCH"},PlotLabel->"RNN-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted RNN-GjR GARCH"},PlotLabel->"LSTM-RNN-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
+
 RNNGjRGARCHGED[input_]:=Module[{nn,Data,r,rLagSq,r2,varR,datasel,param,w1,a1,b1,g1,nu1,fittedVolatility,actualSq, lastH,eps,persistence,varForecast,fitted,trueVol,predVol,forecast,forecastVar,rLag,  training,net,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1, CI,  predVar, errors },datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
 Data=Reverse[Drop[Normal[datasel[[All,nn]]],1]];
@@ -6458,39 +9858,93 @@ If[NumericQ[ll]&&Im[ll]==0,ll,-10^15]];
 (*Optimization with GJR constraints*)param=FindMaximum[{gedLL[w,a,b,g,nu],w>0&&a>=0&&b>=0&&g>=0&&a+b+g/2<0.99&&nu>1},{{w,0.01},{a,0.05},{b,0.8},{g,0.05},{nu,1.5}},Method->"InteriorPoint"];//Quiet;
 {w1,a1,b1,g1,nu1}={w,a,b,g,nu}/. param[[2]];
 fitted=gedSigma[w1,a1,b1,g1];
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-net=NetChain[{GatedRecurrentLayer[10],LinearLayer[1]},"Input"->{50,1},"Output"->1];
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
+net=NetChain[{GatedRecurrentLayer[5],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
 trained=NetTrain[net,training];
-(*forward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];*)
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
+
+TV=Flatten[testing[[All,2]]];
+
+m=Length[TV];
+
 actualSq=TV;
+
 predVar=PR;
-(*Metrics*)eps=10^-10;
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
 errors=actualSq-predVar;
+
 mae=Mean[Abs[errors]];
+
 mse=Mean[errors^2];
+
 rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-m=Length[TV]; 
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
 PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted RNN-GARCH"},PlotLabel->"RNN-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted RNN-GjR GARCH"},PlotLabel->"LSTM-RNN-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
+
 
 RNNGjRGARCHCauchy[input_]:=Module[{nn,Data,r,rLagSq,r2,varR,datasel,param,w1,a1,b1,g1,fitted,trueVol,predVol,forecast,forecastVar,lastH,persistence,volForecast,agdata3, rLag,fitted,training,net,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1, CI, sigForecast,actualSq,predVar, errors},datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
@@ -6510,39 +9964,93 @@ If[NumericQ[ll]&&Im[ll]==0,ll,-10^15]];
 (*Optimization with GJR constraints*)param=FindMaximum[{cauchyLL[w,a,b,g],w>0&&a>=0&&b>=0&&g>=0&&a+b+g/2<0.99},{{w,0.01},{a,0.1},{b,0.7},{g,0.05}},Method->"InteriorPoint"];//Quiet;
 {w1,a1,b1,g1}={w,a,b,g}/. param[[2]];
 fitted=sigma[w1,a1,b1,g1];
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-net=NetChain[{GatedRecurrentLayer[10],LinearLayer[1]},"Input"->{50,1},"Output"->1];
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
+net=NetChain[{GatedRecurrentLayer[5],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
 trained=NetTrain[net,training];
-(*forward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];*)
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
+
+TV=Flatten[testing[[All,2]]];
+
+m=Length[TV];
+
 actualSq=TV;
+
 predVar=PR;
-(*Metrics*)eps=10^-10;
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
 errors=actualSq-predVar;
+
 mae=Mean[Abs[errors]];
+
 mse=Mean[errors^2];
+
 rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-m=Length[TV]; 
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
 PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted RNN-GARCH"},PlotLabel->"RNN-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted RNN-GjR GARCH"},PlotLabel->"LSTM-RNN-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
+
 RNNGjRGARCHNormal[input_]:=Module[{datasel,nn,Data,Input1,r,r2,rLagSq,varR,indicatorSeries,dataMatrix,logLikelihood,param,omEst,alEst,beEst,gaEst,fittedVariance,actualSq,predVar,eps,errors,lastH,lastR2,lastInd,phi,h1,volForecast,agdata3fitted,training,net,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1,CI,forward,backward,bidir  },(*1. Data Processing and Column Selection*)datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
 Data=N[Reverse[Drop[Normal[datasel[[All,nn]]],1]]];
@@ -6560,39 +10068,93 @@ Total[-0.5*(zt^2+Log[2*Pi]+Log[h])]/Length[r2]];
 (*3. Constrained Optimization*)param=NMaximize[{logLikelihood[om1,al1,be1,ga1],om1>0&&al1>=0&&be1>=0&&ga1>=0&&(al1+be1+ga1/2)<0.99},{om1,al1,be1,ga1},Method->"NelderMead"];
 {omEst,alEst,beEst,gaEst}={om1,al1,be1,ga1}/. param[[2]];
 (*4. Fitted Values and Standardized Metrics*)fitted =FoldList[omEst+(alEst+gaEst*#2[[2]])*#2[[1]]+beEst*#1&,varR,dataMatrix][[2;;]];
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-net=NetChain[{GatedRecurrentLayer[10],LinearLayer[1]},"Input"->{50,1},"Output"->1];
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
+net=NetChain[{GatedRecurrentLayer[5],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
 trained=NetTrain[net,training];
-(*forward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];*)
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
+
+TV=Flatten[testing[[All,2]]];
+
+m=Length[TV];
+
 actualSq=TV;
+
 predVar=PR;
-(*Metrics*)eps=10^-10;
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
 errors=actualSq-predVar;
+
 mae=Mean[Abs[errors]];
+
 mse=Mean[errors^2];
+
 rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-m=Length[TV]; 
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
 PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted RNN-GARCH"},PlotLabel->"RNN-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted RNN-GjR GARCH"},PlotLabel->"LSTM-RNN-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
+
 RNNGjRGARCHRayleigh[input_]:=Module[{datasel,nn,Data,Input1,r,r2,param, \[Omega]1 ,\[Alpha]1 ,\[Beta]1 , \[Gamma]1,  fitted, training, net, trained, TR,PR, TV, m,aa,bb,bb2,bb3, rowHeadings1,colHeadings1,
 agdata3,CI}, Module[{}, datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]]];
 nn=ChoiceDialog["Select the required column from your CSV file:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
@@ -6610,27 +10172,93 @@ ia[n]:=D[Piecewise[{{1,R[n]^2< 0},{0,R[n]^2>= 0} },R[n]]];
  param =NMaximize[{ll[\[Omega]1,\[Alpha]1,\[Beta]1, \[Gamma]1],\[Omega]1>0,\[Alpha]1>=0,\[Beta]1>=0,\[Alpha]1+\[Gamma]1>=0, \[Alpha]1+\[Beta]1+0.5\[Gamma]1<1},{\[Omega]1,\[Alpha]1,\[Beta]1,\[Gamma]1 }];
 {\[Omega]1 ,\[Alpha]1 ,\[Beta]1 ,\[Gamma]1}={\[Omega]1 ,\[Alpha]1 ,\[Beta]1,\[Gamma]1 }/.param[[2]];];
 fitted=Map[  \[Sigma]sqr[[#]] &, Range[Length[\[Sigma]sqr]]];
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-(*net=NetChain[{GatedRecurrentLayer[10],LinearLayer[1]},"Input"\[Rule]{50,1},"Output"\[Rule]1];*)
- net=NetChain[{GatedRecurrentLayer[5],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
+net=NetChain[{GatedRecurrentLayer[5],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
 trained=NetTrain[net,training];
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
-m=Length[TV];RMSE=RootMeanSquare[TV-PR];
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+TV=Flatten[testing[[All,2]]];
+
+m=Length[TV];
+
+actualSq=TV;
+
+predVar=PR;
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
+errors=actualSq-predVar;
+
+mae=Mean[Abs[errors]];
+
+mse=Mean[errors^2];
+
+rmse=Sqrt[mse];
+
+mape=Mean[Abs[errors/(actualSq+eps)]];
+
+qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
+rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
+
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
 PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- 
-Manipulate[  Grid[ {{Button["forecasted volatility values" ,Print[pred],ImageSize->180],Button["Root Mean Square Error", Print["The Root Mean Square Error is:",RMSE],ImageSize->180]},{Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}}],ControlPlacement->Left ]]
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted RNN-GjR GARCH"},PlotLabel->"LSTM-RNN-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
+
 
 
 RNNGjRGARCHSkewNORMAL[input_]:=Module[{datasel,nn,Data,Input1,r,r2,param,rLagSq,varR, \[Omega]1 ,\[Alpha]1 ,\[Beta]1 ,actualSq, \[Gamma]1, predVar,errors, fitted, training,indicatorSeries, dataMatrix,net,omEst,alEst,beEst,gaEst,skewEst, trained, TR,PR, TV, m,aa,bb,bb2,bb3, rowHeadings1,colHeadings1,
@@ -6652,33 +10280,92 @@ logCDF=Log[2]+Log[Erfc[-(sk*zt)/Sqrt[2]]+10^-20];Total[logPDF+logCDF] ];
 (*3. Optimization with constrained search space*)param=NMaximize[{logLikelihood[om1,al1,be1,ga1,skew1],10^-7<om1<0.1&&0<al1<1&&0<be1<1&&ga1>0&&al1+be1+ga1/2<0.99},{om1,al1,be1,ga1,skew1},Method->"NelderMead"];
 {omEst,alEst,beEst,gaEst,skewEst}={om1,al1,be1,ga1,skew1}/. param[[2]];
 (*4. Fitted Values*)fitted =FoldList[omEst+(alEst+gaEst*#2[[2]])*#2[[1]]+beEst*#1&,varR,dataMatrix][[2;;]];
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-(*net=NetChain[{GatedRecurrentLayer[10],LinearLayer[1]},"Input"\[Rule]{50,1},"Output"\[Rule]1];*)
- net=NetChain[{GatedRecurrentLayer[5],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
+net=NetChain[{GatedRecurrentLayer[5],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
 trained=NetTrain[net,training];
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
-m=Length[TV];actualSq=TV;
+
+TV=Flatten[testing[[All,2]]];
+
+m=Length[TV];
+
+actualSq=TV;
+
 predVar=PR;
-(*5. Metrics*)eps=10^-10;errors=actualSq-predVar;
-mae=Mean[Abs[errors]];mse=Mean[errors^2];rmse=Sqrt[mse];
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
+errors=actualSq-predVar;
+
+mae=Mean[Abs[errors]];
+
+mse=Mean[errors^2];
+
+rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
 PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted RNN-GjrGARCH"},PlotLabel->" RNN-GjrGARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left] ]
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted RNN-GjR GARCH"},PlotLabel->"LSTM-RNN-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
 
 LSTMGjRGARCHGamma[input_]:=Module[{nn,Data,r,rLagSq,r2,varR,datasel,param,w1,a1,b1,g1,k1,fitted,trueVol,predVol,forecast,forecastVar,lastH,persistence,volForecast,agdata3, rLag,eps,fitted,training,net,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1, CI, sigForecast,actualSq,predVar, errors},datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
@@ -6701,39 +10388,92 @@ If[NumericQ[ll]&&Im[ll]==0,ll,-10^15]];
 (*Optimization with GJR constraints*)param=FindMaximum[{gammaLL[w,a,b,g,k],w>0&&a>=0&&b>=0&&g>=0&&a+b+g/2<0.99&&k>0},{{w,0.01},{a,0.05},{b,0.8},{g,0.05},{k,2}},Method->"InteriorPoint"];//Quiet;
 {w1,a1,b1,g1,k1}={w,a,b,g,k}/. param[[2]];
 fitted=sigma[w1,a1,b1,g1];
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-net=NetChain[{LongShortTermMemoryLayer[10],LinearLayer[1]},"Input"->{50,1},"Output"->1];
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
+net=NetChain[{LongShortTermMemoryLayer[10],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
 trained=NetTrain[net,training];
-(*forward=NetChain[{ LongShortTermMemoryLayer[50],LongShortTermMemoryLayer[40],LongShortTermMemoryLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],LongShortTermMemoryLayer[40],LongShortTermMemoryLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];*)
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
+
+TV=Flatten[testing[[All,2]]];
+
+m=Length[TV];
+
 actualSq=TV;
+
 predVar=PR;
-(*Metrics*)eps=10^-10;
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
 errors=actualSq-predVar;
+
 mae=Mean[Abs[errors]];
+
 mse=Mean[errors^2];
+
 rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-m=Length[TV]; 
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
 PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted LSTM-GARCH"},PlotLabel->"LSTM-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted LSTM-GjR GARCH"},PlotLabel->"LSTM-GJR-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
 
 LSTMGjRGARCHLevy[input_]:=Module[{nn,Data,datasel,vol, Input1,r2, param,\[Omega]1 ,\[Alpha]1 ,\[Beta]1 ,\[Gamma]1, fitted,  h1,H ,rowHeadings1,colHeadings1,
 agdata3,fitted,training, forward, backward, bidir, trained ,TR,  PR,TV,m,aa, bb,bb2,bb3,CI,net}, Module[{}, datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]]];
@@ -6752,27 +10492,92 @@ ia[n]:=D[Piecewise[{{1,R[n]^2< 0},{0,R[n]^2>= 0} },R[n]]];
  param =NMaximize[{ll[\[Omega]1,\[Alpha]1,\[Beta]1, \[Gamma]1],\[Omega]1>0,\[Alpha]1>=0,\[Beta]1>=0,\[Alpha]1+\[Gamma]1>=0, \[Alpha]1+\[Beta]1+0.5\[Gamma]1<1},{\[Omega]1,\[Alpha]1,\[Beta]1,\[Gamma]1 }];
 {\[Omega]1 ,\[Alpha]1 ,\[Beta]1 ,\[Gamma]1}={\[Omega]1 ,\[Alpha]1 ,\[Beta]1,\[Gamma]1 }/.param[[2]];];
 fitted=Map[  \[Sigma]sqr[[#]] &, Range[Length[\[Sigma]sqr]]];
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-(*net=NetChain[{GatedRecurrentLayer[10],LinearLayer[1]},"Input"\[Rule]{50,1},"Output"\[Rule]1];*)
- net=NetChain[{LongShortTermMemoryLayer[10],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
+net=NetChain[{LongShortTermMemoryLayer[10],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
 trained=NetTrain[net,training];
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
-m=Length[TV];RMSE=RootMeanSquare[TV-PR];
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+TV=Flatten[testing[[All,2]]];
+
+m=Length[TV];
+
+actualSq=TV;
+
+predVar=PR;
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
+errors=actualSq-predVar;
+
+mae=Mean[Abs[errors]];
+
+mse=Mean[errors^2];
+
+rmse=Sqrt[mse];
+
+mape=Mean[Abs[errors/(actualSq+eps)]];
+
+qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
+rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
+
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
 PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- 
-Manipulate[  Grid[ {{Button["forecasted volatility values" ,Print[pred],ImageSize->180],Button["Root Mean Square Error", Print["The Root Mean Square Error is:",RMSE],ImageSize->180]},{Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}}],ControlPlacement->Left ]]
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted LSTM-GjR GARCH"},PlotLabel->"LSTM-GJR-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
 
 LSTMGjRGARCHLogNormal[input_]:=Module[{nn,Data,r,rLagSq,r2,varR,datasel,param,w1,a1,b1,g1,fitted,trueVol,predVol,forecast,forecastVar,lastH,persistence,volForecast,agdata3, rLag,eps,fitted,training,net,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1, CI, sigForecast,actualSq,predVar, errors},datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
@@ -6794,39 +10599,92 @@ If[NumericQ[ll]&&Im[ll]==0,ll,-10^15]];
 (*Optimization with GJR constraints*)param=FindMaximum[{logNormalLL[w,a,b,g],w>0&&a>=0&&b>=0&&g>=0&&a+b+g/2<0.99},{{w,0.01},{a,0.05},{b,0.8},{g,0.05}},Method->"InteriorPoint"];//Quiet;
 {w1,a1,b1,g1}={w,a,b,g}/. param[[2]];
 fitted=sigma[w1,a1,b1,g1];
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-net=NetChain[{LongShortTermMemoryLayer[10],LinearLayer[1]},"Input"->{50,1},"Output"->1];
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
+net=NetChain[{LongShortTermMemoryLayer[10],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
 trained=NetTrain[net,training];
-(*forward=NetChain[{ LongShortTermMemoryLayer[50],LongShortTermMemoryLayer[40],LongShortTermMemoryLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],LongShortTermMemoryLayer[40],LongShortTermMemoryLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];*)
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
+
+TV=Flatten[testing[[All,2]]];
+
+m=Length[TV];
+
 actualSq=TV;
+
 predVar=PR;
-(*Metrics*)eps=10^-10;
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
 errors=actualSq-predVar;
+
 mae=Mean[Abs[errors]];
+
 mse=Mean[errors^2];
+
 rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-m=Length[TV]; 
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
 PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted LSTM-GARCH"},PlotLabel->"LSTM-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted LSTM-GjR GARCH"},PlotLabel->"LSTM-GJR-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
 LSTMGjRGARCHHalfNormal[input_]:=Module[{nn,Data,r,rLagSq,r2,rLag,varR,datasel,param,w1,a1,b1,g1,fitted,trueVol,predVol,forecast,forecastVar,lastH,persistence,volForecast,agdata3 ,eps,fitted,training,net,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1, CI, sigForecast,actualSq,predVar, errors},datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
 eps=10^-10;
@@ -6846,39 +10704,92 @@ If[NumericQ[ll]&&Abs[ll]<10^15,ll,-10^15]];
 (*Optimization with GJR constraints*)param=Quiet@FindMaximum[{halfNormalLL[w,a,b,g],w>0&&a>=0&&b>=0&&g>=0&&a+b+g/2<0.99},{{w,0.05},{a,0.1},{b,0.8},{g,0.05}},Method->"InteriorPoint"];
 {w1,a1,b1,g1}={w,a,b,g}/. param[[2]];
 fitted=sigma[w1,a1,b1,g1];
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-net=NetChain[{LongShortTermMemoryLayer[10],LinearLayer[1]},"Input"->{50,1},"Output"->1];
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
+net=NetChain[{LongShortTermMemoryLayer[10],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
 trained=NetTrain[net,training];
-(*forward=NetChain[{ LongShortTermMemoryLayer[50],LongShortTermMemoryLayer[40],LongShortTermMemoryLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],LongShortTermMemoryLayer[40],LongShortTermMemoryLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];*)
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
+
+TV=Flatten[testing[[All,2]]];
+
+m=Length[TV];
+
 actualSq=TV;
+
 predVar=PR;
-(*Metrics*)eps=10^-10;
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
 errors=actualSq-predVar;
+
 mae=Mean[Abs[errors]];
+
 mse=Mean[errors^2];
+
 rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-m=Length[TV]; 
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
 PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted LSTM-GARCH"},PlotLabel->"LSTM-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted LSTM-GjR GARCH"},PlotLabel->"LSTM-GJR-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
 LSTMGjRGARCHMaxwell[input_]:=Module[{nn,Data,r,rLagSq,r2,varR,datasel,param,w1,a1,b1,g1,fittedVolatility,actualSq,predVar,errors,lastH,persistence,varForecast,sigForecast,trueVol,predVol,forecast,forecastVar, rLag,rTarget,indicator,fitted, sigTrue,  training, net, trained,forward,backward,bidir, TR,PR, TV, m,aa,bb,bb2,bb3, rowHeadings1,colHeadings1,
 agdata3,CI},datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
@@ -6898,34 +10809,92 @@ paramMaxwell=FindMaximum[{gjrLL[w,a,g,b],w>0&&a>=0&&g>=0&&b>=0&&a+g/2+b<0.99},{{
 {w1,a1,g1,b1}={w,a,g,b}/. paramMaxwell[[2]];
 sigForecast=gjrSigma[w1,a1,g1,b1];
 fitted=sigForecast;
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-(*net=NetChain[{GatedRecurrentLayer[10],LinearLayer[1]},"Input"\[Rule]{50,1},"Output"\[Rule]1];*)
- net=NetChain[{LongShortTermMemoryLayer[10],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
+net=NetChain[{LongShortTermMemoryLayer[10],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
 trained=NetTrain[net,training];
-TR=training[[Ceiling[0.8Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.8Length[training]] ;;Length[training]]][[All,2]]];
-m=Length[TV]; 
+
+TV=Flatten[testing[[All,2]]];
+
+m=Length[TV];
+
 actualSq=TV;
+
 predVar=PR;
-(*5. Metrics*)eps=10^-10;errors=actualSq-predVar;
-mae=Mean[Abs[errors]];mse=Mean[errors^2];rmse=Sqrt[mse];
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
+errors=actualSq-predVar;
+
+mae=Mean[Abs[errors]];
+
+mse=Mean[errors^2];
+
+rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
 PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted RNN-GARCH"},PlotLabel->"LSTM-GjrGARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted LSTM-GjR GARCH"},PlotLabel->"LSTM-GJR-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
 
 
 LSTMGjRGARCHGumbel[input_]:=Module[{nn,Data,r,rLagSq,r2,varR,datasel,param,w1,a1,b1,g1,fitted,trueVol,predVol,forecast,forecastVar,lastH,persistence,volForecast,agdata3 ,rLag,fitted,training,net,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1, CI, sigForecast,actualSq,predVar, errors},datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
@@ -6946,39 +10915,92 @@ If[NumericQ[ll]&&Im[ll]==0,ll,-10^15]];
 (*Parameter Estimation*)param=FindMaximum[{gumbelLL[w,a,b,g],w>0&&a>=0&&b>=0&&g>=0&&a+b+g/2<0.99},{{w,0.01},{a,0.1},{b,0.7},{g,0.05}},Method->"InteriorPoint"];//Quiet;
 {w1,a1,b1,g1}={w,a,b,g}/. param[[2]];
 fitted=sigma[w1,a1,b1,g1];
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-net=NetChain[{LongShortTermMemoryLayer[10],LinearLayer[1]},"Input"->{50,1},"Output"->1];
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
+net=NetChain[{LongShortTermMemoryLayer[10],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
 trained=NetTrain[net,training];
-(*forward=NetChain[{ LongShortTermMemoryLayer[50],LongShortTermMemoryLayer[40],LongShortTermMemoryLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],LongShortTermMemoryLayer[40],LongShortTermMemoryLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];*)
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
+
+TV=Flatten[testing[[All,2]]];
+
+m=Length[TV];
+
 actualSq=TV;
+
 predVar=PR;
-(*Metrics*)eps=10^-10;
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
 errors=actualSq-predVar;
+
 mae=Mean[Abs[errors]];
+
 mse=Mean[errors^2];
+
 rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-m=Length[TV]; 
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
 PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted LSTM-GARCH"},PlotLabel->"LSTM-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted LSTM-GjR GARCH"},PlotLabel->"LSTM-GJR-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
 
 LSTMGjRGARCHInverseGaussian[input_]:=Module[{datasel,nn,Data,Input1,r,rLagSq,r2,rLag,varR,paramIG,w1,a1,b1,lambda1,fitted,training,net,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1,agdata3,CI,sigForecast,actualSq,predVar,eps,errors},Module[{},datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
@@ -6998,35 +11020,92 @@ If[NumericQ[ll]&&Im[ll]==0,ll,-10^15]];
 {w1,a1,g1,b1,v1}={w,a,g,b,v}/. paramStudent[[2]];
 (*fitted volatility*)sigForecast=gjrSigma[w1,a1,g1,b1];
  fitted=sigForecast;
-(*RNN training*)training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
 net=NetChain[{LongShortTermMemoryLayer[10],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
 trained=NetTrain[net,training];
-TR=training[[Ceiling[0.8Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.8Length[training]] ;;Length[training]]][[All,2]]];m=Length[TV];
+
+TV=Flatten[testing[[All,2]]];
+
+m=Length[TV];
+
 actualSq=TV;
+
 predVar=PR;
-(*Metrics*)eps=10^-10;
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
 errors=actualSq-predVar;
+
 mae=Mean[Abs[errors]];
+
 mse=Mean[errors^2];
+
 rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-(*Forecast*)aa=fitted[[Length[fitted]-8;;Length[fitted]]];
-bb=List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]);
+
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
-(*Forecast table*)rowHeadings1=Table[i,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values"};
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
+
 pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
-(*Confidence interval*)PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],1.96*StandardDeviation[bb3]/Sqrt[Length[aa]]]&,Range[Length[bb3]]];
-(*Forecast plot*)plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},DataRange->{Length[fitted],Length[fitted]+5},PlotLegends->{"Predicted Values","Confidence Interval"}];
-(*Tracking plot*)plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted LSTM-GjrGARCH"},PlotLabel->"RNN-GARCH Inverse Gaussian Fitting: Real vs Predicted"];
-(*Interactive display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+(*9. Approximate prediction intervals*)
+
+PM[c_,b_]:={c-b,c+b};
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted LSTM-GjR GARCH"},PlotLabel->"LSTM-GJR-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
 
 LSTMGjRGARCHFRatio[input_]:=Module[{nn,Data,datasel,Input1,r,rLag,rLagSq,r2,varR,param,w1,a1,b1,g1,n1,m1,sigma,fitted,trueVol,predVol,lastH,volForecast,forecast,forecastVar,agdata3,persistence,eps ,fitted,training,net,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1, CI, sigForecast,actualSq,predVar, errors},datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 eps=10^-20;
@@ -7048,39 +11127,92 @@ If[NumericQ[ll]&&Abs[ll]<10^15,ll,-10^15]];
 (*Optimization with GJR constraints*)param=Quiet@FindMaximum[{fLL[w,a,b,g,n,m],w>0&&a>=0&&b>=0&&g>=0&&a+b+g/2<0.99&&n>0&&m>0},{{w,0.0001},{a,0.1},{b,0.8},{g,0.05},{n,5},{m,10}},Method->"InteriorPoint"];
 {w1,a1,b1,g1,n1,m1}={w,a,b,g,n,m}/. param[[2]];
 fitted=sigma[w1,a1,b1,g1];
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-net=NetChain[{LongShortTermMemoryLayer[10],LinearLayer[1]},"Input"->{50,1},"Output"->1];
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
+net=NetChain[{LongShortTermMemoryLayer[10],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
 trained=NetTrain[net,training];
-(*forward=NetChain[{ LongShortTermMemoryLayer[50],LongShortTermMemoryLayer[40],LongShortTermMemoryLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],LongShortTermMemoryLayer[40],LongShortTermMemoryLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];*)
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
+
+TV=Flatten[testing[[All,2]]];
+
+m=Length[TV];
+
 actualSq=TV;
+
 predVar=PR;
-(*Metrics*)eps=10^-10;
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
 errors=actualSq-predVar;
+
 mae=Mean[Abs[errors]];
+
 mse=Mean[errors^2];
+
 rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-m=Length[TV]; 
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
 PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted LSTM-GARCH"},PlotLabel->"LSTM-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted LSTM-GjR GARCH"},PlotLabel->"LSTM-GJR-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
 
      LSTMGjRGARCHStudentT[input_]:=Module[{nn,Data,r,rLagSq,r2,varR,datasel,param,w1,a1,g1,b1,v1,fittedVolatility,actualSq,predVar,errors,lastH,persistence,varForecast,sigForecast,trueVol,predVol,forecast,forecastVar,sigTrue,rLag,rTarget,fitted, training, net, trained, TR,PR, TV, m,aa,bb,bb2,bb3, rowHeadings1,colHeadings1,
 agdata3,CI,\[Tau]},datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
@@ -7101,27 +11233,92 @@ If[NumericQ[ll]&&Im[ll]==0,ll,-10^15]];
 {w1,a1,g1,b1,v1}={w,a,g,b,v}/. paramStudent[[2]];
 (*fitted volatility*)sigForecast=gjrSigma[w1,a1,g1,b1];
 fitted=sigForecast;
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-(*net=NetChain[{GatedRecurrentLayer[10],LinearLayer[1]},"Input"\[Rule]{50,1},"Output"\[Rule]1];*)
- net=NetChain[{LongShortTermMemoryLayer[10],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
+net=NetChain[{LongShortTermMemoryLayer[10],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
 trained=NetTrain[net,training];
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
-m=Length[TV]; 
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+TV=Flatten[testing[[All,2]]];
+
+m=Length[TV];
+
+actualSq=TV;
+
+predVar=PR;
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
+errors=actualSq-predVar;
+
+mae=Mean[Abs[errors]];
+
+mse=Mean[errors^2];
+
+rmse=Sqrt[mse];
+
+mape=Mean[Abs[errors/(actualSq+eps)]];
+
+qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
+rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
+
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
 PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted RNN-GARCH"},PlotLabel->"LSTM-GjrGARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted LSTM-GjR GARCH"},PlotLabel->"LSTM-GJR-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
 LSTMGjRGARCHExtremeValue[input_]:=Module[{nn,Data,r,r2,varR,datasel,param,\[Omega]1,\[Alpha]1,\[Beta]1,\[Gamma]1,fittedVolatility,trueVol,predVol,forecast,forecastVar,lastH,persistence,varForecast,volForecast,agdata3,multiStepForecast,fitted,training,net,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1, CI, sigForecast,actualSq,predVar, errors},datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
 Data=Reverse[Drop[Normal[datasel[[All,nn]]],1]];
@@ -7134,39 +11331,92 @@ varR=Variance[r];
 (*Optimization with GJR stationarity constraint:alpha+beta+gamma/2<1*)param=NMaximize[{llEV[\[Omega]1,\[Alpha]1,\[Beta]1,\[Gamma]1],\[Alpha]1>0,\[Beta]1>0,\[Gamma]1>=0,\[Alpha]1+\[Beta]1+\[Gamma]1/2<1},{\[Omega]1,\[Alpha]1,\[Beta]1,\[Gamma]1},MaxIterations->500];
 {\[Omega]1,\[Alpha]1,\[Beta]1,\[Gamma]1}={\[Omega]1,\[Alpha]1,\[Beta]1,\[Gamma]1}/. param[[2]];//Quiet;
 fitted=sigmaEV[\[Omega]1,\[Alpha]1,\[Beta]1,\[Gamma]1];
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-net=NetChain[{LongShortTermMemoryLayer[10],LinearLayer[1]},"Input"->{50,1},"Output"->1];
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
+net=NetChain[{LongShortTermMemoryLayer[10],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
 trained=NetTrain[net,training];
-(*forward=NetChain[{ LongShortTermMemoryLayer[50],LongShortTermMemoryLayer[40],LongShortTermMemoryLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],LongShortTermMemoryLayer[40],LongShortTermMemoryLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];*)
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
+
+TV=Flatten[testing[[All,2]]];
+
+m=Length[TV];
+
 actualSq=TV;
+
 predVar=PR;
-(*Metrics*)eps=10^-10;
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
 errors=actualSq-predVar;
+
 mae=Mean[Abs[errors]];
+
 mse=Mean[errors^2];
+
 rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-m=Length[TV]; 
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
 PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted LSTM-GARCH"},PlotLabel->"LSTM-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted LSTM-GjR GARCH"},PlotLabel->"LSTM-GJR-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
 LSTMGjRGARCHGED[input_]:=Module[{nn,Data,r,rLagSq,r2,varR,datasel,param,w1,a1,b1,g1,nu1,fittedVolatility,actualSq, lastH,eps,persistence,varForecast,fitted,trueVol,predVol,forecast,forecastVar,rLag,  training,net,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1, CI,  predVar, errors },datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
 Data=Reverse[Drop[Normal[datasel[[All,nn]]],1]];
@@ -7186,39 +11436,92 @@ If[NumericQ[ll]&&Im[ll]==0,ll,-10^15]];
 (*Optimization with GJR constraints*)param=FindMaximum[{gedLL[w,a,b,g,nu],w>0&&a>=0&&b>=0&&g>=0&&a+b+g/2<0.99&&nu>1},{{w,0.01},{a,0.05},{b,0.8},{g,0.05},{nu,1.5}},Method->"InteriorPoint"];//Quiet;
 {w1,a1,b1,g1,nu1}={w,a,b,g,nu}/. param[[2]];
 fitted=gedSigma[w1,a1,b1,g1];
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-net=NetChain[{LongShortTermMemoryLayer[10],LinearLayer[1]},"Input"->{50,1},"Output"->1];
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
+net=NetChain[{LongShortTermMemoryLayer[10],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
 trained=NetTrain[net,training];
-(*forward=NetChain[{ LongShortTermMemoryLayer[50],LongShortTermMemoryLayer[40],LongShortTermMemoryLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],LongShortTermMemoryLayer[40],LongShortTermMemoryLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];*)
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
+
+TV=Flatten[testing[[All,2]]];
+
+m=Length[TV];
+
 actualSq=TV;
+
 predVar=PR;
-(*Metrics*)eps=10^-10;
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
 errors=actualSq-predVar;
+
 mae=Mean[Abs[errors]];
+
 mse=Mean[errors^2];
+
 rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-m=Length[TV]; 
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
 PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted LSTM-GARCH"},PlotLabel->"LSTM-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted LSTM-GjR GARCH"},PlotLabel->"LSTM-GJR-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
 
 LSTMGjRGARCHCauchy[input_]:=Module[{nn,Data,r,rLagSq,r2,varR,datasel,param,w1,a1,b1,g1,fitted,trueVol,predVol,forecast,forecastVar,lastH,persistence,volForecast,agdata3, rLag,fitted,training,net,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1, CI, sigForecast,actualSq,predVar, errors},datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
@@ -7238,40 +11541,92 @@ If[NumericQ[ll]&&Im[ll]==0,ll,-10^15]];
 (*Optimization with GJR constraints*)param=FindMaximum[{cauchyLL[w,a,b,g],w>0&&a>=0&&b>=0&&g>=0&&a+b+g/2<0.99},{{w,0.01},{a,0.1},{b,0.7},{g,0.05}},Method->"InteriorPoint"];//Quiet;
 {w1,a1,b1,g1}={w,a,b,g}/. param[[2]];
 fitted=sigma[w1,a1,b1,g1];
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-net=NetChain[{LongShortTermMemoryLayer[10],LinearLayer[1]},"Input"->{50,1},"Output"->1];
-trained=NetTrain[net,training];
-(*forward=NetChain[{ LongShortTermMemoryLayer[50],LongShortTermMemoryLayer[40],LongShortTermMemoryLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],LongShortTermMemoryLayer[40],LongShortTermMemoryLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];*)
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
-PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
-actualSq=TV;
-predVar=PR;
-(*Metrics*)eps=10^-10;
-errors=actualSq-predVar;
-mae=Mean[Abs[errors]];
-mse=Mean[errors^2];
-rmse=Sqrt[mse];
-mape=Mean[Abs[errors/(actualSq+eps)]];
-qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
-rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-m=Length[TV]; 
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
-bb2=bb[[All,1]];
-bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
-agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
-PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted LSTM-GARCH"},PlotLabel->"LSTM-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
 
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
+net=NetChain[{LongShortTermMemoryLayer[10],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
+trained=NetTrain[net,training];
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
+PR=Flatten[trained[TR]];
+
+TV=Flatten[testing[[All,2]]];
+
+m=Length[TV];
+
+actualSq=TV;
+
+predVar=PR;
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
+errors=actualSq-predVar;
+
+mae=Mean[Abs[errors]];
+
+mse=Mean[errors^2];
+
+rmse=Sqrt[mse];
+
+mape=Mean[Abs[errors/(actualSq+eps)]];
+
+qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
+rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
+
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
+bb2=bb[[All,1]];
+
+bb3=Flatten[trained[bb2]];
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
+agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
+PM[c_,b_]:={c-b,c+b};
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted LSTM-GjR GARCH"},PlotLabel->"LSTM-GJR-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
 LSTMGjRGARCHNormal[input_]:=Module[{datasel,nn,Data,Input1,r,r2,rLagSq,varR,indicatorSeries,dataMatrix,logLikelihood,param,omEst,alEst,beEst,gaEst,fittedVariance,actualSq,predVar,eps,errors,lastH,lastR2,lastInd,phi,h1,volForecast,agdata3fitted,training,net,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1,CI,forward,backward,bidir},(*1. Data Processing and Column Selection*)datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
 Data=N[Reverse[Drop[Normal[datasel[[All,nn]]],1]]];
@@ -7289,39 +11644,92 @@ Total[-0.5*(zt^2+Log[2*Pi]+Log[h])]/Length[r2]];
 (*3. Constrained Optimization*)param=NMaximize[{logLikelihood[om1,al1,be1,ga1],om1>0&&al1>=0&&be1>=0&&ga1>=0&&(al1+be1+ga1/2)<0.99},{om1,al1,be1,ga1},Method->"NelderMead"];
 {omEst,alEst,beEst,gaEst}={om1,al1,be1,ga1}/. param[[2]];
 (*4. Fitted Values and Standardized Metrics*)fitted =FoldList[omEst+(alEst+gaEst*#2[[2]])*#2[[1]]+beEst*#1&,varR,dataMatrix][[2;;]];
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-net=NetChain[{LongShortTermMemoryLayer[10],LinearLayer[1]},"Input"->{50,1},"Output"->1];
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
+net=NetChain[{LongShortTermMemoryLayer[10],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
 trained=NetTrain[net,training];
-(*forward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"\[Rule]{4,1},"Output"\[Rule]1];
-bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];*)
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
+
+TV=Flatten[testing[[All,2]]];
+
+m=Length[TV];
+
 actualSq=TV;
+
 predVar=PR;
-(*Metrics*)eps=10^-10;
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
 errors=actualSq-predVar;
+
 mae=Mean[Abs[errors]];
+
 mse=Mean[errors^2];
+
 rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-m=Length[TV]; 
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
 PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted LSTM-GARCH"},PlotLabel->"LSTM-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted LSTM-GjR GARCH"},PlotLabel->"LSTM-GJR-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
 LSTMGjRGARCHRayleigh[input_]:=Module[{datasel,nn,Data,Input1,r,r2,param, \[Omega]1 ,\[Alpha]1 ,\[Beta]1 , \[Gamma]1,  fitted, training, net, trained, TR,PR, TV, m,aa,bb,bb2,bb3, rowHeadings1,colHeadings1,
 agdata3,CI}, Module[{}, datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]]];
 nn=ChoiceDialog["Select the required column from your CSV file:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
@@ -7339,27 +11747,92 @@ ia[n]:=D[Piecewise[{{1,R[n]^2< 0},{0,R[n]^2>= 0} },R[n]]];
  param =NMaximize[{ll[\[Omega]1,\[Alpha]1,\[Beta]1, \[Gamma]1],\[Omega]1>0,\[Alpha]1>=0,\[Beta]1>=0,\[Alpha]1+\[Gamma]1>=0, \[Alpha]1+\[Beta]1+0.5\[Gamma]1<1},{\[Omega]1,\[Alpha]1,\[Beta]1,\[Gamma]1 }];
 {\[Omega]1 ,\[Alpha]1 ,\[Beta]1 ,\[Gamma]1}={\[Omega]1 ,\[Alpha]1 ,\[Beta]1,\[Gamma]1 }/.param[[2]];];
 fitted=Map[  \[Sigma]sqr[[#]] &, Range[Length[\[Sigma]sqr]]];
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-(*net=NetChain[{GatedRecurrentLayer[10],LinearLayer[1]},"Input"\[Rule]{50,1},"Output"\[Rule]1];*)
- net=NetChain[{LongShortTermMemoryLayer[10],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
+net=NetChain[{LongShortTermMemoryLayer[10],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
 trained=NetTrain[net,training];
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
-m=Length[TV];RMSE=RootMeanSquare[TV-PR];
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+TV=Flatten[testing[[All,2]]];
+
+m=Length[TV];
+
+actualSq=TV;
+
+predVar=PR;
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
+errors=actualSq-predVar;
+
+mae=Mean[Abs[errors]];
+
+mse=Mean[errors^2];
+
+rmse=Sqrt[mse];
+
+mape=Mean[Abs[errors/(actualSq+eps)]];
+
+qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
+rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
+
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
 PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- 
-Manipulate[  Grid[ {{Button["forecasted volatility values" ,Print[pred],ImageSize->180],Button["Root Mean Square Error", Print["The Root Mean Square Error is:",RMSE],ImageSize->180]},{Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}}],ControlPlacement->Left ]]
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted LSTM-GjR GARCH"},PlotLabel->"LSTM-GJR-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
 
 
 LSTMGjRGARCHSkewNORMAL[input_]:=Module[{datasel,nn,Data,Input1,r,r2,param,rLagSq,varR, \[Omega]1 ,\[Alpha]1 ,\[Beta]1 ,actualSq, \[Gamma]1, predVar,errors, fitted, training,indicatorSeries, dataMatrix,net,omEst,alEst,beEst,gaEst,skewEst, trained, TR,PR, TV, m,aa,bb,bb2,bb3, rowHeadings1,colHeadings1,
@@ -7381,33 +11854,92 @@ logCDF=Log[2]+Log[Erfc[-(sk*zt)/Sqrt[2]]+10^-20];Total[logPDF+logCDF] ];
 (*3. Optimization with constrained search space*)param=NMaximize[{logLikelihood[om1,al1,be1,ga1,skew1],10^-7<om1<0.1&&0<al1<1&&0<be1<1&&ga1>0&&al1+be1+ga1/2<0.99},{om1,al1,be1,ga1,skew1},Method->"NelderMead"];
 {omEst,alEst,beEst,gaEst,skewEst}={om1,al1,be1,ga1,skew1}/. param[[2]];
 (*4. Fitted Values*)fitted =FoldList[omEst+(alEst+gaEst*#2[[2]])*#2[[1]]+beEst*#1&,varR,dataMatrix][[2;;]];
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-(*net=NetChain[{GatedRecurrentLayer[10],LinearLayer[1]},"Input"\[Rule]{50,1},"Output"\[Rule]1];*)
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define LSTM network*)
+
 net=NetChain[{LongShortTermMemoryLayer[10],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+(*4. Train network*)
+
 trained=NetTrain[net,training];
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
-m=Length[TV];actualSq=TV;
+
+TV=Flatten[testing[[All,2]]];
+
+m=Length[TV];
+
+actualSq=TV;
+
 predVar=PR;
-(*5. Metrics*)eps=10^-10;errors=actualSq-predVar;
-mae=Mean[Abs[errors]];mse=Mean[errors^2];rmse=Sqrt[mse];
+
+(*6. Out-of-sample evaluation metrics*)
+
+eps=10^-10;
+
+errors=actualSq-predVar;
+
+mae=Mean[Abs[errors]];
+
+mse=Mean[errors^2];
+
+rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Four-step rolling forecast using latest observations*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted Variance"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
 PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted LSTM-GjrGARCH"},PlotLabel->" LSTM-GjrGARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left] ]
+
+CI=Map[PM[bb3[[#]],1.96 StandardDeviation[errors]]&,Range[Length[bb3]]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted LSTM-GjR GARCH"},PlotLabel->"LSTM-GJR-GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive Display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
 BiLSTMGjRGARCHGamma[input_]:=Module[{nn,Data,r,rLagSq,r2,varR,datasel,param,w1,a1,b1,g1,k1,fitted,trueVol,predVol,forecast,forecastVar,lastH,persistence,volForecast,agdata3, rLag,eps,fitted,training,net,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1, CI, sigForecast,actualSq,predVar, errors, forward, backward,bidir},datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
 Data=Reverse[Drop[Normal[datasel[[All,nn]]],1]];
@@ -7429,38 +11961,92 @@ If[NumericQ[ll]&&Im[ll]==0,ll,-10^15]];
 (*Optimization with GJR constraints*)param=FindMaximum[{gammaLL[w,a,b,g,k],w>0&&a>=0&&b>=0&&g>=0&&a+b+g/2<0.99&&k>0},{{w,0.01},{a,0.05},{b,0.8},{g,0.05},{k,2}},Method->"InteriorPoint"];//Quiet;
 {w1,a1,b1,g1,k1}={w,a,b,g,k}/. param[[2]];
 fitted=sigma[w1,a1,b1,g1];
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-forward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define BiLSTM-GjR GARCH network*)
+
+forward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+backward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
 bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];
-  
-trained=NetTrain[bidir,training,BatchSize->64,MaxTrainingRounds->200 ];TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*4. Train using training observations only*)
+
+trained=NetTrain[bidir,training,BatchSize->64,MaxTrainingRounds->200];
+
+(*5. Genuine out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
+TV=Flatten[testing[[All,2]]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
+
+(*6. Out-of-sample evaluation*)
+
 actualSq=TV;
+
 predVar=PR;
-(*Metrics*)eps=10^-10;
+
+eps=10^-10;
+
 errors=actualSq-predVar;
+
 mae=Mean[Abs[errors]];
+
 mse=Mean[errors^2];
+
 rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-m=Length[TV]; 
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Five-step rolling predictions*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted values"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
-PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted BiLSTM-GARCH"},PlotLabel->"BiLSTM-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
+CI=Map[{#[[1]]-1.96 StandardDeviation[errors],#[[1]]+1.96 StandardDeviation[errors]}&,Partition[bb3,1]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted BiLSTM-GjR GARCH"},PlotLabel->"BiLSTM-GjR GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
 
 BiLSTMGjRGARCHLevy[input_]:=Module[{datasel,nn,Data,Input1,r,\[Omega]1,\[Alpha]1,\[Beta]1,param,fitted,training,forward,backward,bidir,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1,agdata3,CI,\[Gamma]1}, Module[{}, datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]]];
 nn=ChoiceDialog["Select the required column from your CSV file:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
@@ -7478,30 +12064,92 @@ ia[n]:=D[Piecewise[{{1,R[n]^2< 0},{0,R[n]^2>= 0} },R[n]]];
  param =NMaximize[{ll[\[Omega]1,\[Alpha]1,\[Beta]1, \[Gamma]1],\[Omega]1>0,\[Alpha]1>=0,\[Beta]1>=0,\[Alpha]1+\[Gamma]1>=0, \[Alpha]1+\[Beta]1+0.5\[Gamma]1<1},{\[Omega]1,\[Alpha]1,\[Beta]1,\[Gamma]1 }];
 {\[Omega]1 ,\[Alpha]1 ,\[Beta]1 ,\[Gamma]1}={\[Omega]1 ,\[Alpha]1 ,\[Beta]1,\[Gamma]1 }/.param[[2]];];
 fitted=Map[  \[Sigma]sqr[[#]] &, Range[Length[\[Sigma]sqr]]];
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-(*net=NetChain[{GatedRecurrentLayer[10],LinearLayer[1]},"Input"\[Rule]{50,1},"Output"\[Rule]1];*)
-forward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define BiLSTM-GjR GARCH network*)
+
+forward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+backward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
 bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];
- (*bidir=NetInitialize@NetBidirectionalOperator[net,Total]*)
+
+(*4. Train using training observations only*)
+
 trained=NetTrain[bidir,training,BatchSize->64,MaxTrainingRounds->200];
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Genuine out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
+TV=Flatten[testing[[All,2]]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
-m=Length[TV];RMSE=RootMeanSquare[TV-PR];
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*6. Out-of-sample evaluation*)
+
+actualSq=TV;
+
+predVar=PR;
+
+eps=10^-10;
+
+errors=actualSq-predVar;
+
+mae=Mean[Abs[errors]];
+
+mse=Mean[errors^2];
+
+rmse=Sqrt[mse];
+
+mape=Mean[Abs[errors/(actualSq+eps)]];
+
+qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
+rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
+
+(*7. Five-step rolling predictions*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted values"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
-PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- 
-Manipulate[  Grid[ {{Button["forecasted volatility values" ,Print[pred],ImageSize->180],Button["Root Mean Square Error", Print["The Root Mean Square Error is:",RMSE],ImageSize->180]},{Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}}],ControlPlacement->Left ]]
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
+CI=Map[{#[[1]]-1.96 StandardDeviation[errors],#[[1]]+1.96 StandardDeviation[errors]}&,Partition[bb3,1]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted BiLSTM-GjR GARCH"},PlotLabel->"BiLSTM-GjR GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
 
  BiLSTMGjRGARCHLogNormal[input_]:=Module[{nn,Data,r,rLagSq,r2,varR,datasel,param,w1,a1,b1,g1,fitted,trueVol,predVol,forecast,forecastVar,lastH,persistence,volForecast,agdata3, rLag,eps,fitted,training,net,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1, CI, sigForecast,actualSq,predVar, errors, forward, backward,bidir},datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
@@ -7523,39 +12171,92 @@ If[NumericQ[ll]&&Im[ll]==0,ll,-10^15]];
 (*Optimization with GJR constraints*)param=FindMaximum[{logNormalLL[w,a,b,g],w>0&&a>=0&&b>=0&&g>=0&&a+b+g/2<0.99},{{w,0.01},{a,0.05},{b,0.8},{g,0.05}},Method->"InteriorPoint"];//Quiet;
 {w1,a1,b1,g1}={w,a,b,g}/. param[[2]];
 fitted=sigma[w1,a1,b1,g1];
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-forward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define BiLSTM-GjR GARCH network*)
+
+forward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+backward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
 bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];
-  
-trained=NetTrain[bidir,training,BatchSize->64,MaxTrainingRounds->200 ];
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*4. Train using training observations only*)
+
+trained=NetTrain[bidir,training,BatchSize->64,MaxTrainingRounds->200];
+
+(*5. Genuine out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
+TV=Flatten[testing[[All,2]]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
+
+(*6. Out-of-sample evaluation*)
+
 actualSq=TV;
+
 predVar=PR;
-(*Metrics*)eps=10^-10;
+
+eps=10^-10;
+
 errors=actualSq-predVar;
+
 mae=Mean[Abs[errors]];
+
 mse=Mean[errors^2];
+
 rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-m=Length[TV]; 
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Five-step rolling predictions*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted values"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
-PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted BiLSTM-GARCH"},PlotLabel->"BiLSTM-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
+CI=Map[{#[[1]]-1.96 StandardDeviation[errors],#[[1]]+1.96 StandardDeviation[errors]}&,Partition[bb3,1]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted BiLSTM-GjR GARCH"},PlotLabel->"BiLSTM-GjR GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
 BiLSTMGjRGARCHHalfNormal[input_]:=Module[{nn,Data,r,rLagSq,r2,rLag,varR,datasel,param,w1,a1,b1,g1,fitted,trueVol,predVol,forecast,forecastVar,lastH,persistence,volForecast,agdata3 ,eps,fitted,training,net,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1, CI, sigForecast,actualSq,predVar, errors, forward, backward,bidir},datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
 eps=10^-10;
@@ -7575,39 +12276,92 @@ If[NumericQ[ll]&&Abs[ll]<10^15,ll,-10^15]];
 (*Optimization with GJR constraints*)param=Quiet@FindMaximum[{halfNormalLL[w,a,b,g],w>0&&a>=0&&b>=0&&g>=0&&a+b+g/2<0.99},{{w,0.05},{a,0.1},{b,0.8},{g,0.05}},Method->"InteriorPoint"];
 {w1,a1,b1,g1}={w,a,b,g}/. param[[2]];
 fitted=sigma[w1,a1,b1,g1];
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-forward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define BiLSTM-GjR GARCH network*)
+
+forward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+backward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
 bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];
-  
-trained=NetTrain[bidir,training,BatchSize->64,MaxTrainingRounds->200 ];
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*4. Train using training observations only*)
+
+trained=NetTrain[bidir,training,BatchSize->64,MaxTrainingRounds->200];
+
+(*5. Genuine out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
+TV=Flatten[testing[[All,2]]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
+
+(*6. Out-of-sample evaluation*)
+
 actualSq=TV;
+
 predVar=PR;
-(*Metrics*)eps=10^-10;
+
+eps=10^-10;
+
 errors=actualSq-predVar;
+
 mae=Mean[Abs[errors]];
+
 mse=Mean[errors^2];
+
 rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-m=Length[TV]; 
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Five-step rolling predictions*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted values"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
-PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted BiLSTM-GARCH"},PlotLabel->"BiLSTM-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
+CI=Map[{#[[1]]-1.96 StandardDeviation[errors],#[[1]]+1.96 StandardDeviation[errors]}&,Partition[bb3,1]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted BiLSTM-GjR GARCH"},PlotLabel->"BiLSTM-GjR GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
 BiLSTMGARCHSkewT[input_]:=Module[{datasel,nn,Data,Input1,r,rLagSq,r2,rLag,varR,paramSkewT,w1,a1,b1,v1,lambda1,fitted,training,net,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1,agdata3,CI, sigForecast,predVol, forward,backward,bidir,actualSq, predVar , errors,eps},Module[{},datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
 Data=Reverse[Drop[Normal[datasel[[All,nn]]],1]];
@@ -7630,37 +12384,92 @@ If[NumericQ[ll]&&Im[ll]==0,ll,-10^15]];
 {w1,a1,b1,v1,lambda1}={w,a,b,v,lambda}/. paramSkewT[[2]];
 (*fitted volatility*)sigForecast=skewSigma[w1,a1,b1];
 fitted=sigForecast;
-(*error metrics*)trueVol=r2^2;
- 
-(*RNN training*)training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-forward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define BiLSTM-GjR GARCH network*)
+
+forward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+backward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
 bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];
-trained=NetTrain[bidir,training,BatchSize->64,MaxTrainingRounds->200 ];
-TR=training[[Ceiling[0.8 Length[training]];;Length[training]]][[All,1]];
+
+(*4. Train using training observations only*)
+
+trained=NetTrain[bidir,training,BatchSize->64,MaxTrainingRounds->200];
+
+(*5. Genuine out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
+TV=Flatten[testing[[All,2]]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.8 Length[training]];;Length[training]]][[All,2]]];
-m=Length[TV];
+
+(*6. Out-of-sample evaluation*)
+
 actualSq=TV;
+
 predVar=PR;
-(*5. Metrics*)eps=10^-10;errors=actualSq-predVar;
-mae=Mean[Abs[errors]];mse=Mean[errors^2];rmse=Sqrt[mse];
+
+eps=10^-10;
+
+errors=actualSq-predVar;
+
+mae=Mean[Abs[errors]];
+
+mse=Mean[errors^2];
+
+rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-(*forecasting*)aa=fitted[[Length[fitted]-8;;Length[fitted]]];
-bb=List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]);
+
+(*7. Five-step rolling predictions*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
-(*forecast table*)rowHeadings1=Table[i,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values"};
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted values"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
+
 pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
-(*confidence intervals*)PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],1.96 StandardDeviation[bb3]/Sqrt[Length[aa]]]&,Range[Length[bb3]]];
-(*forecast plot*)plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},DataRange->{Length[fitted],Length[fitted]+5},PlotLegends->{"Predicted Values","Confidence Interval"}];
-(*tracking plot*)plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted RNN-GARCH"},PlotLabel->"LSTM-GARCH Skew-t Fitting: Real vs Predicted"];
-(*interactive display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+(*9. Approximate prediction intervals*)
+
+CI=Map[{#[[1]]-1.96 StandardDeviation[errors],#[[1]]+1.96 StandardDeviation[errors]}&,Partition[bb3,1]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted BiLSTM-GjR GARCH"},PlotLabel->"BiLSTM-GjR GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
  BiLSTMGjRGARCHMaxwell[input_]:=Module[{nn,Data,r,rLagSq,r2,varR,datasel,param,w1,a1,b1,g1,fittedVolatility,actualSq,predVar,errors,lastH,persistence,varForecast,sigForecast,trueVol,predVol,forecast,forecastVar, rLag,rTarget,indicator,fitted, sigTrue,  training, net, trained,forward,backward,bidir, TR,PR, TV, m,aa,bb,bb2,bb3, rowHeadings1,colHeadings1,
 agdata3,CI},datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
@@ -7680,38 +12489,92 @@ paramMaxwell=FindMaximum[{gjrLL[w,a,g,b],w>0&&a>=0&&g>=0&&b>=0&&a+g/2+b<0.99},{{
 {w1,a1,g1,b1}={w,a,g,b}/. paramMaxwell[[2]];
 sigForecast=gjrSigma[w1,a1,g1,b1];
 fitted=sigForecast;
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-(*net=NetChain[{GatedRecurrentLayer[10],LinearLayer[1]},"Input"\[Rule]{50,1},"Output"\[Rule]1];*)
-forward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define BiLSTM-GjR GARCH network*)
+
+forward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+backward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
 bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];
- (*bidir=NetInitialize@NetBidirectionalOperator[net,Total]*)
+
+(*4. Train using training observations only*)
+
 trained=NetTrain[bidir,training,BatchSize->64,MaxTrainingRounds->200];
 
-TR=training[[Ceiling[0.8Length[training]];;Length[training]]][[All,1]] ;
+(*5. Genuine out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
+TV=Flatten[testing[[All,2]]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.8Length[training]] ;;Length[training]]][[All,2]]];
-m=Length[TV]; 
+
+(*6. Out-of-sample evaluation*)
+
 actualSq=TV;
+
 predVar=PR;
-(*5. Metrics*)eps=10^-10;errors=actualSq-predVar;
-mae=Mean[Abs[errors]];mse=Mean[errors^2];rmse=Sqrt[mse];
+
+eps=10^-10;
+
+errors=actualSq-predVar;
+
+mae=Mean[Abs[errors]];
+
+mse=Mean[errors^2];
+
+rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Five-step rolling predictions*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted values"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
-PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted RNN-GARCH"},PlotLabel->"BiLSTM-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
+CI=Map[{#[[1]]-1.96 StandardDeviation[errors],#[[1]]+1.96 StandardDeviation[errors]}&,Partition[bb3,1]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted BiLSTM-GjR GARCH"},PlotLabel->"BiLSTM-GjR GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
 
  BiLSTMGjRGARCHGumbel[input_]:=Module[{nn,Data,r,rLagSq,r2,varR,datasel,param,w1,a1,b1,g1,fitted,trueVol,predVol,forecast,forecastVar,lastH,persistence,volForecast,agdata3 ,rLag,fitted,training,net,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1, CI, sigForecast,actualSq,predVar, errors, forward, backward,bidir,eps},datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
@@ -7731,39 +12594,92 @@ If[NumericQ[ll]&&Im[ll]==0,ll,-10^15]];
 (*Parameter Estimation*)param=FindMaximum[{gumbelLL[w,a,b,g],w>0&&a>=0&&b>=0&&g>=0&&a+b+g/2<0.99},{{w,0.01},{a,0.1},{b,0.7},{g,0.05}},Method->"InteriorPoint"];//Quiet;
 {w1,a1,b1,g1}={w,a,b,g}/. param[[2]];
 fitted=sigma[w1,a1,b1,g1];
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-forward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define BiLSTM-GjR GARCH network*)
+
+forward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+backward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
 bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];
-  
-trained=NetTrain[bidir,training,BatchSize->64,MaxTrainingRounds->200 ];
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*4. Train using training observations only*)
+
+trained=NetTrain[bidir,training,BatchSize->64,MaxTrainingRounds->200];
+
+(*5. Genuine out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
+TV=Flatten[testing[[All,2]]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
+
+(*6. Out-of-sample evaluation*)
+
 actualSq=TV;
+
 predVar=PR;
-(*Metrics*)eps=10^-10;
+
+eps=10^-10;
+
 errors=actualSq-predVar;
+
 mae=Mean[Abs[errors]];
+
 mse=Mean[errors^2];
+
 rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-m=Length[TV]; 
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Five-step rolling predictions*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted values"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
-PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted BiLSTM-GARCH"},PlotLabel->"BiLSTM-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
+CI=Map[{#[[1]]-1.96 StandardDeviation[errors],#[[1]]+1.96 StandardDeviation[errors]}&,Partition[bb3,1]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted BiLSTM-GjR GARCH"},PlotLabel->"BiLSTM-GjR GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
 
 
  BiLSTMGjRGARCHInverseGaussian[input_]:=Module[{datasel,nn,Data,Input1,r,rLagSq,r2,rLag,varR,paramIG,w1,g1,v1,forward,backward,forward,bidir,a1,b1,lambda1,fitted,training,net,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1,agdata3,CI,sigForecast,actualSq,predVar,eps,errors},Module[{},datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
@@ -7784,38 +12700,92 @@ If[NumericQ[ll]&&Im[ll]==0,ll,-10^15]];
 {w1,a1,g1,b1,v1}={w,a,g,b,v}/. paramStudent[[2]];
 (*fitted volatility*)sigForecast=gjrSigma[w1,a1,g1,b1];
  fitted=sigForecast;
-(*RNN training*)training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-forward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define BiLSTM-GjR GARCH network*)
+
+forward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+backward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
 bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];
- (*bidir=NetInitialize@NetBidirectionalOperator[net,Total]*)
+
+(*4. Train using training observations only*)
+
 trained=NetTrain[bidir,training,BatchSize->64,MaxTrainingRounds->200];
-TR=training[[Ceiling[0.8Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Genuine out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
+TV=Flatten[testing[[All,2]]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.8Length[training]] ;;Length[training]]][[All,2]]];m=Length[TV];
+
+(*6. Out-of-sample evaluation*)
+
 actualSq=TV;
+
 predVar=PR;
-(*Metrics*)eps=10^-10;
+
+eps=10^-10;
+
 errors=actualSq-predVar;
+
 mae=Mean[Abs[errors]];
+
 mse=Mean[errors^2];
+
 rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-(*Forecast*)aa=fitted[[Length[fitted]-8;;Length[fitted]]];
-bb=List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]);
+
+(*7. Five-step rolling predictions*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
-(*Forecast table*)rowHeadings1=Table[i,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values"};
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted values"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
+
 pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
-(*Confidence interval*)PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],1.96*StandardDeviation[bb3]/Sqrt[Length[aa]]]&,Range[Length[bb3]]];
-(*Forecast plot*)plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},DataRange->{Length[fitted],Length[fitted]+5},PlotLegends->{"Predicted Values","Confidence Interval"}];
-(*Tracking plot*)plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted BiLSTM-GjrGARCH"},PlotLabel->"BiLSTM-GjrGARCH Inverse Gaussian Fitting: Real vs Predicted"];
-(*Interactive display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+(*9. Approximate prediction intervals*)
+
+CI=Map[{#[[1]]-1.96 StandardDeviation[errors],#[[1]]+1.96 StandardDeviation[errors]}&,Partition[bb3,1]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted BiLSTM-GjR GARCH"},PlotLabel->"BiLSTM-GjR GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
  BiLSTMGjRGARCHFRatio[input_]:=Module[{datasel,nn,Data,Input1,r,\[Omega]1,\[Alpha]1,\[Beta]1,param,fitted,training,forward,backward,bidir,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1,agdata3,CI,\[Gamma]1 ,n1}, Module[{}, datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]]];
 nn=ChoiceDialog["Select the required column from your CSV file:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
 
@@ -7832,30 +12802,92 @@ ia[n]:=D[Piecewise[{{1,R[n]^2< 0},{0,R[n]^2>= 0} },R[n]]];
  param =NMaximize[{ll[\[Omega]1,\[Alpha]1,\[Beta]1, \[Gamma]1,m,n1 ],\[Omega]1>0,\[Alpha]1>=0,\[Beta]1>=0,\[Alpha]1+\[Gamma]1>=0, \[Alpha]1+\[Beta]1+0.5\[Gamma]1<1 ,m>0,n1>0 },{\[Omega]1,\[Alpha]1,\[Beta]1,\[Gamma]1,m,\[Beta]n1 }];
 {\[Omega]1 ,\[Alpha]1 ,\[Beta]1 ,\[Gamma]1,m  }={\[Omega]1 ,\[Alpha]1 ,\[Beta]1,\[Gamma]1 ,n1 }/.param[[2]];];
 fitted=Map[  \[Sigma]sqr[[#]] &, Range[Length[\[Sigma]sqr]]];
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-(*net=NetChain[{GatedRecurrentLayer[10],LinearLayer[1]},"Input"\[Rule]{50,1},"Output"\[Rule]1];*)
-forward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define BiLSTM-GjR GARCH network*)
+
+forward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+backward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
 bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];
- (*bidir=NetInitialize@NetBidirectionalOperator[net,Total]*)
+
+(*4. Train using training observations only*)
+
 trained=NetTrain[bidir,training,BatchSize->64,MaxTrainingRounds->200];
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Genuine out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
+TV=Flatten[testing[[All,2]]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
-m=Length[TV];RMSE=RootMeanSquare[TV-PR];
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*6. Out-of-sample evaluation*)
+
+actualSq=TV;
+
+predVar=PR;
+
+eps=10^-10;
+
+errors=actualSq-predVar;
+
+mae=Mean[Abs[errors]];
+
+mse=Mean[errors^2];
+
+rmse=Sqrt[mse];
+
+mape=Mean[Abs[errors/(actualSq+eps)]];
+
+qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
+rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
+
+(*7. Five-step rolling predictions*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted values"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
-PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- 
-Manipulate[  Grid[ {{Button["forecasted volatility values" ,Print[pred],ImageSize->180],Button["Root Mean Square Error", Print["The Root Mean Square Error is:",RMSE],ImageSize->180]},{Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}}],ControlPlacement->Left ]]
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
+CI=Map[{#[[1]]-1.96 StandardDeviation[errors],#[[1]]+1.96 StandardDeviation[errors]}&,Partition[bb3,1]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted BiLSTM-GjR GARCH"},PlotLabel->"BiLSTM-GjR GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
 
 
       BiLSTMGjRGARCHStudentT[input_]:=Module[{nn,Data,r,rLagSq,r2,varR,datasel,param,w1,a1,g1,b1,v1,fittedVolatility,actualSq,predVar,errors,lastH,persistence,varForecast,sigForecast,trueVol,predVol,forecast,forecastVar,sigTrue,rLag,rTarget,fitted, training, net, trained, TR,PR, TV, m,aa,bb,bb2,bb3, rowHeadings1,colHeadings1,forward,backward,bidir,
@@ -7877,38 +12909,92 @@ If[NumericQ[ll]&&Im[ll]==0,ll,-10^15]];
 {w1,a1,g1,b1,v1}={w,a,g,b,v}/. paramStudent[[2]];
 (*fitted volatility*)sigForecast=gjrSigma[w1,a1,g1,b1];
 fitted=sigForecast;
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-(*net=NetChain[{GatedRecurrentLayer[10],LinearLayer[1]},"Input"\[Rule]{50,1},"Output"\[Rule]1];*)
-forward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define BiLSTM-GjR GARCH network*)
+
+forward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+backward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
 
 bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];
-trained=NetTrain[bidir,training,BatchSize->64,MaxTrainingRounds->200 ];
 
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+(*4. Train using training observations only*)
+
+trained=NetTrain[bidir,training,BatchSize->64,MaxTrainingRounds->200];
+
+(*5. Genuine out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
+TV=Flatten[testing[[All,2]]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
-m=Length[TV]; 
+
+(*6. Out-of-sample evaluation*)
+
 actualSq=TV;
+
 predVar=PR;
-(*5. Metrics*)eps=10^-10;errors=actualSq-predVar;
-mae=Mean[Abs[errors]];mse=Mean[errors^2];rmse=Sqrt[mse];
+
+eps=10^-10;
+
+errors=actualSq-predVar;
+
+mae=Mean[Abs[errors]];
+
+mse=Mean[errors^2];
+
+rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Five-step rolling predictions*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted values"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
-PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted RNN-GARCH"},PlotLabel->"BiLSTM-GjrGARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
+CI=Map[{#[[1]]-1.96 StandardDeviation[errors],#[[1]]+1.96 StandardDeviation[errors]}&,Partition[bb3,1]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted BiLSTM-GjR GARCH"},PlotLabel->"BiLSTM-GjR GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
 
  BiLSTMGjRGARCHExtremeValue[input_]:=Module[{nn,Data,r,r2,varR,datasel,param,\[Omega]1,\[Alpha]1,\[Beta]1,\[Gamma]1,fittedVolatility,trueVol,predVol,forecast,forecastVar,lastH,persistence,varForecast,volForecast,agdata3,multiStepForecast,fitted,training,net,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1, CI, sigForecast,actualSq,predVar, errors, forward, backward,bidir,eps},datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
@@ -7922,38 +13008,92 @@ varR=Variance[r];
 (*Optimization with GJR stationarity constraint:alpha+beta+gamma/2<1*)param=NMaximize[{llEV[\[Omega]1,\[Alpha]1,\[Beta]1,\[Gamma]1],\[Alpha]1>0,\[Beta]1>0,\[Gamma]1>=0,\[Alpha]1+\[Beta]1+\[Gamma]1/2<1},{\[Omega]1,\[Alpha]1,\[Beta]1,\[Gamma]1},MaxIterations->500];
 {\[Omega]1,\[Alpha]1,\[Beta]1,\[Gamma]1}={\[Omega]1,\[Alpha]1,\[Beta]1,\[Gamma]1}/. param[[2]];//Quiet;
 fitted=sigmaEV[\[Omega]1,\[Alpha]1,\[Beta]1,\[Gamma]1];
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-forward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define BiLSTM-GjR GARCH network*)
+
+forward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+backward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
 bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];
-  
-trained=NetTrain[bidir,training,BatchSize->64,MaxTrainingRounds->200 ];TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*4. Train using training observations only*)
+
+trained=NetTrain[bidir,training,BatchSize->64,MaxTrainingRounds->200];
+
+(*5. Genuine out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
+TV=Flatten[testing[[All,2]]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
+
+(*6. Out-of-sample evaluation*)
+
 actualSq=TV;
+
 predVar=PR;
-(*Metrics*)eps=10^-10;
+
+eps=10^-10;
+
 errors=actualSq-predVar;
+
 mae=Mean[Abs[errors]];
+
 mse=Mean[errors^2];
+
 rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-m=Length[TV]; 
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Five-step rolling predictions*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted values"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
-PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted BiLSTM-GARCH"},PlotLabel->"BiLSTM-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
+CI=Map[{#[[1]]-1.96 StandardDeviation[errors],#[[1]]+1.96 StandardDeviation[errors]}&,Partition[bb3,1]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted BiLSTM-GjR GARCH"},PlotLabel->"BiLSTM-GjR GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
 
 BiLSTMGjRGARCHGED[input_]:=Module[{nn,Data,r,rLagSq,r2,varR,datasel,param,w1,a1,b1,g1,nu1,fittedVolatility,actualSq, lastH,eps,persistence,varForecast,fitted,trueVol,predVol,forecast,forecastVar,rLag,  training,net,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1, CI,  predVar, errors , forward, backward,bidir},datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
@@ -7974,39 +13114,92 @@ If[NumericQ[ll]&&Im[ll]==0,ll,-10^15]];
 (*Optimization with GJR constraints*)param=FindMaximum[{gedLL[w,a,b,g,nu],w>0&&a>=0&&b>=0&&g>=0&&a+b+g/2<0.99&&nu>1},{{w,0.01},{a,0.05},{b,0.8},{g,0.05},{nu,1.5}},Method->"InteriorPoint"];//Quiet;
 {w1,a1,b1,g1,nu1}={w,a,b,g,nu}/. param[[2]];
 fitted=gedSigma[w1,a1,b1,g1];
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-forward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define BiLSTM-GjR GARCH network*)
+
+forward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+backward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
 bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];
-  
-trained=NetTrain[bidir,training,BatchSize->64,MaxTrainingRounds->200 ];
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*4. Train using training observations only*)
+
+trained=NetTrain[bidir,training,BatchSize->64,MaxTrainingRounds->200];
+
+(*5. Genuine out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
+TV=Flatten[testing[[All,2]]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
+
+(*6. Out-of-sample evaluation*)
+
 actualSq=TV;
+
 predVar=PR;
-(*Metrics*)eps=10^-10;
+
+eps=10^-10;
+
 errors=actualSq-predVar;
+
 mae=Mean[Abs[errors]];
+
 mse=Mean[errors^2];
+
 rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-m=Length[TV]; 
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Five-step rolling predictions*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted values"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
-PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted BiLSTM-GARCH"},PlotLabel->"BiLSTM-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
+CI=Map[{#[[1]]-1.96 StandardDeviation[errors],#[[1]]+1.96 StandardDeviation[errors]}&,Partition[bb3,1]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted BiLSTM-GjR GARCH"},PlotLabel->"BiLSTM-GjR GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
 
  BiLSTMGjRGARCHCauchy[input_]:=Module[{nn,Data,r,rLagSq,r2,varR,datasel,param,w1,a1,b1,g1,fitted,trueVol,predVol,forecast,forecastVar,lastH,persistence,volForecast,agdata3, rLag,fitted,training,net,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,eps,colHeadings1, CI, sigForecast,actualSq,predVar, errors, forward, backward,bidir},datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
@@ -8026,39 +13219,92 @@ If[NumericQ[ll]&&Im[ll]==0,ll,-10^15]];
 (*Optimization with GJR constraints*)param=FindMaximum[{cauchyLL[w,a,b,g],w>0&&a>=0&&b>=0&&g>=0&&a+b+g/2<0.99},{{w,0.01},{a,0.1},{b,0.7},{g,0.05}},Method->"InteriorPoint"];//Quiet;
 {w1,a1,b1,g1}={w,a,b,g}/. param[[2]];
 fitted=sigma[w1,a1,b1,g1];
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-forward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define BiLSTM-GjR GARCH network*)
+
+forward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+backward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
 bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];
-  
-trained=NetTrain[bidir,training,BatchSize->64,MaxTrainingRounds->200 ];
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*4. Train using training observations only*)
+
+trained=NetTrain[bidir,training,BatchSize->64,MaxTrainingRounds->200];
+
+(*5. Genuine out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
+TV=Flatten[testing[[All,2]]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
+
+(*6. Out-of-sample evaluation*)
+
 actualSq=TV;
+
 predVar=PR;
-(*Metrics*)eps=10^-10;
+
+eps=10^-10;
+
 errors=actualSq-predVar;
+
 mae=Mean[Abs[errors]];
+
 mse=Mean[errors^2];
+
 rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-m=Length[TV]; 
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Five-step rolling predictions*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted values"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
-PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted BiLSTM-GARCH"},PlotLabel->"BiLSTM-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
+CI=Map[{#[[1]]-1.96 StandardDeviation[errors],#[[1]]+1.96 StandardDeviation[errors]}&,Partition[bb3,1]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted BiLSTM-GjR GARCH"},PlotLabel->"BiLSTM-GjR GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
 
 BiLSTMGjRGARCHNormal[input_]:=Module[{datasel,nn,Data,Input1,r,r2,rLagSq,varR,indicatorSeries,dataMatrix,logLikelihood,param,omEst,alEst,beEst,gaEst,fittedVariance,actualSq,predVar,eps,errors,lastH,lastR2,lastInd,phi,h1,volForecast,agdata3fitted,training,net,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1,CI,forward,backward,bidir},(*1. Data Processing and Column Selection*)datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
@@ -8077,39 +13323,92 @@ Total[-0.5*(zt^2+Log[2*Pi]+Log[h])]/Length[r2]];
 (*3. Constrained Optimization*)param=NMaximize[{logLikelihood[om1,al1,be1,ga1],om1>0&&al1>=0&&be1>=0&&ga1>=0&&(al1+be1+ga1/2)<0.99},{om1,al1,be1,ga1},Method->"NelderMead"];
 {omEst,alEst,beEst,gaEst}={om1,al1,be1,ga1}/. param[[2]];
 (*4. Fitted Values and Standardized Metrics*)fitted =FoldList[omEst+(alEst+gaEst*#2[[2]])*#2[[1]]+beEst*#1&,varR,dataMatrix][[2;;]];
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-forward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define BiLSTM-GjR GARCH network*)
+
+forward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+backward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
 bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];
- (*bidir=NetInitialize@NetBidirectionalOperator[net,Total]*)
+
+(*4. Train using training observations only*)
+
 trained=NetTrain[bidir,training,BatchSize->64,MaxTrainingRounds->200];
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Genuine out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
+TV=Flatten[testing[[All,2]]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
+
+(*6. Out-of-sample evaluation*)
+
 actualSq=TV;
+
 predVar=PR;
-(*Metrics*)eps=10^-10;
+
+eps=10^-10;
+
 errors=actualSq-predVar;
+
 mae=Mean[Abs[errors]];
+
 mse=Mean[errors^2];
+
 rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-m=Length[TV]; 
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Five-step rolling predictions*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted values"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
-PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","BiLSTM-GARCH"},PlotLabel->"BiLSTM-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
+CI=Map[{#[[1]]-1.96 StandardDeviation[errors],#[[1]]+1.96 StandardDeviation[errors]}&,Partition[bb3,1]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted BiLSTM-GjR GARCH"},PlotLabel->"BiLSTM-GjR GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
 BiLSTMGjRGARCHRayleigh[input_]:=Module[{datasel,nn,Data,Input1,r,\[Omega]1,\[Alpha]1,\[Beta]1,param,fitted,training,forward,backward,bidir,trained,TR,PR,TV,m,aa,bb,bb2,bb3,rowHeadings1,colHeadings1,agdata3,CI,\[Gamma]1}, Module[{}, datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]]];
 nn=ChoiceDialog["Select the required column from your CSV file:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
 
@@ -8126,33 +13425,198 @@ ia[n]:=D[Piecewise[{{1,R[n]^2< 0},{0,R[n]^2>= 0} },R[n]]];
  param =NMaximize[{ll[\[Omega]1,\[Alpha]1,\[Beta]1, \[Gamma]1],\[Omega]1>0,\[Alpha]1>=0,\[Beta]1>=0,\[Alpha]1+\[Gamma]1>=0, \[Alpha]1+\[Beta]1+0.5\[Gamma]1<1},{\[Omega]1,\[Alpha]1,\[Beta]1,\[Gamma]1 }];
 {\[Omega]1 ,\[Alpha]1 ,\[Beta]1 ,\[Gamma]1}={\[Omega]1 ,\[Alpha]1 ,\[Beta]1,\[Gamma]1 }/.param[[2]];];
 fitted=Map[  \[Sigma]sqr[[#]] &, Range[Length[\[Sigma]sqr]]];
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-(*net=NetChain[{GatedRecurrentLayer[10],LinearLayer[1]},"Input"\[Rule]{50,1},"Output"\[Rule]1];*)
-forward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define BiLSTM-GjR GARCH network*)
+
+forward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+backward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
 bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];
- (*bidir=NetInitialize@NetBidirectionalOperator[net,Total]*)
+
+(*4. Train using training observations only*)
+
 trained=NetTrain[bidir,training,BatchSize->64,MaxTrainingRounds->200];
-TR=training[[Ceiling[0.95Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Genuine out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
+TV=Flatten[testing[[All,2]]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.95Length[training]] ;;Length[training]]][[All,2]]];
-m=Length[TV];RMSE=RootMeanSquare[TV-PR];
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*6. Out-of-sample evaluation*)
+
+actualSq=TV;
+
+predVar=PR;
+
+eps=10^-10;
+
+errors=actualSq-predVar;
+
+mae=Mean[Abs[errors]];
+
+mse=Mean[errors^2];
+
+rmse=Sqrt[mse];
+
+mape=Mean[Abs[errors/(actualSq+eps)]];
+
+qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
+rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
+
+(*7. Five-step rolling predictions*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted values"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
-PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- 
-Manipulate[  Grid[ {{Button["forecasted volatility values" ,Print[pred],ImageSize->180],Button["Root Mean Square Error", Print["The Root Mean Square Error is:",RMSE],ImageSize->180]},{Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}}],ControlPlacement->Left ]]
 
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
 
- BiLSTMGARCHSkewNORMAL[input_]:=Module[{datasel,nn,rLagSq,Data,Input1,r,forward,r2,varR,backward,bidir,  param, \[Omega]1 ,\[Alpha]1 ,\[Beta]1 ,omEst,alEst,beEst,skewEst, fitted,actualSq, predVar, training, net, trained, TR,PR, TV, m,aa,bb,bb2,bb3, rowHeadings1,colHeadings1,
+(*9. Approximate prediction intervals*)
+
+CI=Map[{#[[1]]-1.96 StandardDeviation[errors],#[[1]]+1.96 StandardDeviation[errors]}&,Partition[bb3,1]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted BiLSTM-GjR GARCH"},PlotLabel->"BiLSTM-GjR GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]
+]
+
+ BiLSTMGjRGARCHSkewNORMAL[input_,metricSpace_:"variance"]:=Module[{datasel,nn,Data,r,rLagSq,r2,varR,logLikelihood,param,omEst,alEst,beEst,skewEst,fittedVar,fittedVol,split,trainLen,trainSeries,testSeries,trainSequences,testSequences,training,testInputs,testTargets,forward,backward,bidir,trained,PR,TV,yTrue,yPred,eps,nonzeroMask,errors , aa,bb,bb2,bb3,rowHeadings1,colHeadings1,agdata3, PM,CI },datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
+nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
+Data=Reverse[Drop[Normal[datasel[[All,nn]]],1]];
+Data=DeleteCases[Data,"null"];
+r=Differences[Log[Data]];
+rLagSq=r[[1;;-2]]^2;
+r2=r[[2;;]];
+varR=Variance[r];
+(*1. Likelihood estimation (note:still plain GARCH recursion;add leverage term here if you want true GJR)*)logLikelihood[om_?NumericQ,al_?NumericQ,be_?NumericQ,sk_?NumericQ]:=Module[{h,zt,logPDF,logCDF,ll},h=FoldList[om+al #2+be #1&,varR,rLagSq];
+h=Clip[h[[2;;]],{10^-9,10^7}];
+zt=r2/Sqrt[h];
+logPDF=-0.5*(zt^2+Log[2*Pi]+Log[h]);
+logCDF=Log[0.5*Erfc[-(sk*zt)/Sqrt[2]]+10^-20];
+ll=Total[Log[2]+logPDF+logCDF];
+If[NumericQ[ll],ll/Length[r2],-10^15]];
+param=FindMaximum[{logLikelihood[om1,al1,be1,skew1],om1>0&&al1>0&&be1>0&&al1+be1<0.99},{{om1,0.01},{al1,0.05},{be1,0.7},{skew1,1}},Method->"InteriorPoint"];
+{omEst,alEst,beEst,skewEst}={om1,al1,be1,skew1}/. param[[2]];
+(*2. Keep variance and volatility explicitly separate*)fitted=Clip[Rest[FoldList[omEst+alEst #2+beEst #1&,varR,rLagSq]],{10^-12,10^7}];
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define BiLSTM-GjR GARCH network*)
+
+forward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+backward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];
+
+(*4. Train using training observations only*)
+
+trained=NetTrain[bidir,training,BatchSize->64,MaxTrainingRounds->200];
+
+(*5. Genuine out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
+TV=Flatten[testing[[All,2]]];
+
+PR=Flatten[trained[TR]];
+
+(*6. Out-of-sample evaluation*)
+
+actualSq=TV;
+
+predVar=PR;
+
+eps=10^-10;
+
+errors=actualSq-predVar;
+
+mae=Mean[Abs[errors]];
+
+mse=Mean[errors^2];
+
+rmse=Sqrt[mse];
+
+mape=Mean[Abs[errors/(actualSq+eps)]];
+
+qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
+rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
+
+(*7. Five-step rolling predictions*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
+bb2=bb[[All,1]];
+
+bb3=Flatten[trained[bb2]];
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted values"};
+
+agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
+CI=Map[{#[[1]]-1.96 StandardDeviation[errors],#[[1]]+1.96 StandardDeviation[errors]}&,Partition[bb3,1]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted BiLSTM-GjR GARCH"},PlotLabel->"BiLSTM-GjR GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]
+
+BiLSTMGARCHSkewNORMAL[input_]:=Module[{datasel,nn,rLagSq,Data,Input1,r,forward,r2,varR,backward,bidir,  param, \[Omega]1 ,\[Alpha]1 ,\[Beta]1 ,omEst,alEst,beEst,skewEst, fitted,actualSq, predVar, training, net, trained, TR,PR, TV, m,aa,bb,bb2,bb3, rowHeadings1,colHeadings1,
 agdata3,CI}, Module[{}, datasel=Dataset[Import[SystemDialogInput["FileOpen",".csv"]]];
 nn=ChoiceDialog["Select column:",Range[1,5],Appearance->"Vertical"->{Automatic,1}];
 Data=Reverse[Drop[Normal[datasel[[All,nn]]],1]];
@@ -8171,36 +13635,92 @@ If[NumericQ[ll],ll/Length[r2],-10^15]];
 param=FindMaximum[{logLikelihood[om1,al1,be1,skew1],om1>0&&al1>0&&be1>0&&al1+be1<0.99},{{om1,0.01},{al1,0.05},{be1,0.7},{skew1,1}},Method->"InteriorPoint"];
 {omEst,alEst,beEst,skewEst}={om1,al1,be1,skew1}/. param[[2]];
 (*2. Fitted Values& Metrics*)fitted =Sqrt[FoldList[omEst+alEst #2+beEst #1&,varR,rLagSq][[2;;]]];
-training=RandomSample[List/@Most[#]->List@Last[#]&/@(Partition[fitted,5,1])];
-forward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
-backward=NetChain[{ LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+(*1. Construct chronological supervised dataset*)windows=(List/@Most[#]->List@Last[#])&/@Partition[fitted,5,1];
+
+(*2. Chronological 80:20 split*)
+
+nTrain=Floor[0.8 Length[windows]];
+
+training=windows[[1;;nTrain]];
+
+testing=windows[[nTrain+1;;]];
+
+(*3. Define BiLSTM-GjR GARCH network*)
+
+forward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
+backward=NetChain[{LongShortTermMemoryLayer[50],GatedRecurrentLayer[40],GatedRecurrentLayer[30],SequenceLastLayer[],LinearLayer[1]},"Input"->{4,1},"Output"->1];
+
 bidir=NetInitialize@NetBidirectionalOperator[{forward,backward},Total];
- (*bidir=NetInitialize@NetBidirectionalOperator[net,Total]*)
+
+(*4. Train using training observations only*)
+
 trained=NetTrain[bidir,training,BatchSize->64,MaxTrainingRounds->200];
-TR=training[[Ceiling[0.8Length[training]];;Length[training]]][[All,1]] ;
+
+(*5. Genuine out-of-sample predictions*)
+
+TR=testing[[All,1]];
+
+TV=Flatten[testing[[All,2]]];
+
 PR=Flatten[trained[TR]];
-TV=Flatten[training[[Ceiling[0.8Length[training]] ;;Length[training]]][[All,2]]];
-m=Length[TV]; 
+
+(*6. Out-of-sample evaluation*)
+
 actualSq=TV;
+
 predVar=PR;
-(*5. Metrics*)eps=10^-10;errors=actualSq-predVar;
-mae=Mean[Abs[errors]];mse=Mean[errors^2];rmse=Sqrt[mse];
+
+eps=10^-10;
+
+errors=actualSq-predVar;
+
+mae=Mean[Abs[errors]];
+
+mse=Mean[errors^2];
+
+rmse=Sqrt[mse];
+
 mape=Mean[Abs[errors/(actualSq+eps)]];
+
 qlike=Mean[Log[predVar+eps]+actualSq/(predVar+eps)];
+
 rsq=1-Total[errors^2]/Total[(actualSq-Mean[actualSq])^2];
-aa= fitted[[Length[fitted]-8;;Length[fitted]]];
-bb= List/@Most[#]->List@Last[#]&/@(Partition[aa,5,1]) ;
+
+(*7. Five-step rolling predictions*)
+
+aa=fitted[[Max[1,Length[fitted]-8];;]];
+
+bb=(List/@Most[#]->List@Last[#])&/@Partition[aa,5,1];
+
 bb2=bb[[All,1]];
+
 bb3=Flatten[trained[bb2]];
- rowHeadings1=Table[i ,{i,1,Length[bb3]}];
-colHeadings1={"forecasted values" };
+
+(*8. Forecast table*)
+
+rowHeadings1=Table[i,{i,1,Length[bb3]}];
+
+colHeadings1={"Forecasted values"};
+
 agdata3=ArrayFlatten[{{{{"Time"}},{colHeadings1}},{List/@rowHeadings1,Partition[bb3,1]}}];
-pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True} ];
-PM[c_,b_]:={c-b,c+b};
-CI=Map[PM[bb3[[#]],Times[1.96, StandardDeviation[bb3]/Sqrt[Length[aa ]]]]&, Range[Length[bb3]]];
-plot=ListLinePlot[{bb3,CI[[1;;Length[CI],1]],CI[[1;;Length[CI],2]] }, Frame->True  , PlotStyle->{ {Back,Dotted},Blue,Blue}, DataRange->{Length[fitted], Length[fitted]+5}, PlotLegends->{"Predicted Values", "Confidence Interval" }]; 
- plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Fitted BiLSTM-GARCH"},PlotLabel->"BiLSTM-GARCH Fitting: Real vs. Predicted"];
-(*8. Interactive Display*)Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["plot of forecasted volatility values", Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left] ]]
+
+pred=Grid[agdata3,ItemStyle->{Automatic,{1->{Bold,14}}},Frame->{All,1->True}];
+
+(*9. Approximate prediction intervals*)
+
+CI=Map[{#[[1]]-1.96 StandardDeviation[errors],#[[1]]+1.96 StandardDeviation[errors]}&,Partition[bb3,1]];
+
+plot=ListLinePlot[{bb3,CI[[All,1]],CI[[All,2]]},Frame->True,PlotStyle->{{Black,Dotted},Blue,Blue},PlotLegends->{"Predicted Values","Lower Prediction Bound","Upper Prediction Bound"}];
+
+(*10. Out-of-sample tracking plot*)
+
+plotTracking=ListLinePlot[{TV,PR},PlotTheme->"Classic",PlotStyle->{Gray,Red},PlotLegends->{"Realized Variance","Predicted BiLSTM-GjR GARCH"},PlotLabel->"BiLSTM-GjR GARCH: Out-of-Sample Real vs. Predicted"];
+
+(*11. Interactive display*)
+
+Manipulate[Grid[{{Button["Forecasted Values",Print[pred],ImageSize->180],Button["Tracking Plot",Print[plotTracking],ImageSize->180]},{Button["MAE/MSE",Print[Column[{Row[{"MAE: ",mae}],Row[{"MSE: ",mse}]}]],ImageSize->180],Button["RMSE/MAPE",Print[Column[{Row[{"RMSE: ",rmse}],Row[{"MAPE: ",mape*100,"%"}]}]],ImageSize->180]},{Button["R2/QLIKE",Print[Column[{Row[{"R2: ",rsq}],Row[{"QLIKE: ",qlike}]}]],ImageSize->180],Button["Prediction Intervals",Print[plot],ImageSize->180]}},ItemSize->{Automatic,2}],ControlPlacement->Left]]];
+
 
      
   End[];
